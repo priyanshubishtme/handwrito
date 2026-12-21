@@ -1,20 +1,114 @@
-// Inkback runs in the page: words, photos, OCR and PNGs stay in this browser.
+// Inkback's writing tools work in the browser; GSAP only adds optional motion.
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (prefersReducedMotion) document.documentElement.classList.add('no-motion');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js-ready');
 
-// Turn typed words into individual, gently varied handwritten marks.
+// Mobile navigation stays small until someone asks to open it.
+const nav = $('.nav');
+const menuToggle = $('#menu-toggle');
+menuToggle.addEventListener('click', () => {
+  const open = nav.classList.toggle('nav-open');
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+});
+$('#nav-links').addEventListener('click', event => {
+  if (event.target.closest('a')) {
+    nav.classList.remove('nav-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation');
+  }
+});
+
+// Reveal sections with GSAP when available, and a native observer otherwise.
+function setupMotion() {
+  const reveals = $$('[data-reveal]');
+  const drawnPath = $('.drawn-word path');
+  if (reducedMotion) {
+    reveals.forEach(element => element.classList.add('is-visible'));
+    if (drawnPath) drawnPath.style.strokeDashoffset = '0';
+    return;
+  }
+
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    reveals.forEach(element => {
+      gsap.fromTo(element, { autoAlpha: 0, y: 20 }, {
+        autoAlpha: 1,
+        y: 0,
+        duration: .72,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: element, start: 'top 88%', toggleActions: 'play none none reverse' }
+      });
+    });
+    gsap.fromTo('.hero-note', { opacity: 0, y: 22, rotate: 4 }, { opacity: 1, y: 0, rotate: 1, duration: 1, delay: .1, ease: 'power2.out' });
+    gsap.fromTo('.sample-letter-copy p', { autoAlpha: 0, y: 8 }, {
+      autoAlpha: 1,
+      y: 0,
+      duration: .55,
+      stagger: .28,
+      ease: 'power1.out',
+      scrollTrigger: { trigger: '.sample-letter', start: 'top 78%', once: true }
+    });
+    gsap.to('.hero-art', {
+      y: 22,
+      rotate: 1.5,
+      ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+    });
+    if (drawnPath) {
+      gsap.to(drawnPath, {
+        strokeDashoffset: 0,
+        ease: 'none',
+        scrollTrigger: { trigger: '.drawn-word', start: 'top 82%', end: 'top 45%', scrub: 1 }
+      });
+    }
+    return;
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }), { threshold: .12 });
+    reveals.forEach(element => observer.observe(element));
+    if (drawnPath) {
+      const drawObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          drawObserver.unobserve(entry.target);
+        }
+      }), { threshold: .35 });
+      drawObserver.observe($('.drawn-word'));
+    }
+  } else {
+    reveals.forEach(element => element.classList.add('is-visible'));
+    if (drawnPath) drawnPath.style.strokeDashoffset = '0';
+  }
+}
+setupMotion();
+
+// Doodles are local SVG paths, so no illustration service or image request is needed.
+const doodlePaths = {
+  flower: { viewBox: '0 0 80 100', paths: ['M40 46c0 19-2 34-1 48m0-32c-13-13-26-8-28 2 10 5 20 4 28-2m0 16c12-12 23-12 29-5-6 9-17 12-29 5', 'M37 36c-15 1-18-12-7-15-5-12 8-18 12-6 8-11 19-3 13 7 13 5 7 19-5 15 0 14-14 15-17 2-11 7-22-3-9-10Z'] },
+  rain: { viewBox: '0 0 80 70', paths: ['M18 40a13 13 0 0 1 2-25 20 20 0 0 1 38 6 10 10 0 0 1 3 19H18Z', 'm25 49-5 11m20-11-5 11m20-11-5 11'] },
+  tea: { viewBox: '0 0 80 75', paths: ['M12 30h44v22a13 13 0 0 1-13 13H25a13 13 0 0 1-13-13Zm44 5h6a9 9 0 0 1 0 18h-7M7 68h65', 'M25 25c-8-8 8-10 1-19m15 19c-8-8 8-10 1-19'] },
+  sun: { viewBox: '0 0 72 72', paths: ['M36 23a13 13 0 1 0 0 26 13 13 0 0 0 0-26ZM36 5v10m0 42v10M5 36h10m42 0h10M14 14l7 7m30 30 7 7m0-44-7 7m-30 30-7 7'] },
+  bird: { viewBox: '0 0 80 60', paths: ['M10 38c12-23 39-26 54-8l9 1-9 6c-5 11-21 16-35 8l-15 1 8-7c-4 1-8 1-12-1Z', 'M32 36c6-8 13-10 20-9-4 5-7 10-8 16m9-10h.2m10-3 8 1'] }
+};
+const doodleNames = Object.keys(doodlePaths);
 const studioInput = $('#studio-input');
 const studioOutput = $('#studio-output');
 const studioDoodle = $('#studio-doodle');
-const doodleNames = ['flower', 'rain', 'tea', 'sun', 'bird'];
 let selectedStyle = 'neat';
 
 function renderHandwriting(text, target, style = 'neat') {
   target.replaceChildren();
-  target.className = target === studioOutput ? `paper-content style-${style}` : `handwriting ${style}`;
-  const tokens = text.match(/\S+|\s+/g) || [];
+  target.className = target.id === 'studio-output' ? `paper-content style-${style}` : `handwriting ${style}`;
+  target.lang = style === 'hindi' ? 'hi' : 'en';
+  const tokens = String(text).match(/\S+|\s+/g) || [];
   tokens.forEach((token, index) => {
     if (/^\s+$/.test(token)) {
       target.append(document.createTextNode(token));
@@ -25,105 +119,56 @@ function renderHandwriting(text, target, style = 'neat') {
     word.textContent = token;
     word.style.setProperty('--tilt', `${(Math.random() * 3.2 - 1.6).toFixed(1)}deg`);
     word.style.setProperty('--lift', `${(Math.random() * 5 - 2.5).toFixed(1)}px`);
-    word.style.setProperty('--space', `${(Math.random() * 2.5 + .5).toFixed(1)}px`);
-    word.style.animationDelay = `${Math.min(index * 18, 320)}ms`;
+    word.style.setProperty('--space', `${(Math.random() * 2 + .5).toFixed(1)}px`);
+    word.style.animationDelay = `${Math.min(index * 14, 260)}ms`;
     target.append(word);
   });
+}
+
+function renderDoodle(word) {
+  studioDoodle.replaceChildren();
+  if (!word) return;
+  const drawing = doodlePaths[word];
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', drawing.viewBox);
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.8');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  drawing.paths.forEach(data => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', data);
+    svg.append(path);
+  });
+  studioDoodle.append(svg);
 }
 
 function updateStudio() {
   const text = studioInput.value;
   renderHandwriting(text, studioOutput, selectedStyle);
-  const match = doodleNames.find(name => new RegExp(`\\b${name}\\b`, 'i').test(text));
-  studioDoodle.replaceChildren();
-  if (match) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', `#${match}-drawing`);
-    svg.setAttribute('viewBox', match === 'flower' ? '0 0 70 100' : match === 'bird' ? '0 0 80 60' : match === 'tea' ? '0 0 76 72' : match === 'sun' ? '0 0 72 72' : '0 0 76 68');
-    svg.append(use);
-    studioDoodle.append(svg);
-  }
+  const doodle = doodleNames.find(name => new RegExp(`\\b${name}\\b`, 'i').test(text));
+  renderDoodle(doodle);
 }
 studioInput.addEventListener('input', updateStudio);
 $$('.style-option').forEach(button => button.addEventListener('click', () => {
-  $$('.style-option').forEach(option => { option.classList.remove('active'); option.setAttribute('aria-pressed', 'false'); });
+  $$('.style-option').forEach(option => {
+    option.classList.remove('active');
+    option.setAttribute('aria-pressed', 'false');
+  });
   button.classList.add('active');
   button.setAttribute('aria-pressed', 'true');
   selectedStyle = button.dataset.style;
   updateStudio();
 }));
-$('#studio-clear').addEventListener('click', () => { studioInput.value = ''; updateStudio(); studioInput.focus(); });
+$('#studio-clear').addEventListener('click', () => {
+  studioInput.value = '';
+  updateStudio();
+  studioInput.focus();
+});
 updateStudio();
 
-// Draw the decorative word as an original, single continuous SVG stroke.
-const drawingObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-  if (entry.isIntersecting) entry.target.classList.add('is-drawn');
-}), { threshold: .4 });
-$$('.hero-scribble, .drawn-word').forEach(element => drawingObserver.observe(element));
-
-// Reveal the sample letter once, without replaying it on every scroll.
-const letterObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-  if (entry.isIntersecting) {
-    entry.target.classList.add('is-visible');
-    letterObserver.unobserve(entry.target);
-  }
-}), { threshold: .26 });
-$$('.reveal-letter').forEach(element => letterObserver.observe(element));
-
-const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-  if (entry.isIntersecting) {
-    entry.target.classList.add('is-revealed');
-    revealObserver.unobserve(entry.target);
-  }
-}), { threshold: .12 });
-$$('.reason, .section-heading, .tool-panel, .editor-heading').forEach(element => revealObserver.observe(element));
-
-// The pen follows a small path through the opening sections and then fades.
-const pen = $('.floating-pen');
-const penSections = ['.hero', '.why', '.studio', '.letter-section'].map(selector => $(selector));
-let penFrame = 0;
-function updatePen() {
-  penFrame = 0;
-  if (prefersReducedMotion) { pen.style.opacity = '0'; return; }
-  const scrollY = window.scrollY;
-  const height = window.innerHeight;
-  const width = window.innerWidth;
-  const hero = $('.hero');
-  const heroWord = $('.hero-word');
-  const heroProgress = Math.max(0, Math.min(1, scrollY / Math.max(hero.offsetHeight, 1)));
-  heroWord.style.letterSpacing = `${-.1 + heroProgress * .075}em`;
-  heroWord.style.transform = `translateY(${heroProgress * 76}px)`;
-  if (window.innerWidth < 430) { pen.style.opacity = '0'; return; }
-  const tops = penSections.map(section => section.getBoundingClientRect().top + scrollY);
-  const end = tops[3] + penSections[3].offsetHeight;
-  const path = [
-    { y: tops[0] - height * .12, x: width * .75, py: height * .28, r: 24 },
-    { y: tops[1], x: width * .12, py: height * .30, r: 62 },
-    { y: tops[2], x: width * .78, py: height * .64, r: 12 },
-    { y: tops[3], x: width * .17, py: height * .24, r: -56 },
-    { y: end - height * .25, x: width * .73, py: height * .7, r: 28 }
-  ];
-  if (scrollY < path[0].y || scrollY > end) { pen.style.opacity = '0'; return; }
-  let next = path.findIndex(point => point.y >= scrollY);
-  if (next < 1) next = 1;
-  const from = path[next - 1];
-  const to = path[next];
-  const distance = Math.max(to.y - from.y, 1);
-  const t = Math.max(0, Math.min(1, (scrollY - from.y) / distance));
-  const x = from.x + (to.x - from.x) * t;
-  const y = from.py + (to.py - from.py) * t;
-  const rotation = from.r + (to.r - from.r) * t;
-  const fade = Math.min(1, (scrollY - path[0].y) / 100, (end - scrollY) / 150);
-  pen.style.opacity = String(Math.max(0, fade));
-  pen.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg)`;
-}
-function requestPenUpdate() { if (!penFrame) penFrame = requestAnimationFrame(updatePen); }
-window.addEventListener('scroll', requestPenUpdate, { passive: true });
-window.addEventListener('resize', requestPenUpdate);
-requestPenUpdate();
-
-// Keep the editor and its paper preview in sync, without interpreting user HTML.
+// Letter form inputs are rendered as text, never as HTML.
 const letterGreeting = $('#letter-greeting');
 const letterBody = $('#letter-body');
 const letterSignoff = $('#letter-signoff');
@@ -131,232 +176,401 @@ const letterName = $('#letter-name');
 const letterDate = $('#letter-date');
 const letterPreview = $('#letter-preview');
 const photoPreview = $('#letter-photo-preview');
-const today = new Date();
-letterDate.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-function displayDate(value) {
+const photoInput = $('#letter-photo');
+let letterImage = null;
+let letterImageUrl = '';
+
+function localDateValue(date = new Date()) {
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
+}
+function readableDate(value) {
   if (!value) return 'A QUIET AFTERNOON';
-  return new Date(`${value}T12:00:00`).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase();
+  return new Date(`${value}T12:00:00`).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
 }
 function updateLetter() {
   letterPreview.replaceChildren();
-  [letterGreeting.value, ...letterBody.value.split('\n'), `${letterSignoff.value}${letterName.value ? `\n${letterName.value}` : ''}`].forEach(text => {
+  const paragraphs = [letterGreeting.value, ...letterBody.value.split('\n'), letterSignoff.value, letterName.value];
+  paragraphs.forEach(text => {
     const paragraph = document.createElement('p');
     paragraph.textContent = text || '\u00a0';
     letterPreview.append(paragraph);
   });
-  $('.editor-preview .paper-meta .preview-date').textContent = displayDate(letterDate.value);
+  $('.preview-date').textContent = readableDate(letterDate.value).toUpperCase();
 }
-[letterGreeting, letterBody, letterSignoff, letterName, letterDate].forEach(input => input.addEventListener('input', updateLetter));
+letterDate.value = localDateValue();
+[letterGreeting, letterBody, letterSignoff, letterName, letterDate].forEach(field => field.addEventListener('input', updateLetter));
 updateLetter();
 
-let letterImage = null;
-$('#letter-photo').addEventListener('change', event => {
-  const file = event.target.files[0];
-  if (!file) return;
-  const image = new Image();
-  image.onload = () => { letterImage = image; photoPreview.replaceChildren(image.cloneNode()); $('#remove-letter-photo').hidden = false; };
-  image.src = URL.createObjectURL(file);
-});
-$('#remove-letter-photo').addEventListener('click', () => {
+function clearLetterPhoto() {
+  if (letterImageUrl) URL.revokeObjectURL(letterImageUrl);
+  letterImageUrl = '';
   letterImage = null;
-  $('#letter-photo').value = '';
+  photoInput.value = '';
   photoPreview.replaceChildren();
   $('#remove-letter-photo').hidden = true;
+}
+photoInput.addEventListener('change', event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (letterImageUrl) URL.revokeObjectURL(letterImageUrl);
+  letterImageUrl = URL.createObjectURL(file);
+  const image = new Image();
+  image.onload = () => {
+    letterImage = image;
+    const previewImage = document.createElement('img');
+    previewImage.src = letterImageUrl;
+    previewImage.alt = 'Photo added to your letter';
+    photoPreview.replaceChildren(previewImage);
+    $('#remove-letter-photo').hidden = false;
+  };
+  image.onerror = () => { clearLetterPhoto(); alert('That photo could not be opened. Try a JPG or PNG image.'); };
+  image.src = letterImageUrl;
 });
+$('#remove-letter-photo').addEventListener('click', clearLetterPhoto);
 
-function canvasTextLines(context, text, maxWidth) {
+function wrapCanvasText(context, text, maxWidth) {
   const lines = [];
   String(text).split('\n').forEach(paragraph => {
     if (!paragraph) { lines.push(''); return; }
     let line = '';
     paragraph.split(/\s+/).forEach(word => {
-      const candidate = line ? `${line} ${word}` : word;
-      if (line && context.measureText(candidate).width > maxWidth) { lines.push(line); line = word; }
-      else line = candidate;
+      let candidate = line ? `${line} ${word}` : word;
+      if (context.measureText(candidate).width > maxWidth && line) {
+        lines.push(line);
+        line = word;
+        candidate = word;
+      }
+      if (context.measureText(candidate).width <= maxWidth) {
+        line = candidate;
+        return;
+      }
+      const letters = Array.from(word);
+      line = '';
+      letters.forEach(letter => {
+        if (line && context.measureText(line + letter).width > maxWidth) {
+          lines.push(line);
+          line = letter;
+        } else line += letter;
+      });
     });
     lines.push(line);
   });
   return lines;
 }
-function drawRules(context, width, height, startY, step = 80) {
-  context.strokeStyle = 'rgba(44,74,143,.13)';
+function drawPaperLines(context, width, height, startY, step = 82) {
+  context.strokeStyle = 'rgba(82,111,128,.18)';
   context.lineWidth = 1;
-  for (let y = startY; y < height; y += step) { context.beginPath(); context.moveTo(0, y); context.lineTo(width, y); context.stroke(); }
+  for (let y = startY; y < height; y += step) {
+    context.beginPath();
+    context.moveTo(0, y);
+    context.lineTo(width, y);
+    context.stroke();
+  }
 }
-function roundRect(context, x, y, width, height) {
-  context.beginPath();
-  context.rect(x, y, width, height);
-}
-async function ensureFont(font, size, text = 'A little note from you') {
-  const loadedFaces = await document.fonts.load(`${size}px "${font}"`, text);
+async function loadFont(font, size, text) {
+  if (!document.fonts) throw new Error('This browser cannot load fonts for PNG export. Try a recent version of Chrome, Edge, Firefox, or Safari.');
+  const faces = await document.fonts.load(`${size}px "${font}"`, text || 'Inkback');
   await document.fonts.ready;
-  if (!loadedFaces.length) throw new Error(`The ${font} font has not loaded. Connect to the internet and try again.`);
+  if (!faces.length) throw new Error(`The ${font} font did not load. Check your internet connection and try again.`);
 }
+
 function drawLetterCanvas() {
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
   canvas.width = 1080;
-  canvas.height = 1350;
-  context.fillStyle = '#f4efe5'; context.fillRect(0, 0, canvas.width, canvas.height);
-  drawRules(context, canvas.width, canvas.height, 180, 80);
-  context.fillStyle = '#767E8C'; context.font = '20px "Courier Prime"';
-  context.fillText('A LETTER, FROM YOU', 90, 93);
-  context.textAlign = 'right'; context.fillText(displayDate(letterDate.value), 990, 93); context.textAlign = 'left';
-  let y = 230;
+  canvas.height = 1920;
+  context.fillStyle = '#fffefa';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  drawPaperLines(context, canvas.width, canvas.height, 176, 82);
+  context.fillStyle = '#68747a';
+  context.font = '22px "DM Sans"';
+  context.fillText('A LETTER, FROM YOU', 88, 88);
+  context.textAlign = 'right';
+  context.fillText(readableDate(letterDate.value), 992, 88);
+  context.textAlign = 'left';
+  let startY = 228;
   if (letterImage) {
-    const maxW = 330, maxH = 180, scale = Math.min(maxW / letterImage.width, maxH / letterImage.height);
-    context.drawImage(letterImage, 90, y, letterImage.width * scale, letterImage.height * scale);
-    y += maxH + 50;
+    const maxWidth = 380;
+    const maxHeight = 200;
+    const scale = Math.min(maxWidth / letterImage.width, maxHeight / letterImage.height);
+    context.drawImage(letterImage, 88, startY, letterImage.width * scale, letterImage.height * scale);
+    startY += maxHeight + 42;
   }
-  context.fillStyle = '#273553'; context.font = '46px "Caveat"';
-  const paragraphs = [letterGreeting.value, ...letterBody.value.split('\n'), `${letterSignoff.value}\n${letterName.value}`];
-  for (const paragraph of paragraphs) {
-    if (!paragraph) { y += 27; continue; }
-    const lines = canvasTextLines(context, paragraph, 900);
-    lines.forEach(line => { context.fillText(line, 90, y); y += 64; });
-    y += 10;
+  const paragraphs = [letterGreeting.value, ...letterBody.value.split('\n'), letterSignoff.value, letterName.value];
+  let fontSize = 52;
+  let lineHeight = 70;
+  let lines = [];
+  while (fontSize >= 34) {
+    context.font = `${fontSize}px "Caveat"`;
+    lines = paragraphs.flatMap(paragraph => paragraph ? wrapCanvasText(context, paragraph, 900) : ['']);
+    lineHeight = fontSize * 1.42;
+    if (lines.length * lineHeight <= canvas.height - startY - 130) break;
+    fontSize -= 2;
   }
+  context.fillStyle = '#263b45';
+  context.font = `${fontSize}px "Caveat"`;
+  let y = startY;
+  lines.forEach(line => {
+    if (line) context.fillText(line, 88, y);
+    y += line ? lineHeight : lineHeight * .52;
+  });
+  context.fillStyle = '#68747a';
+  context.font = '18px "DM Sans"';
+  context.fillText('MADE SLOWLY WITH INKBACK', 88, canvas.height - 60);
   return canvas;
 }
 $('#download-letter').addEventListener('click', async event => {
   const button = event.currentTarget;
+  const original = button.innerHTML;
   button.disabled = true;
-  button.firstChild.textContent = 'Preparing your page… ';
+  button.textContent = 'Preparing your letter…';
   try {
-    await ensureFont('Caveat', 46, `${letterGreeting.value} ${letterBody.value}`);
-    await ensureFont('Courier Prime', 20);
+    await loadFont('Caveat', 52, `${letterGreeting.value} ${letterBody.value}`);
+    await loadFont('DM Sans', 22, readableDate(letterDate.value));
     const canvas = drawLetterCanvas();
     const link = document.createElement('a');
-    link.download = 'inkback-letter.png'; link.href = canvas.toDataURL('image/png'); link.click();
-  } catch (error) { console.error(error); alert('The letter could not be prepared. Please try again after the fonts finish loading.'); }
-  button.disabled = false;
-  button.innerHTML = 'Download this letter <span>↓</span>';
+    link.download = 'inkback-letter.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  } catch (error) {
+    console.error(error);
+    alert(error.message || 'The letter could not be exported. Please try again.');
+  } finally {
+    button.disabled = false;
+    button.innerHTML = original;
+  }
 });
 
-// Templates are drawn at their final pixel dimensions, then scaled for preview.
+// Social post canvas; redraws are versioned to prevent slow fonts racing new edits.
 const templateCanvas = $('#template-canvas');
 const templateContext = templateCanvas.getContext('2d');
+const templateStatus = $('#template-status');
 let templateType = 'quote';
 let templateImage = null;
-function activeTemplateSize() {
+let templateImageUrl = '';
+let templateVersion = 0;
+let templateTimer = 0;
+function templateDimensions() {
   return ({ square: [1080, 1080], portrait: [1080, 1350], story: [1080, 1920] })[$('#template-size').value];
 }
+function wrapLimit(context, text, maxWidth) {
+  const lines = wrapCanvasText(context, text, maxWidth);
+  return lines.length ? lines : [''];
+}
 async function drawTemplate() {
-  const [width, height] = activeTemplateSize();
+  const version = ++templateVersion;
+  const font = $('#template-font').value;
+  const words = $('#template-text').value.trim() || 'A little thought, kept close.';
+  const type = templateType;
+  const [width, height] = templateDimensions();
+  templateStatus.textContent = 'Preparing your preview…';
+  await loadFont(font, Math.round(width * .08), words);
+  await loadFont('DM Sans', 22, 'A THOUGHT TO KEEP');
+  if (version !== templateVersion) return;
+
   templateCanvas.width = width;
   templateCanvas.height = height;
-  const ctx = templateContext;
-  ctx.fillStyle = '#EFE9DD'; ctx.fillRect(0, 0, width, height);
-  ctx.strokeStyle = 'rgba(20,28,43,.16)'; ctx.lineWidth = 2; roundRect(ctx, 38, 38, width - 76, height - 76); ctx.stroke();
-  const font = $('#template-font').value;
-  const text = $('#template-text').value || 'A little thought, kept close.';
-  await ensureFont(font, Math.round(width * .09), text);
-  await ensureFont('Courier Prime', 20);
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#767E8C'; ctx.font = '20px "Courier Prime"';
-  const label = ({ quote: 'A THOUGHT TO KEEP', letter: 'A LETTER, FROM YOU', photo: 'A DAY TO REMEMBER', announcement: 'A LITTLE ANNOUNCEMENT' })[templateType];
-  ctx.fillText(label, width / 2, height * .12);
-  ctx.fillStyle = '#2C4A8F'; ctx.strokeStyle = '#2C4A8F';
-  ctx.beginPath(); ctx.moveTo(width * .43, height * .17); ctx.lineTo(width * .57, height * .17); ctx.stroke();
-  let textTop = height * .45;
-  let maxTextWidth = width * .72;
-  if (templateType === 'photo') {
-    const photoX = width * .15, photoY = height * .22, photoW = width * .7, photoH = height * .38;
-    ctx.strokeStyle = 'rgba(20,28,43,.28)'; ctx.lineWidth = 2; ctx.strokeRect(photoX, photoY, photoW, photoH);
+  const context = templateContext;
+  context.fillStyle = '#fffefa';
+  context.fillRect(0, 0, width, height);
+  context.strokeStyle = '#d9d2c6';
+  context.lineWidth = 3;
+  context.strokeRect(38, 38, width - 76, height - 76);
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  const labels = { quote: 'A THOUGHT TO KEEP', letter: 'A LETTER, FROM YOU', photo: 'A DAY TO REMEMBER', announcement: 'A LITTLE ANNOUNCEMENT' };
+  context.fillStyle = '#68747a';
+  context.font = '22px "DM Sans"';
+  context.fillText(labels[type], width / 2, height * .12, width * .72);
+  context.strokeStyle = '#b65f43';
+  context.lineWidth = 3;
+  context.beginPath();
+  context.moveTo(width * .43, height * .17);
+  context.lineTo(width * .57, height * .17);
+  context.stroke();
+
+  let textCenter = height * .48;
+  let textWidth = width * .72;
+  let fontSize = Math.round(width * .085);
+  if (type === 'photo') {
+    const photoX = width * .14;
+    const photoY = height * .21;
+    const photoWidth = width * .72;
+    const photoHeight = height * .38;
+    context.strokeStyle = '#d9d2c6';
+    context.lineWidth = 2;
+    context.strokeRect(photoX, photoY, photoWidth, photoHeight);
     if (templateImage) {
-      const scale = Math.max(photoW / templateImage.width, photoH / templateImage.height);
-      const cropW = photoW / scale, cropH = photoH / scale;
-      ctx.drawImage(templateImage, (templateImage.width - cropW) / 2, (templateImage.height - cropH) / 2, cropW, cropH, photoX, photoY, photoW, photoH);
+      const scale = Math.max(photoWidth / templateImage.width, photoHeight / templateImage.height);
+      const cropWidth = photoWidth / scale;
+      const cropHeight = photoHeight / scale;
+      context.drawImage(templateImage, (templateImage.width - cropWidth) / 2, (templateImage.height - cropHeight) / 2, cropWidth, cropHeight, photoX, photoY, photoWidth, photoHeight);
     } else {
-      ctx.fillStyle = '#767E8C'; ctx.font = '18px "Courier Prime"'; ctx.fillText('A PLACE FOR A PHOTO', width / 2, photoY + photoH / 2);
+      context.fillStyle = '#eee9df';
+      context.fillRect(photoX + 3, photoY + 3, photoWidth - 6, photoHeight - 6);
+      context.fillStyle = '#68747a';
+      context.font = '22px "DM Sans"';
+      context.fillText('YOUR PHOTO GOES HERE', width / 2, photoY + photoHeight / 2);
     }
-    textTop = height * .72; maxTextWidth = width * .68;
-  } else if (templateType === 'letter') {
-    ctx.fillStyle = '#2C4A8F'; ctx.font = `36px "${font}"`; ctx.textAlign = 'left'; ctx.fillText('Dear you,', width * .16, height * .25);
-    ctx.textAlign = 'center'; textTop = height * .48; maxTextWidth = width * .66;
-  } else if (templateType === 'announcement') {
-    ctx.fillStyle = '#2C4A8F'; ctx.font = '20px "Courier Prime"'; ctx.fillText('PLEASE MAKE A NOTE', width / 2, height * .31);
-    textTop = height * .52;
+    textCenter = height * .72;
+    textWidth = width * .68;
+    fontSize = Math.round(width * .07);
+  } else if (type === 'letter') {
+    context.textAlign = 'left';
+    context.fillStyle = '#b65f43';
+    context.font = `48px "${font}"`;
+    context.fillText('Dear you,', width * .16, height * .26);
+    context.textAlign = 'center';
+    textCenter = height * .5;
+    textWidth = width * .66;
+  } else if (type === 'announcement') {
+    context.fillStyle = '#b65f43';
+    context.font = '22px "DM Sans"';
+    context.fillText('PLEASE MAKE A NOTE', width / 2, height * .3);
+    textCenter = height * .54;
   }
-  const idealSize = Math.round(width * (templateType === 'photo' ? .067 : .082));
-  let fontSize = idealSize;
-  ctx.font = `${fontSize}px "${font}"`;
-  let lines = canvasTextLines(ctx, text, maxTextWidth);
-  while (fontSize > 34 && lines.length * fontSize * 1.35 > height * .37) {
-    fontSize -= 3;
-    ctx.font = `${fontSize}px "${font}"`;
-    lines = canvasTextLines(ctx, text, maxTextWidth);
+
+  const maxTextHeight = height * (type === 'photo' ? .14 : .4);
+  let lines = [];
+  while (fontSize >= 38) {
+    context.font = `${fontSize}px "${font}"`;
+    lines = wrapLimit(context, words, textWidth);
+    if (lines.length * fontSize * 1.3 <= maxTextHeight) break;
+    fontSize -= 2;
   }
-  ctx.fillStyle = '#273553';
-  const lineHeight = fontSize * 1.35;
-  const firstY = textTop - ((lines.length - 1) * lineHeight) / 2;
-  lines.forEach((line, index) => ctx.fillText(line, width / 2, firstY + index * lineHeight));
-  ctx.fillStyle = '#767E8C'; ctx.font = '17px "Courier Prime"'; ctx.fillText('INKBACK  ·  MADE SLOWLY', width / 2, height * .91);
+  context.font = `${fontSize}px "${font}"`;
+  lines = wrapLimit(context, words, textWidth);
+  const lineHeight = fontSize * 1.3;
+  const maxLines = Math.max(1, Math.floor(maxTextHeight / lineHeight));
+  if (lines.length > maxLines) {
+    lines = lines.slice(0, maxLines);
+    lines[maxLines - 1] = `${lines[maxLines - 1].slice(0, Math.max(0, lines[maxLines - 1].length - 1))}…`;
+  }
+  context.fillStyle = '#263b45';
+  context.textAlign = 'center';
+  const firstY = textCenter - ((lines.length - 1) * lineHeight) / 2;
+  lines.forEach((line, index) => context.fillText(line, width / 2, firstY + index * lineHeight, textWidth));
+  context.fillStyle = '#68747a';
+  context.font = '18px "DM Sans"';
+  context.fillText('INKBACK · MADE SLOWLY', width / 2, height * .92);
+  templateStatus.textContent = `${width} × ${height} preview · ready to download`;
 }
-let templateDrawTimer;
-function scheduleTemplateDraw() { clearTimeout(templateDrawTimer); templateDrawTimer = setTimeout(() => { drawTemplate().catch(console.error); }, 100); }
+function scheduleTemplateDraw() {
+  window.clearTimeout(templateTimer);
+  templateTimer = window.setTimeout(() => {
+    drawTemplate().catch(error => {
+      console.error(error);
+      templateStatus.textContent = error.message || 'Could not make the preview. Check your connection and try again.';
+    });
+  }, 120);
+}
 $$('.template-type').forEach(button => button.addEventListener('click', () => {
-  $$('.template-type').forEach(option => { option.classList.remove('active'); option.setAttribute('aria-pressed', 'false'); });
-  button.classList.add('active'); button.setAttribute('aria-pressed', 'true'); templateType = button.dataset.template; scheduleTemplateDraw();
+  $$('.template-type').forEach(option => {
+    option.classList.remove('active');
+    option.setAttribute('aria-pressed', 'false');
+  });
+  button.classList.add('active');
+  button.setAttribute('aria-pressed', 'true');
+  templateType = button.dataset.template;
+  scheduleTemplateDraw();
 }));
 $('#template-text').addEventListener('input', scheduleTemplateDraw);
 $('#template-size').addEventListener('change', scheduleTemplateDraw);
 $('#template-font').addEventListener('change', scheduleTemplateDraw);
 $('#template-photo').addEventListener('change', event => {
   const file = event.target.files[0];
-  if (!file) { templateImage = null; scheduleTemplateDraw(); return; }
+  if (!file) return;
+  if (templateImageUrl) URL.revokeObjectURL(templateImageUrl);
+  templateImageUrl = URL.createObjectURL(file);
   const image = new Image();
   image.onload = () => { templateImage = image; scheduleTemplateDraw(); };
-  image.src = URL.createObjectURL(file);
+  image.onerror = () => { templateStatus.textContent = 'That photo could not be opened. Try a JPG or PNG.'; };
+  image.src = templateImageUrl;
 });
 $('#download-template').addEventListener('click', async event => {
   const button = event.currentTarget;
+  const original = button.innerHTML;
   button.disabled = true;
+  button.textContent = 'Preparing PNG…';
   try {
+    window.clearTimeout(templateTimer);
     await drawTemplate();
     const link = document.createElement('a');
     link.download = `inkback-${templateType}-${$('#template-size').value}.png`;
     link.href = templateCanvas.toDataURL('image/png');
     link.click();
-  } catch (error) { console.error(error); alert('The design could not be downloaded. Please try again after the fonts finish loading.'); }
-  button.disabled = false;
+  } catch (error) {
+    console.error(error);
+    templateStatus.textContent = error.message || 'The PNG could not be made. Please try again.';
+  } finally {
+    button.disabled = false;
+    button.innerHTML = original;
+  }
 });
-drawTemplate();
+scheduleTemplateDraw();
 
-// Load OCR only when requested. Tesseract recognizes the selected image locally.
-let ocrLibraryPromise;
+// Tesseract is downloaded only when someone chooses OCR; the image stays local.
+let tesseractPromise;
+let ocrRequest = 0;
 function loadTesseract() {
   if (window.Tesseract) return Promise.resolve(window.Tesseract);
-  if (!ocrLibraryPromise) ocrLibraryPromise = new Promise((resolve, reject) => {
+  if (!tesseractPromise) tesseractPromise = new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
-    script.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('OCR library did not start.'));
-    script.onerror = () => reject(new Error('Could not load OCR. Check your internet connection and try again.'));
+    script.onload = () => {
+      if (window.Tesseract) resolve(window.Tesseract);
+      else {
+        tesseractPromise = null;
+        reject(new Error('OCR did not start. Check your connection and try again.'));
+      }
+    };
+    script.onerror = () => {
+      tesseractPromise = null;
+      reject(new Error('Could not load OCR. Check your internet connection and try again.'));
+    };
     document.head.append(script);
   });
-  return ocrLibraryPromise;
+  return tesseractPromise;
 }
 $('#ocr-file').addEventListener('change', async event => {
   const file = event.target.files[0];
   if (!file) return;
+  const request = ++ocrRequest;
   const status = $('#ocr-status');
-  status.textContent = 'Preparing OCR in your browser…';
+  const button = $('#ocr-handwriting');
+  status.textContent = 'Getting the in-browser reader ready…';
+  button.disabled = true;
   try {
     const tesseract = await loadTesseract();
     const result = await tesseract.recognize(file, 'eng', { logger: message => {
-      if (message.status === 'recognizing text') status.textContent = `Reading your page… ${Math.round(message.progress * 100)}%`;
+      if (request === ocrRequest && message.status === 'recognizing text') {
+        status.textContent = `Reading the photo… ${Math.round(message.progress * 100)}%`;
+      }
     } });
+    if (request !== ocrRequest) return;
     $('#ocr-output').value = result.data.text.trim();
-    renderHandwriting($('#ocr-output').value, $('#ocr-preview'), 'neat');
+    renderHandwriting($('#ocr-output').value || 'No clear text found. Try another photo.', $('#ocr-preview'), 'neat');
     status.textContent = 'Done. Check the words below; clear printed text works best.';
   } catch (error) {
-    console.error(error);
-    status.textContent = error.message || 'OCR could not read this image. Try a clearer photo.';
+    if (request === ocrRequest) status.textContent = error.message || 'Could not read that photo. Try a clearer image.';
+  } finally {
+    if (request === ocrRequest) button.disabled = false;
   }
 });
-$('#ocr-output').addEventListener('input', () => renderHandwriting($('#ocr-output').value, $('#ocr-preview'), 'neat'));
+$('#ocr-output').addEventListener('input', () => renderHandwriting($('#ocr-output').value || 'Your words will appear here…', $('#ocr-preview'), 'neat'));
 $('#ocr-handwriting').addEventListener('click', () => {
+  if (!$('#ocr-output').value.trim()) {
+    $('#ocr-status').textContent = 'Choose a photo first, or type words into the box above.';
+    return;
+  }
   studioInput.value = $('#ocr-output').value;
+  selectedStyle = 'neat';
+  $$('.style-option').forEach(option => {
+    const active = option.dataset.style === selectedStyle;
+    option.classList.toggle('active', active);
+    option.setAttribute('aria-pressed', String(active));
+  });
   updateStudio();
-  $('#playground').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  $('#studio').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
 });
