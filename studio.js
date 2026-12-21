@@ -1,9 +1,17 @@
-// Handwriting studio: type a thought, choose a hand, and watch the page update.
+// Type, preview, choose from a shelf of hands, then save the page as a PNG.
 const studioInput = document.querySelector('#studio-input');
 const studioOutput = document.querySelector('#studio-output');
 const studioDoodle = document.querySelector('#studio-doodle');
 const styleButtons = [...document.querySelectorAll('.style-option')];
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const characterCount = document.querySelector('#studio-char-count');
+const downloadButton = document.querySelector('#download-studio');
+const exportStatus = document.querySelector('#studio-export-status');
+const studioReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fontFamilies = {
+  neat: 'Caveat', everyday: 'Patrick Hand', cursive: 'Homemade Apple', hurried: 'Reenie Beanie',
+  indie: 'Indie Flower', dancing: 'Dancing Script', architects: 'Architects Daughter',
+  gochi: 'Gochi Hand', handlee: 'Handlee', shadows: 'Shadows Into Light', hindi: 'Kalam'
+};
 let selectedStyle = 'neat';
 
 const doodles = {
@@ -14,6 +22,26 @@ const doodles = {
   bird: { viewBox: '0 0 80 60', paths: ['M10 38c12-23 39-26 54-8l9 1-9 6c-5 11-21 16-35 8l-15 1 8-7c-4 1-8 1-12-1Z', 'M32 36c6-8 13-10 20-9-4 5-7 10-8 16m9-10h.2m10-3 8 1'] }
 };
 
+function makeDoodle(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', doodles[name].viewBox);
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.8');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  doodles[name].paths.forEach(data => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', data);
+    svg.append(path);
+  });
+  return svg;
+}
+function drawDoodle(text) {
+  const name = Object.keys(doodles).find(word => new RegExp(`\\b${word}\\b`, 'i').test(text));
+  studioDoodle.replaceChildren();
+  if (name) studioDoodle.append(makeDoodle(name));
+}
 function drawWords(text) {
   studioOutput.replaceChildren();
   studioOutput.className = `paper-content style-${selectedStyle}`;
@@ -30,38 +58,21 @@ function drawWords(text) {
     word.style.setProperty('--tilt', `${(Math.random() * 3 - 1.5).toFixed(1)}deg`);
     word.style.setProperty('--lift', `${(Math.random() * 4 - 2).toFixed(1)}px`);
     word.style.setProperty('--space', `${(Math.random() * 2 + .5).toFixed(1)}px`);
-    if (!reducedMotion) word.style.animationDelay = `${Math.min(index * 14, 240)}ms`;
+    if (!studioReducedMotion) word.style.animationDelay = `${Math.min(index * 14, 240)}ms`;
     studioOutput.append(word);
   });
-}
-
-function drawDoodle(text) {
-  const name = Object.keys(doodles).find(word => new RegExp(`\\b${word}\\b`, 'i').test(text));
-  studioDoodle.replaceChildren();
-  if (!name) return;
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', doodles[name].viewBox);
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '1.8');
-  svg.setAttribute('stroke-linecap', 'round');
-  svg.setAttribute('stroke-linejoin', 'round');
-  doodles[name].paths.forEach(data => {
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', data);
-    svg.append(path);
-  });
-  studioDoodle.append(svg);
 }
 function updateStudio() {
   drawWords(studioInput.value);
   drawDoodle(studioInput.value);
+  characterCount.textContent = `${studioInput.value.length} / 500 characters`;
+  downloadButton.disabled = !studioInput.value.trim();
 }
 
 try {
   const savedWords = sessionStorage.getItem('inkback-studio-draft');
   if (savedWords) {
-    studioInput.value = savedWords;
+    studioInput.value = savedWords.slice(0, 500);
     sessionStorage.removeItem('inkback-studio-draft');
   }
 } catch (error) {
@@ -81,5 +92,134 @@ document.querySelector('#studio-clear').addEventListener('click', () => {
   studioInput.value = '';
   updateStudio();
   studioInput.focus();
+});
+
+function wrapCanvasText(context, text, maxWidth) {
+  const lines = [];
+  const spaceWidth = context.measureText(' ').width;
+  text.split('\n').forEach(paragraph => {
+    if (!paragraph) { lines.push([]); return; }
+    let line = [];
+    let lineWidth = 0;
+    const finishLine = () => { lines.push(line); line = []; lineWidth = 0; };
+    paragraph.split(/\s+/).forEach(word => {
+      const wordWidth = context.measureText(word).width;
+      if (wordWidth > maxWidth) {
+        if (line.length) finishLine();
+        let piece = '';
+        Array.from(word).forEach(character => {
+          if (piece && context.measureText(piece + character).width > maxWidth) {
+            line.push({ text: piece, gap: 0 });
+            finishLine();
+            piece = '';
+          }
+          piece += character;
+        });
+        if (piece) line.push({ text: piece, gap: 0 });
+        lineWidth = piece ? context.measureText(piece).width : 0;
+        return;
+      }
+      const gap = line.length ? spaceWidth : 0;
+      if (line.length && lineWidth + gap + wordWidth > maxWidth) finishLine();
+      const actualGap = line.length ? spaceWidth : 0;
+      line.push({ text: word, gap: actualGap });
+      lineWidth += actualGap + wordWidth;
+    });
+    lines.push(line);
+  });
+  return lines;
+}
+function drawCanvasDoodle(context, text) {
+  const name = Object.keys(doodles).find(word => new RegExp(`\\b${word}\\b`, 'i').test(text));
+  if (!name || typeof Path2D === 'undefined') return;
+  const paths = doodles[name].paths;
+  const viewBox = doodles[name].viewBox.split(' ').map(Number);
+  const scale = 1.05;
+  context.save();
+  context.translate(840, 1375);
+  context.scale(scale, scale);
+  context.strokeStyle = '#2C4A8F';
+  context.lineWidth = 1.8;
+  context.lineCap = 'round';
+  context.lineJoin = 'round';
+  paths.forEach(data => {
+    context.save();
+    context.scale(70 / viewBox[2], 70 / viewBox[3]);
+    context.stroke(new Path2D(data));
+    context.restore();
+  });
+  context.restore();
+}
+function makeStudioCanvas() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1920;
+  const context = canvas.getContext('2d');
+  context.fillStyle = '#FAF8F2';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.strokeStyle = 'rgba(44,74,143,.15)';
+  context.lineWidth = 1;
+  for (let y = 174; y < canvas.height; y += 76) {
+    context.beginPath(); context.moveTo(0, y); context.lineTo(canvas.width, y); context.stroke();
+  }
+  context.fillStyle = '#767E8C';
+  context.font = '20px "Courier Prime"';
+  context.fillText('A PAGE OF YOUR OWN', 80, 88);
+  context.textAlign = 'right';
+  context.fillText('INKBACK', 1000, 88);
+  context.textAlign = 'left';
+
+  const font = fontFamilies[selectedStyle] || fontFamilies.neat;
+  const fontSize = { cursive: 31, everyday: 45, hurried: 52, hindi: 43, architects: 42, shadows: 43 }[selectedStyle] || 48;
+  context.font = `${fontSize}px "${font}"`;
+  context.fillStyle = '#141C2B';
+  context.textBaseline = 'alphabetic';
+  const lines = wrapCanvasText(context, studioInput.value, 920);
+  let y = 240;
+  const lineHeight = fontSize * 1.55;
+  lines.forEach(line => {
+    let x = 80;
+    line.forEach(token => {
+      x += token.gap;
+      const tilt = (Math.random() * 2 - 1) * Math.PI / 180;
+      context.save();
+      context.translate(x, y + (Math.random() * 4 - 2));
+      context.rotate(tilt);
+      context.fillText(token.text, 0, 0);
+      context.restore();
+      x += context.measureText(token.text).width;
+    });
+    y += lineHeight;
+  });
+  drawCanvasDoodle(context, studioInput.value);
+  context.fillStyle = '#2C4A8F';
+  context.font = '24px "Caveat"';
+  context.textAlign = 'right';
+  context.fillText('— inkback', 1000, 1830);
+  return canvas;
+}
+
+downloadButton.addEventListener('click', async () => {
+  if (!studioInput.value.trim()) return;
+  const label = downloadButton.innerHTML;
+  downloadButton.disabled = true;
+  downloadButton.textContent = 'Preparing your page…';
+  exportStatus.textContent = 'Loading the selected handwriting for a clear PNG…';
+  try {
+    const font = fontFamilies[selectedStyle] || fontFamilies.neat;
+    const faces = await document.fonts.load(`48px "${font}"`, studioInput.value);
+    await Promise.all([document.fonts.ready, document.fonts.load('20px "Courier Prime"', 'A PAGE OF YOUR OWN')]);
+    if (!faces.length) throw new Error(`The ${font} font did not load. Check your internet connection and try again.`);
+    const link = document.createElement('a');
+    link.download = 'inkback-handwriting.png';
+    link.href = makeStudioCanvas().toDataURL('image/png');
+    link.click();
+    exportStatus.textContent = 'Your handwriting page is ready as a PNG. It was made in this browser.';
+  } catch (error) {
+    exportStatus.textContent = error.message || 'Could not prepare the PNG. Please try again.';
+  } finally {
+    downloadButton.innerHTML = label;
+    updateStudio();
+  }
 });
 updateStudio();
