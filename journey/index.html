@@ -38,7 +38,7 @@
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR HANDWRITING, AT YOUR PACE</p>
         <h1 id="journey-title">Small strokes.<br><em>Real progress.</em></h1>
         <p class="hero-description">A calm, step-by-step path to handwriting that feels more like you. Practise for a few minutes, notice what changes, and pick up again whenever you’re ready.</p>
-        <a class="button button-primary" href="#the-journey">See your seven stops <span aria-hidden="true">↓</span></a>
+        <a class="button button-primary" href="#the-journey">Explore the 30-day journey <span aria-hidden="true">↓</span></a>
       </div>
       <aside class="daily-card" aria-labelledby="daily-title">
         <div class="daily-card-top">
@@ -46,9 +46,9 @@
           <span id="today-date" class="daily-date"></span>
         </div>
         <p class="eyebrow">A GENTLE DAILY PROMPT</p>
-        <h2 id="daily-title">One line is enough.</h2>
-        <p id="daily-prompt" class="daily-prompt">Write one familiar sentence slowly. Let your hand settle before you worry about how it looks.</p>
-        <p id="daily-nudge" class="daily-nudge">There’s no catch-up to do. Your journey will be here when you return.</p>
+        <h2 id="daily-title">Your next practice is ready.</h2>
+        <p id="daily-prompt" class="daily-prompt">Choose a focus and a few quiet minutes. Your next session will be waiting here.</p>
+        <p id="daily-nudge" class="daily-nudge">This is a 30-session path, not a calendar deadline. Missed days never erase your progress.</p>
       </aside>
     </section>
 
@@ -113,11 +113,19 @@
             <p class="eyebrow">YOUR JOURNEY</p>
             <button class="text-button setup-edit" id="edit-goal" type="button">Change my goal</button>
           </div>
-          <p class="progress-count"><strong id="progress-count">0</strong><span>of 7 stops explored</span></p>
-          <div class="progress-track" role="progressbar" aria-label="Journey stops completed" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progress-bar">
+          <p class="progress-count"><strong id="progress-count">0</strong><span>of 30 practice days completed</span></p>
+          <div class="progress-track" role="progressbar" aria-label="Practice days completed" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progress-bar">
             <span id="progress-fill"></span>
           </div>
           <p class="progress-goal" id="goal-summary">A few minutes of practice, at your pace.</p>
+          <div class="next-practice" aria-live="polite">
+            <div>
+              <p class="eyebrow" id="next-day-label">UP NEXT · DAY 01</p>
+              <p class="next-practice-title" id="next-day-title">Settle into your writing space</p>
+              <p class="next-practice-detail" id="next-day-detail">A calm start is enough.</p>
+            </div>
+            <button class="button button-yellow" id="next-practice-button" type="button">Start next practice</button>
+          </div>
         </div>
         <div class="stat-card">
           <span class="stat-icon" aria-hidden="true">✦</span>
@@ -125,6 +133,16 @@
           <span>day streak</span>
           <p id="streak-note">Begin whenever you’re ready.</p>
         </div>
+      </div>
+      <div class="practice-record" aria-labelledby="record-title">
+        <div class="record-heading">
+          <div>
+            <p class="eyebrow">YOUR PRACTICE RECORD</p>
+            <h2 id="record-title">Every practice day counts.</h2>
+          </div>
+          <p id="record-summary">Your completed sessions and dates will appear here.</p>
+        </div>
+        <ol class="practice-record-list" id="practice-record-list" aria-label="Completed practice days and dates"></ol>
       </div>
       <p class="storage-note" id="storage-note" role="status" aria-live="polite"></p>
     </section>
@@ -171,53 +189,31 @@
       <div class="section-heading map-heading">
         <div>
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> THE PATH IS YOURS</p>
-          <h2 id="map-title">Seven stops. <em>No rush.</em></h2>
+          <h2 id="map-title">Thirty days. <em>Seven skills.</em></h2>
         </div>
-        <p class="section-intro">Pick any stop that feels useful today. There’s no lockstep order and no lost progress if life gets busy.</p>
+        <p class="section-intro">Seven familiar skill themes unfold across 30 short practice sessions. Follow the next day or open any session; your completed days stay complete, even when you take a break.</p>
       </div>
-      <div class="map-board" role="group" aria-label="Choose one of seven handwriting lessons">
-        <svg class="map-trail map-trail-desktop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M8 74 C14 74 15 43 23 43 S31 68 37 68 S44 31 50 31 S58 58 64 58 S71 26 77 26 S85 46 92 46"></path>
-        </svg>
-        <svg class="map-trail map-trail-mobile" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M50 6 C50 11 26 12 26 19 S73 25 73 33 S35 39 35 47 S70 53 70 61 S26 67 26 75 S58 81 58 89 S50 94 50 96"></path>
-        </svg>
-        <button class="journey-stop" type="button" data-stop-id="1" aria-pressed="false" aria-label="Stop 1: Grip, posture and basic strokes">
-          <span class="stop-number">01</span><span class="stop-name">Grip, posture<br>+ basic strokes</span><span class="stop-complete" aria-hidden="true">✓</span>
-        </button>
-        <button class="journey-stop" type="button" data-stop-id="2" aria-pressed="false" aria-label="Stop 2: Lowercase grouped shapes">
-          <span class="stop-number">02</span><span class="stop-name">Lowercase<br>grouped shapes</span><span class="stop-complete" aria-hidden="true">✓</span>
-        </button>
-        <button class="journey-stop" type="button" data-stop-id="3" aria-pressed="false" aria-label="Stop 3: Capitals and numbers">
-          <span class="stop-number">03</span><span class="stop-name">Capitals<br>+ numbers</span><span class="stop-complete" aria-hidden="true">✓</span>
-        </button>
-        <button class="journey-stop" type="button" data-stop-id="4" aria-pressed="false" aria-label="Stop 4: Joins">
-          <span class="stop-number">04</span><span class="stop-name">Joins</span><span class="stop-complete" aria-hidden="true">✓</span>
-        </button>
-        <button class="journey-stop" type="button" data-stop-id="5" aria-pressed="false" aria-label="Stop 5: Words and spacing">
-          <span class="stop-number">05</span><span class="stop-name">Words<br>+ spacing</span><span class="stop-complete" aria-hidden="true">✓</span>
-        </button>
-        <button class="journey-stop" type="button" data-stop-id="6" aria-pressed="false" aria-label="Stop 6: Sentences and paragraphs">
-          <span class="stop-number">06</span><span class="stop-name">Sentences<br>+ paragraphs</span><span class="stop-complete" aria-hidden="true">✓</span>
-        </button>
-        <button class="journey-stop" type="button" data-stop-id="7" aria-pressed="false" aria-label="Stop 7: A real letter">
-          <span class="stop-number">07</span><span class="stop-name">A real letter</span><span class="stop-complete" aria-hidden="true">✓</span>
-        </button>
+      <div class="map-board" role="group" aria-label="Thirty handwriting practice sessions grouped by skill">
+        <div class="journey-phases" id="journey-days"></div>
       </div>
-      <p class="map-hint"><span aria-hidden="true">↖</span> Choose a stop to open its lesson. Revisit any stop whenever you like.</p>
+      <p class="map-hint"><span aria-hidden="true">↖</span> Days count completed sessions, not calendar days. Revisit any lesson whenever you like.</p>
     </section>
 
     <section class="lesson-section wrap" id="lesson" aria-labelledby="lesson-title">
       <div class="lesson-shell">
         <div class="lesson-topline">
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR PRACTICE DESK</p>
-          <span class="lesson-step" id="lesson-step">STOP 01 / 07</span>
+          <span class="lesson-step" id="lesson-step">DAY 01 / 30</span>
         </div>
         <div class="lesson-layout">
           <div class="lesson-copy">
             <h2 id="lesson-title">Grip, posture + basic strokes</h2>
             <p class="lesson-overview" id="lesson-overview">Settle into a position that lets your hand move without strain. A relaxed grip and a few steady lines make a comfortable base for everything that follows.</p>
             <p class="goal-tip" id="goal-tip"></p>
+            <div class="lesson-task">
+              <p class="eyebrow">TODAY’S PRACTICE</p>
+              <p id="lesson-focus">Write a few relaxed lines and notice what feels comfortable.</p>
+            </div>
             <div class="stroke-demo-card">
               <div class="stroke-demo-heading">
                 <h3>Try one slow stroke</h3>
@@ -248,14 +244,20 @@
               <label class="check-row"><input type="checkbox" data-check="spacing"><span class="fake-check" aria-hidden="true"></span><span>My spacing feels comfortable</span></label>
               <p class="self-check-note">No scores, camera analysis, or right answers — just your own observations.</p>
             </div>
-            <div class="lesson-photo-card" id="lesson-photo-card">
-              <h3>Save a page from this stop</h3>
-              <p>Choose a photo of your practice to compare with your first page later.</p>
-              <label class="button button-outline upload-button" id="lesson-upload-label" for="lesson-photo-input-1">Choose a practice image</label>
-              <input class="visually-hidden" id="lesson-photo-input-1" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" data-upload-kind="lesson" data-stop-id="1" aria-describedby="lesson-photo-status media-note">
-              <p class="upload-status" id="lesson-photo-status" role="status" aria-live="polite">No photo saved for this stop.</p>
+            <div class="practice-note-card">
+              <label class="eyebrow" for="practice-note">A NOTE TO YOURSELF</label>
+              <textarea id="practice-note" rows="4" maxlength="500" placeholder="What felt comfortable today? What would you like to remember?" aria-describedby="practice-note-help practice-note-status"></textarea>
+              <p class="note-help" id="practice-note-help">Optional reflection · up to 500 characters · saved locally and included in your backup.</p>
+              <p class="note-status" id="practice-note-status" role="status" aria-live="polite">Your note will stay with this practice day.</p>
             </div>
-            <button class="button button-primary practice-done" id="practice-done" type="button">I practised today <span aria-hidden="true">✓</span></button>
+            <div class="lesson-photo-card" id="lesson-photo-card">
+              <h3>Save a page from this day</h3>
+              <p>Choose a photo of this practice to compare with your first page later.</p>
+              <label class="button button-outline upload-button" id="lesson-upload-label" for="lesson-photo-input-1">Choose a practice image</label>
+              <input class="visually-hidden" id="lesson-photo-input-1" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" data-upload-kind="lesson" data-day-id="1" aria-describedby="lesson-photo-status media-note">
+              <p class="upload-status" id="lesson-photo-status" role="status" aria-live="polite">No photo saved for this day.</p>
+            </div>
+            <button class="button button-primary practice-done" id="practice-done" type="button"><span id="practice-done-label">Finish Day 1’s practice</span><span aria-hidden="true">✓</span></button>
             <p class="practice-feedback" id="practice-feedback" role="status" aria-live="polite"></p>
           </aside>
         </div>
@@ -288,17 +290,17 @@
         <article class="comparison-card today-comparison">
           <div class="comparison-label"><span id="comparison-today-label">TODAY</span><span class="comparison-caption">Your latest saved page</span></div>
           <div class="image-frame comparison-frame">
-            <div class="image-empty"><span aria-hidden="true">▧</span><span>Save a practice photo at any stop to see it here</span></div>
+            <div class="image-empty"><span aria-hidden="true">▧</span><span>Save a practice photo from any day to see it here</span></div>
             <img id="comparison-today" alt="Your latest handwriting practice page" hidden>
           </div>
         </article>
       </div>
-      <p class="privacy-note comparison-privacy"><span class="privacy-lock" aria-hidden="true">⌑</span> Images are compressed in your browser and stored on this device when the optional backup store is available. They are never uploaded.</p>
+      <p class="privacy-note comparison-privacy"><span class="privacy-lock" aria-hidden="true">⌑</span> Local only: no login or backend. Practice photos are compressed in your browser and saved on this device when photo storage is available; nothing is uploaded.</p>
     </section>
 
     <section class="print-only" id="print-sheet" aria-label="Printable handwriting practice sheet">
       <p class="print-brand">INKBACK · YOUR JOURNEY</p>
-      <p class="print-stop" id="print-stop">STOP 01 / 07</p>
+      <p class="print-stop" id="print-stop">DAY 01 / 30</p>
       <h1 id="print-title">Grip, posture + basic strokes</h1>
       <p id="print-overview">Settle into a position that lets your hand move without strain.</p>
       <div class="print-focus"><strong>Today's focus</strong><span id="print-focus-text">A relaxed grip and a few steady lines.</span></div>

@@ -42,12 +42,15 @@
         <div class="feature-intro" data-reveal>
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A LITTLE PRACTICE, ON PAPER</p>
           <h1>Find your next<br><em>good line.</em></h1>
-          <p>Pick a gentle starting point, or make a practice page with your own words. Every sheet is ready to print at home.</p>
-          <a class="button button-primary" href="#workbook-library">Browse workbooks <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          <p>Choose from letter forms, cursive, numbers, Hindi, words, and copywork—or make a page from any text of your own. Every workbook is ready to print or save as a PDF.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#workbook-library">Browse workbooks <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="button button-outline" href="#workbook-maker">Make my own page <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          </div>
         </div>
         <aside class="hero-note" aria-label="Workbook details">
-          <span class="hero-note-number">A4</span>
-          <p>Made for a real page, with room to take your time.</p>
+          <span class="hero-note-number" id="workbook-total">50+</span>
+          <p>ready-to-print practice workbooks, plus a custom page for any words you choose.</p>
         </aside>
       </div>
     </section>
@@ -59,7 +62,7 @@
             <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> THE WORKBOOK SHELF</p>
             <h2>Choose a place to <em>begin.</em></h2>
           </div>
-          <p class="section-intro">Browse by skill, or search for the letters and words you want to practice today.</p>
+          <p class="section-intro">Browse by skill, or search for letters, words, and topics. Each card opens in the A4 maker, where you can personalize, print, or save as PDF. <a class="library-custom-link" href="#workbook-maker">Want your own text? Make a custom page <span aria-hidden="true">↗</span></a></p>
         </div>
 
         <div class="library-tools">
@@ -68,14 +71,15 @@
             <input id="workbook-search" type="search" placeholder="Search workbooks…" autocomplete="off" aria-describedby="library-count">
           </label>
           <div class="filter-list" role="group" aria-label="Filter workbooks by collection">
-            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All workbooks</button>
-            <button class="filter-chip" type="button" data-filter="basics" aria-pressed="false">Basics</button>
-            <button class="filter-chip" type="button" data-filter="cursive" aria-pressed="false">Cursive</button>
-            <button class="filter-chip" type="button" data-filter="numbers" aria-pressed="false">Numbers</button>
-            <button class="filter-chip" type="button" data-filter="hindi" aria-pressed="false">Hindi</button>
-            <button class="filter-chip" type="button" data-filter="words" aria-pressed="false">Words</button>
-            <button class="filter-chip" type="button" data-filter="sentences" aria-pressed="false">Sentences</button>
-            <button class="filter-chip" type="button" data-filter="own" aria-pressed="false">My own text</button>
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All workbooks <span class="filter-count" data-filter-count="all" aria-hidden="true">0</span></button>
+            <button class="filter-chip" type="button" data-filter="basics" aria-pressed="false">Basics <span class="filter-count" data-filter-count="basics" aria-hidden="true">0</span></button>
+            <button class="filter-chip" type="button" data-filter="cursive" aria-pressed="false">Cursive <span class="filter-count" data-filter-count="cursive" aria-hidden="true">0</span></button>
+            <button class="filter-chip" type="button" data-filter="numbers" aria-pressed="false">Numbers <span class="filter-count" data-filter-count="numbers" aria-hidden="true">0</span></button>
+            <button class="filter-chip" type="button" data-filter="hindi" aria-pressed="false">Hindi <span class="filter-count" data-filter-count="hindi" aria-hidden="true">0</span></button>
+            <button class="filter-chip" type="button" data-filter="words" aria-pressed="false">Words <span class="filter-count" data-filter-count="words" aria-hidden="true">0</span></button>
+            <button class="filter-chip" type="button" data-filter="sentences" aria-pressed="false">Sentences <span class="filter-count" data-filter-count="sentences" aria-hidden="true">0</span></button>
+            <button class="filter-chip" type="button" data-filter="mixed" aria-pressed="false">Mixed practice <span class="filter-count" data-filter-count="mixed" aria-hidden="true">0</span></button>
+            <button class="filter-chip" type="button" data-filter="own" aria-pressed="false">My own text <span class="filter-count" data-filter-count="own" aria-hidden="true">1</span></button>
           </div>
           <p class="library-count" id="library-count" aria-live="polite">Showing all workbooks</p>
         </div>
@@ -97,16 +101,16 @@
             <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR CUSTOM WORKBOOK</p>
             <h2>Make space for <em>your words.</em></h2>
           </div>
-          <p class="section-intro">Type a word or sentence on each line. Your A4 practice sheet updates as you make it yours.</p>
+          <p class="section-intro">Practice anything: a name, letters, words, sentences, or a paragraph. Your text becomes a personal A4 workbook that you can print or save as a PDF.</p>
         </div>
 
         <div class="maker-layout">
           <form class="maker-controls" id="workbook-form" autocomplete="off">
             <div class="maker-field">
-              <label class="field-label" for="practice-text">WHAT WOULD YOU LIKE TO PRACTICE?</label>
+              <label class="field-label" for="practice-text">YOUR PRACTICE TEXT · UP TO 700 CHARACTERS</label>
               <textarea id="practice-text" rows="5" maxlength="700" aria-describedby="practice-hint practice-count">Small steps
 make strong habits.</textarea>
-              <div class="field-foot"><span id="practice-hint">One word, word group, or short sentence per line.</span><span id="practice-count" aria-live="polite">0 / 700</span></div>
+              <div class="field-foot"><span id="practice-hint">Use any letters, name, words, sentences, or a paragraph. New lines make separate prompts.</span><span id="practice-count" aria-live="polite">0 / 700</span></div>
             </div>
 
             <div class="form-pair">
@@ -182,11 +186,12 @@ make strong habits.</textarea>
             </div>
             <p class="print-help">To save a PDF, choose <strong>Save as PDF</strong> (or “Print to PDF”) as the printer in your browser’s print dialog, then select <strong>Save</strong>. Paper size is A4.</p>
             <p class="maker-status" id="maker-status" role="status" aria-live="polite">Your words stay on this device.</p>
+            <p class="maker-save-note" id="personal-save-status" role="status" aria-live="polite">Your personal workbook saves automatically in this browser when you edit it. Export a backup to move it to another device.</p>
 
             <details class="backup-panel" id="backup-controls" data-backup-controls>
-              <summary>Workbook backup controls</summary>
+              <summary>Personal workbook &amp; site backup</summary>
               <div class="backup-panel-inner">
-                <p>Keep a copy of your workbook settings or restore a backup on this device.</p>
+                <p>Export or restore an Inkback backup. It includes your personal workbook settings, Journey progress and notes, design drafts, and saved Journey photos.</p>
                 <button class="button button-outline backup-action" id="backup-export" type="button" data-backup-export>Download a backup</button>
                 <label class="field-label backup-file-label" for="backup-import-file">RESTORE A BACKUP</label>
                 <input id="backup-import-file" type="file" accept="application/json,.json" data-backup-import>

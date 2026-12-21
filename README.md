@@ -1,6 +1,6 @@
 # Inkback
 
-Inkback is a free, browser-only writing site built with plain HTML, CSS, and JavaScript. It has no backend, account, or build step. The site inspires and guides; the real writing happens on paper. Progress is stored in local browser storage, and the shared backup panel can export or restore progress and Journey photos.
+Inkback is a free, browser-only handwriting practice site built with plain HTML, CSS, and JavaScript. There is no backend or login. The site inspires and guides; the real writing happens on paper. Practice progress, dates, self-checks, Journey reflections, and design drafts are stored in the current browser. Use the shared backup panel to carry supported Inkback data to another browser or device.
 
 ## Run it
 
@@ -12,35 +12,40 @@ There is no `npm install`, build command, account, backend, or API key.
 
 ## Pages
 
-- `index.html` — Home, live handwriting-style preview, reasons to write by hand, all five tools, and a fanned template preview.
+- `index.html` — Home puts the 30-day Journey, printable workbook shelf, and personal workbook maker first; the live typing demo, handwriting context, and secondary tools follow.
 - `write/index.html` — writing page with style and paper controls, doodles, a photo/caption, pagination, PNG, and print/PDF.
-- `journey/index.html` — seven practice stops, local progress, optional compressed photo uploads, reflection checks, and printable practice sheets.
-- `workbooks/index.html` — searchable workbook shelf and a custom multi-page A4 workbook maker.
-- `templates/index.html` — seven template collections and an editor with draggable layers, local drafts, undo/redo, photo framing/cropping, PNG/JPG exports, and carousel ZIP export. `templates/zip.js` writes ZIP archives without a third-party library.
+- `journey/index.html` — 30 short sessions grouped into seven skills, next-practice guidance, dated progress, optional per-day notes and self-checks, compressed photo uploads, and printable practice sheets.
+- `workbooks/index.html` — searchable library of 50+ printable ABC, cursive, number, Hindi, word, sentence, and mixed-practice sheets plus a personal multi-page A4 workbook maker.
+- `templates/index.html` — seven searchable template collections, 30 original designs, format filtering for square/portrait/Story/video/A4, and an editor with draggable layers, local drafts, undo/redo, photo framing/cropping, PNG/JPG exports, and carousel ZIP export. Social presets include a photo diary, editorial posts, Stories, product launches, a video cover, and a multi-slide starter. `templates/zip.js` writes ZIP archives without a third-party library.
 - `scan/index.html` — photo cleanup, English/Hindi OCR, editable results, text export, and a cleaned image download.
-- `backup.js` — shared IndexedDB photo storage and JSON progress/photo backup and restore.
-- `styles.css` / `script.js` — shared design and navigation; pen and scroll motion are only initialized on Home.
+- `backup.js` — shared IndexedDB photo storage and JSON backup/restore for Inkback-prefixed localStorage records and saved practice photos.
+- `styles.css` / `script.js` — shared visual system and navigation; Home-only pen/scroll motion and mobile navigation.
 
 Older root URLs (`studio.html`, `letter.html`, `practice.html`, `templates.html`, `ocr.html`, and `tools.html`) redirect to the new feature folders.
 
 ## Privacy and backups
 
-Inkback does not upload your text, practice photos, or designs. Browser localStorage keeps progress and design drafts; IndexedDB stores compressed Journey photos. Use **Backup data** near the bottom of a page to export an `inkback-backup-*.json` file or import one on this browser. Keep exported files private because they contain your local work and photos. Imports replace matching saved keys and add photos to the local photo store.
+Inkback does not upload your text, practice photos, reflection notes, or designs. There is no account and no cross-device sync unless you move a backup yourself. Browser localStorage stores Journey goals, completed-session dates, self-checks, personal notes, the current personal workbook settings, and template drafts. IndexedDB stores compressed Journey photos. The **Your data & backup** panel near the bottom of a page exports Inkback localStorage keys and stored photos to an `inkback-backup-*.json` file. Importing asks for confirmation, restores supported records, replaces matching keys, and adds/replaces photos with matching IDs. Backups are not encrypted; keep the JSON file private. Clearing browser data without a backup can remove local progress and photos.
 
 Google Fonts and the optional OCR library/language files are third-party downloads and may receive normal network request information. The photo itself is processed locally. OCR works best on printed text; handwriting can be misread, so check the result. Choose **Keep as image after cleanup** to save the actual page image without replacing handwriting with typed text.
+
+## Home and interface
+
+The Home page is intentionally ordered around the main reason to use Inkback: guided handwriting practice and printable pages. After the hero, **Start here** links directly to the 30-day Journey, workbook library, and personal workbook maker. The live handwriting-style demo and short reasons-to-write section follow; Templates and Scan remain available lower on the page and in the shared navigation. Each feature has its own folder and CSS so its tools can stay calm and quick. The shared navigation adapts to mobile, while the pen/scroll animation is loaded only on Home.
 
 ## Printing
 
 Use a page's Print / Save as PDF control and choose **Save as PDF** in the browser print dialog. Workbooks are laid out for A4 paper. Check your browser's scale and margin settings before printing a full workbook.
 
-## Templates: crop photos and export carousels
+## Templates: choose a format, crop photos, and export carousels
 
-1. Open **Templates**, choose a design, and use **Add a photo**. Select the photo layer in the Layers list or on the canvas.
-2. In **Photo crop**, choose Original, Square, Portrait (4:5), or Landscape (16:9). Adjust Zoom and the horizontal/vertical framing sliders. Drag the photo on the canvas to move the photo frame; use the crop controls to move the image inside that frame. **Reset crop** returns to the original frame and centered, unzoomed view.
-3. Enter one main message per line in **Carousel slides**. Blank lines are ignored; export supports 2–12 non-empty lines. Each line replaces the main message on one slide. The current design, paper, and other layers are kept for every slide.
-4. Choose the canvas size, then select **Download carousel ZIP**. The ZIP contains numbered PNG files. Export is generated in the browser, has a 60 MB size limit, and does not upload the design or photos. If export fails, try fewer slides, a smaller canvas, or a smaller photo.
+1. In **Templates**, search or filter by collection and canvas size. Social designs are composed for Instagram square (1080 × 1080), portrait (1080 × 1350), Story (1080 × 1920), and YouTube thumbnail (1280 × 720). The gallery preview and canvas size badge show the chosen design’s format. Selecting a design opens it at that format; change it later with **Canvas size**.
+2. Choose a photo-first layout such as **Photo diary**, then use **Add a photo**. It starts in the framed photo area behind the caption. Select the photo layer in Layers or directly on the canvas.
+3. In **Photo crop**, choose Original, Square, Portrait (4:5), or Landscape (16:9). Adjust Zoom and the horizontal/vertical framing sliders. Drag the photo on the canvas to move its frame; use the crop controls to move the image inside that frame. **Reset crop** returns it to the original frame and centered, unzoomed view.
+4. For a carousel, choose the **A softer week** starter or enter one main message per line in **Carousel slides**. Blank lines are ignored; export supports 2–12 non-empty lines. Each line becomes one numbered PNG slide while the design, paper, photo, and other layers are kept. The social carousel layout also updates its slide number on each export.
+5. Select **Download carousel ZIP**. Export is generated in the browser, has a 60 MB size limit, and does not upload the design or photos. If export fails, try fewer slides, a smaller canvas, or a smaller photo.
 
-Photo crop choices and carousel copy are part of the saved design draft and participate in undo/redo. Older drafts remain compatible and use the original, centered photo framing by default.
+Photo crop choices and carousel copy are part of the saved design draft and participate in undo/redo. Older drafts remain compatible and use the original, centered photo framing by default. The social-format gallery and photo-first layout are visual design aids, not a connection to or endorsement by any social platform.
 
 ## Build areas and manual checks
 
@@ -48,11 +53,11 @@ Inkback has no compile/build step. Feature code lives in its own folder:
 
 | Area | Main files | Quick check |
 | --- | --- | --- |
-| Shared style, navigation, Home | `index.html`, `styles.css`, `landing.css`, `script.js`, `home.js`, `backup.js` | Open Home, test the mobile menu and live typing preview, then export and import a backup. |
+| Shared style, navigation, Home | `index.html`, `styles.css`, `landing.css`, `script.js`, `home.js`, `backup.js` | Confirm Journey/workbook links appear first, test the mobile menu and live typing preview, then export and import a backup. |
 | Write | `write/index.html`, `write/write.css`, `write/write.js` | Change style/paper, add a doodle or photo, test pagination and download/print. |
-| Workbooks | `workbooks/index.html`, `workbooks/workbooks.css`, `workbooks/workbooks.js` | Filter the library, enter custom text, inspect A4 page breaks and print preview. |
-| Journey | `journey/index.html`, `journey/journey.css`, `journey/journey.js` | Set a goal, upload a practice photo, mark a lesson, reload and check saved progress. |
-| Templates | `templates/index.html`, `templates/templates.css`, `templates/templates.js`, `templates/zip.js` | Crop a photo, save/reopen a draft, enter 2–3 slide lines, download and extract the ZIP to verify numbered PNGs. `node templates/zip.test.js` checks the ZIP writer. |
+| Workbooks | `workbooks/index.html`, `workbooks/workbooks.css`, `workbooks/workbooks.js` | Check ABC/cursive/Hindi presets and counts, enter personal text, reload to confirm it returns, inspect A4 page breaks, and test backup restore. |
+| Journey | `journey/index.html`, `journey/journey.css`, `journey/journey.js` | Set a goal, save a per-day reflection, complete a session, reload, and check its dated record and saved progress. |
+| Templates | `templates/index.html`, `templates/templates.css`, `templates/templates.js`, `templates/zip.js` | Filter the gallery by Social media and by Story/portrait/square, open designs to check their canvas ratio, crop a photo in Photo diary, save/reopen a draft, and export 2–3 carousel lines to a ZIP with numbered PNGs. `node templates/zip.test.js` checks the ZIP writer. |
 | Scan | `scan/index.html`, `scan/scan.css`, `scan/scan.js` | Upload a page, adjust/crop it, run OCR, edit and download text, and keep the cleaned image. |
 | Compatibility and run guide | Root legacy pages and `README.md` | Open the old root URLs listed above and confirm each redirects to its feature page. |
 

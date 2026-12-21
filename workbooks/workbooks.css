@@ -5,7 +5,9 @@ body { font-size: 17px; }
 .workbooks-hero .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 42px; }
 .workbooks-hero .feature-intro { margin: 0; }
 .workbooks-hero .feature-intro h1 { font-size: clamp(56px, 7vw, 88px); }
-.workbooks-hero .button { margin-top: 26px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.hero-actions .button { margin-top: 0; }
+.hero-actions .button-outline { min-height: 50px; }
 .hero-note { width: 236px; min-width: 190px; padding: 22px; border: 1px solid var(--line); background: rgb(255 254 248 / 70%); transform: rotate(3deg); }
 .hero-note-number { display: block; color: var(--wb-navy); font: 800 52px/.95 var(--serif); letter-spacing: -.07em; }
 .hero-note p { margin: 12px 0 0; color: var(--ink-soft); font-size: 16px; line-height: 1.45; }
@@ -17,14 +19,23 @@ body { font-size: 17px; }
 .search-box { position: relative; display: block; max-width: 570px; margin-bottom: 19px; }
 .search-box svg { position: absolute; top: 15px; left: 15px; width: 20px; height: 20px; color: var(--muted); }
 .search-box input { min-height: 52px; padding: 10px 15px 10px 46px; background: #fff; }
+.library-custom-link { display: inline-block; margin-top: 9px; color: var(--wb-navy); font-size: 15px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.library-custom-link span { display: inline-block; margin-left: 3px; }
 .filter-list { display: flex; flex-wrap: wrap; gap: 9px; }
-.filter-chip { min-height: 43px; padding: 7px 15px; border: 1px solid var(--line); border-radius: 0; background: transparent; font-size: 16px; font-weight: 600; transition: color .2s, background .2s, border-color .2s; }
+.filter-chip { min-height: 43px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 0; background: transparent; font-size: 16px; font-weight: 600; transition: color .2s, background .2s, border-color .2s; }
 .filter-chip:hover, .filter-chip.is-active { color: var(--paper); border-color: var(--ink); background: var(--ink); }
 .filter-chip[data-filter="own"].is-active { color: var(--ink); border-color: var(--accent); background: var(--accent); }
+.filter-chip:focus-visible, .library-custom-link:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; }
+.filter-count { min-width: 22px; height: 22px; display: inline-grid; place-items: center; padding: 0 5px; color: var(--ink-soft); border-radius: 50%; background: var(--bg-deep); font-size: 12px; font-weight: 800; line-height: 1; }
+.filter-chip.is-active .filter-count { color: var(--ink); background: rgb(255 255 255 / 88%); }
+.filter-chip[data-filter="own"].is-active .filter-count { background: rgb(255 255 255 / 65%); }
 .library-count { min-height: 24px; margin: 15px 0 0; color: var(--muted); font-size: 15px; }
 .workbook-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .workbook-card { position: relative; min-width: 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 19px; padding: 20px; border: 1px solid var(--line); background: #fffefa; clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%); transition: transform .2s, background .2s; }
 .workbook-card:hover { background: #fff; transform: translateY(-3px); }
+.custom-workbook-card { border-color: var(--accent-dark); background: #fbf6e9; }
+.custom-workbook-card .workbook-thumbnail { background: #eee2bd; }
+.custom-workbook-card .card-category { color: var(--wb-navy); }
 .workbook-thumbnail { width: 112px; aspect-ratio: 210 / 297; display: grid; place-items: center; background: var(--bg-deep); }
 .thumbnail-page { position: relative; width: 84%; height: 92%; padding: 10% 9%; overflow: hidden; background: #fffefa; border: 1px solid rgb(23 21 18 / 14%); box-shadow: 0 3px 8px rgb(23 21 18 / 12%); }
 .thumbnail-title { display: block; height: 6px; margin-bottom: 11%; background: var(--ink); opacity: .75; }
@@ -48,7 +59,8 @@ body { font-size: 17px; }
 .empty-library h3 { margin: 0 0 9px; font-size: 25px; }
 .empty-library p { max-width: 430px; margin: 0 auto 18px; color: var(--ink-soft); font-size: 16px; }
 .empty-library .button { min-height: 48px; }
-.maker-section { background: var(--sage); }
+.maker-section { background: var(--sage); scroll-margin-top: 84px; }
+.library-section { scroll-margin-top: 84px; }
 .maker-heading { margin-bottom: 28px; }
 .maker-layout { display: grid; grid-template-columns: minmax(300px, .83fr) minmax(0, 1.17fr); align-items: start; gap: 28px; }
 .maker-controls { min-width: 0; padding: 27px; border: 1px solid var(--line); background: var(--paper); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
@@ -76,6 +88,7 @@ body { font-size: 17px; }
 .print-help { margin: 13px 0 0; padding: 12px 13px; border-left: 3px solid var(--accent); background: #f7f1e3; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
 .print-help strong { color: var(--ink); }
 .maker-status { min-height: 25px; margin: 11px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.maker-save-note { margin: 5px 0 0; color: var(--wb-navy); font-size: 15px; line-height: 1.5; }
 .backup-panel { margin-top: 15px; border-top: 1px solid var(--line); }
 .backup-panel summary { padding: 13px 0 0; color: var(--wb-navy); cursor: pointer; font-size: 15px; font-weight: 700; }
 .backup-panel-inner { padding-top: 9px; }
@@ -138,6 +151,7 @@ body { font-size: 17px; }
   body { font-size: 16px; }
   .workbooks-hero .wrap { display: block; }
   .workbooks-hero .feature-intro h1 { font-size: clamp(48px, 12vw, 66px); }
+  .hero-actions .button { flex: 1 1 190px; justify-content: center; }
   .hero-note { width: 180px; margin: 32px 8px 0 auto; }
   .section-heading { display: block; }
   .section-intro { margin-top: 13px; font-size: 16px; }
@@ -161,6 +175,7 @@ body { font-size: 17px; }
   .form-pair { grid-template-columns: 1fr; }
   .learner-inputs.form-pair { grid-template-columns: 1fr; }
   .filter-chip { min-height: 40px; padding-inline: 11px; font-size: 15px; }
+  .filter-count { min-width: 20px; height: 20px; }
   .workbook-card { grid-template-columns: 82px minmax(0, 1fr); gap: 12px; }
   .workbook-thumbnail { width: 82px; }
   .card-copy h3 { font-size: 19px; }

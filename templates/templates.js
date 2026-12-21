@@ -20,9 +20,18 @@
     { id: 'letter-thanks', category: 'Letters and cards', title: 'A proper thank you', layout: 'letter', text: 'Thank you for showing up, and for making ordinary days feel lighter.', kicker: 'WITH GRATITUDE', paper: '#F4E0A4', ink: '#141210', accent: '#1C2F6B', font: 'Homemade Apple', mark: '✉', preview: 'Thank you<br>for being here.', style: 'ruled' },
     { id: 'letter-birthday', category: 'Letters and cards', title: 'Birthday wishes', layout: 'letter', text: 'Another year of you. What a lovely thing to celebrate.', kicker: 'OPEN ON YOUR DAY', paper: '#DFE5F0', ink: '#141210', accent: '#1C2F6B', font: 'Dancing Script', mark: '✳', preview: 'Another year<br>of <em>you.</em>', style: 'ruled' },
 
-    { id: 'social-moment', category: 'Social media', title: 'A moment to keep', layout: 'social', text: 'Somewhere between the first cup and the last light.', kicker: 'LITTLE MOMENTS', paper: '#141210', ink: '#F5EEDC', accent: '#F2B826', font: 'Caveat', mark: '↗', preview: 'A moment<br>to <em>keep.</em>', style: 'night' },
-    { id: 'social-sunday', category: 'Social media', title: 'Sunday note', layout: 'social', text: 'A slower Sunday is still a plan.', kicker: 'SUNDAY / 09:14 AM', paper: '#DFE5F0', ink: '#1C2F6B', accent: '#F2B826', font: 'Patrick Hand', mark: '☼', preview: 'A slower<br>Sunday.', style: 'plain' },
-    { id: 'social-caption', category: 'Social media', title: 'A caption in ink', layout: 'social', text: 'Wish you could hear this quiet.', kicker: 'FROM THE CAMERA ROLL', paper: '#1C2F6B', ink: '#F5EEDC', accent: '#F2B826', font: 'Dancing Script', mark: '✦', preview: 'Wish you<br>could hear<br>the quiet.', style: 'blueprint' },
+    { id: 'social-moment', category: 'Social media', title: 'A moment to keep', layout: 'social-editorial', format: 'square', text: 'Somewhere between the first cup and the last light.', kicker: 'LITTLE MOMENTS · 01', paper: '#F5EEDC', ink: '#141210', accent: '#F2B826', font: 'Caveat', mark: '↗', preview: 'A moment<br>to <em>keep.</em>', style: 'plain' },
+    { id: 'social-sunday', category: 'Social media', title: 'Sunday note', layout: 'social-editorial', format: 'square', text: 'A slower Sunday is still a plan.', kicker: 'SUNDAY · TAKE YOUR TIME', paper: '#F4E0A4', ink: '#141210', accent: '#1C2F6B', font: 'Patrick Hand', mark: '☼', preview: 'A slower<br>Sunday.', style: 'plain' },
+    { id: 'social-caption', category: 'Social media', title: 'A caption in ink', layout: 'social-story', format: 'story', text: 'Wish you could hear this quiet.', kicker: 'FROM THE CAMERA ROLL', paper: '#141210', ink: '#F5EEDC', accent: '#F2B826', font: 'Dancing Script', mark: '✦', preview: 'Wish you<br>could hear<br>the quiet.', style: 'night' },
+    { id: 'social-photo-diary', category: 'Social media', title: 'Photo diary', layout: 'social-photo', format: 'portrait', text: 'A little piece of today.', kicker: 'LIFE LATELY · 01', paper: '#F5EEDC', ink: '#141210', accent: '#F2B826', font: 'Caveat', mark: '↗', preview: 'A little piece<br>of today.', style: 'plain', textY: 83, textSize: .063 },
+    { id: 'social-carousel-notes', category: 'Social media', title: 'A softer week', layout: 'social-carousel', format: 'square', text: 'A softer week starts here.', kicker: 'NOTES TO KEEP · 01', paper: '#F4E0A4', ink: '#141210', accent: '#1C2F6B', font: 'Kalam', mark: '↗', preview: 'A softer week<br>starts here.', style: 'plain', carouselText: 'A softer week starts here.\nKeep one small promise.\nLeave room to begin again.' },
+    { id: 'social-product-drop', category: 'Social media', title: 'Small-batch drop', layout: 'social-product', format: 'portrait', text: 'Small batch, made slowly.', kicker: 'JUST MADE · 01', paper: '#141210', ink: '#F5EEDC', accent: '#F2B826', font: 'Caveat', mark: '01', preview: 'Made slowly.<br>Kept <em>close.</em>', style: 'night', textY: 70, textSize: .07 },
+    { id: 'social-creator-tip', category: 'Social media', title: 'A note to save', layout: 'social-editorial', format: 'portrait', text: 'Save this for a day you need it.', kicker: 'A NOTE TO KEEP · 02', paper: '#F5EEDC', ink: '#141210', accent: '#F2B826', font: 'Kalam', mark: '✳', preview: 'A note for<br>the days you<br><em>need it.</em>', style: 'plain', textY: 55, textSize: .083 },
+    { id: 'social-story-prompt', category: 'Social media', title: 'A question for today', layout: 'social-story', format: 'story', text: 'What are you making room for?', kicker: 'A LITTLE CHECK-IN', paper: '#F2B826', ink: '#141210', accent: '#141210', font: 'Caveat', mark: '♡', preview: 'What are you<br>making room for?', style: 'plain', textY: 53, textSize: .09 },
+    { id: 'social-event-story', category: 'Social media', title: 'You’re invited', layout: 'social-story', format: 'story', text: 'A little gathering, a lot to catch up on.', kicker: 'SAVE THE DATE · 06.21', paper: '#F5EEDC', ink: '#141210', accent: '#F2B826', font: 'Dancing Script', mark: '✉', preview: 'You’re<br><em>invited.</em>', style: 'ruled', textY: 54, textSize: .09 },
+    { id: 'social-video-cover', category: 'Social media', title: 'Make room to focus', layout: 'social-video', format: 'youtube', text: '3 ways to make room for focus.', kicker: 'A SMALL RESET · INKBACK', paper: '#F5EEDC', ink: '#141210', accent: '#F2B826', font: 'Kalam', mark: '▶', preview: 'Make room<br>to <em>focus.</em>', style: 'plain', textX: 14, textY: 54, textAlign: 'left', textWidth: .64, textSize: .085 },
+    { id: 'social-launch-post', category: 'Social media', title: 'A new thing is here', layout: 'social-product', format: 'portrait', text: 'A new little thing, made with care.', kicker: 'INTRODUCING · 01', paper: '#F2B826', ink: '#141210', accent: '#1C2F6B', font: 'Dancing Script', mark: '✦', preview: 'Made with<br><em>care.</em>', style: 'plain', textY: 69, textSize: .078 },
+    { id: 'social-moodboard', category: 'Social media', title: 'Currently collecting', layout: 'social-editorial', format: 'square', text: 'Good light, slow mornings, fresh pages.', kicker: 'CURRENTLY COLLECTING · 03', paper: '#141210', ink: '#F5EEDC', accent: '#F2B826', font: 'Caveat', mark: '✳', preview: 'Good light.<br>Slow mornings.', style: 'night' },
 
     { id: 'notes-revision', category: 'Study notes', title: 'Revision, one thing at a time', layout: 'notes', text: 'ONE THING AT A TIME\nRead the page.\nMark what matters.\nTake a small break.', kicker: 'STUDY NOTE NO. 01', paper: '#FFFCF4', ink: '#141210', accent: '#1C2F6B', font: 'Patrick Hand', mark: '✓', preview: 'ONE THING AT A TIME<br>Read the page.<br>Mark what matters.', style: 'notebook' },
     { id: 'notes-ideas', category: 'Study notes', title: 'A page for ideas', layout: 'notes', text: 'QUESTIONS TO KEEP\nWhat surprised me?\nWhat do I want to try?\nWhat can wait until tomorrow?', kicker: 'THINKING ON PAPER', paper: '#F4E0A4', ink: '#141210', accent: '#1C2F6B', font: 'Kalam', mark: '✎', preview: 'QUESTIONS TO KEEP<br>What surprised me?<br>What can wait?', style: 'notebook' },
@@ -59,6 +68,8 @@
     nav: document.querySelector('.nav'),
     navLinks: document.getElementById('nav-links'),
     search: document.getElementById('template-search'),
+    formatFilter: document.getElementById('format-filter'),
+    total: document.getElementById('template-total'),
     filterList: document.getElementById('filter-list'),
     grid: document.getElementById('template-grid'),
     count: document.getElementById('results-count'),
@@ -93,6 +104,7 @@
   };
 
   let activeCategory = 'All';
+  let activeFormat = 'all';
   let state = makeProject(templates[0]);
   let activeDraftId = null;
   let undoStack = [];
@@ -110,18 +122,26 @@
       layout: template.layout,
       kicker: template.kicker,
       themeAccent: template.accent,
-      format: 'square',
+      format: template.format || 'square',
       paper: template.paper,
       paperStyle: template.style,
-      carouselText: '',
+      carouselText: template.carouselText || '',
       layers: [
         {
           id: makeId(), type: 'text', name: 'Main message', text: template.text,
-          font: template.font, color: template.ink, x: template.layout === 'letter' || template.layout === 'notes' ? 24 : 50,
-          y: template.layout === 'letter' ? 53 : template.layout === 'notes' ? 54 : 51,
-          size: template.layout === 'notes' ? .038 : .071, align: template.layout === 'letter' || template.layout === 'notes' ? 'left' : 'center', maxWidth: template.layout === 'letter' || template.layout === 'notes' ? .68 : .78
+          font: template.font, color: template.ink,
+          x: template.textX ?? (template.layout === 'letter' || template.layout === 'notes' ? 24 : 50),
+          y: template.textY ?? (template.layout === 'letter' ? 53 : template.layout === 'notes' ? 54 : 51),
+          size: template.textSize ?? (template.layout === 'notes' ? .038 : .071),
+          align: template.textAlign || (template.layout === 'letter' || template.layout === 'notes' ? 'left' : 'center'),
+          maxWidth: template.textWidth ?? (template.layout === 'letter' || template.layout === 'notes' ? .68 : .78)
         },
-        { id: makeId(), type: 'stamp', name: 'Little stamp', text: template.mark, color: template.accent, x: 84, y: 83, size: .07 }
+        {
+          id: makeId(), type: 'stamp', name: 'Little stamp', text: template.mark, color: template.accent,
+          x: template.layout === 'social-story' ? 88 : template.layout === 'social-photo' ? 90 : 84,
+          y: template.layout === 'social-story' ? 95 : template.layout === 'social-photo' ? 94 : 83,
+          size: .07
+        }
       ],
       selectedId: null
     };
@@ -198,6 +218,7 @@
 
   function renderFilters() {
     const options = ['All', ...collections];
+    els.total.textContent = `01 — ${templates.length} DESIGNS`;
     els.filterList.innerHTML = options.map(category => {
       const amount = category === 'All' ? templates.length : templates.filter(item => item.category === category).length;
       return `<button class="filter-chip" type="button" data-category="${escapeHtml(category)}" aria-pressed="${category === activeCategory}">${escapeHtml(category)} <span aria-hidden="true">${amount}</span></button>`;
@@ -208,17 +229,21 @@
     const query = els.search.value.trim().toLowerCase();
     const visible = templates.filter(item => {
       const categoryMatches = activeCategory === 'All' || item.category === activeCategory;
-      const searchMatches = !query || `${item.title} ${item.category} ${item.text} ${item.kicker}`.toLowerCase().includes(query);
-      return categoryMatches && searchMatches;
+      const formatMatches = activeFormat === 'all' || (item.format || 'square') === activeFormat;
+      const searchMatches = !query || `${item.title} ${item.category} ${item.text} ${item.kicker} ${formats[item.format || 'square'].name}`.toLowerCase().includes(query);
+      return categoryMatches && formatMatches && searchMatches;
     });
     els.count.textContent = `${visible.length} ${visible.length === 1 ? 'design' : 'designs'}`;
     els.empty.hidden = visible.length > 0;
     els.grid.innerHTML = visible.map(item => {
       const isSelected = state.templateId === item.id;
+      const format = formats[item.format || 'square'];
+      const ratio = `${format.w} / ${format.h}`;
       const artClass = ['template-preview-art', `is-${item.layout}`, item.style === 'blueprint' ? 'is-blueprint' : item.style === 'night' ? 'is-night' : ''].filter(Boolean).join(' ');
       return `<article class="template-card">
-        <button class="template-card-button" type="button" data-template-id="${escapeHtml(item.id)}" aria-pressed="${isSelected}" aria-label="Preview and use ${escapeHtml(item.title)}, ${escapeHtml(item.category)}">
-          <span class="template-preview" style="--card-paper:${item.paper};--card-ink:${item.ink};--preview-accent:${item.accent};--card-rotate:${isSelected ? '0deg' : '-2deg'}">
+        <button class="template-card-button" type="button" data-template-id="${escapeHtml(item.id)}" aria-pressed="${isSelected}" aria-label="Preview and use ${escapeHtml(item.title)}, ${escapeHtml(item.category)}, ${escapeHtml(format.name)}">
+          <span class="template-preview" style="--card-paper:${item.paper};--card-ink:${item.ink};--preview-accent:${item.accent};--card-rotate:${isSelected ? '0deg' : '-2deg'};--card-ratio:${ratio}">
+            <span class="template-format-badge">${escapeHtml(format.name)} · ${format.outW.toLocaleString()} × ${format.outH.toLocaleString()}</span>
             <span class="${artClass}">
               <span class="preview-kicker">${escapeHtml(item.kicker)}</span>
               <span class="preview-copy">${item.preview}</span>
@@ -226,7 +251,7 @@
             </span>
           </span>
         </button>
-        <div class="template-card-info"><div class="template-card-copy"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.category)}</p></div><button class="template-use-label" type="button" data-template-id="${escapeHtml(item.id)}">${isSelected ? 'In editor ✓' : 'Use design ↗'}</button></div>
+        <div class="template-card-info"><div class="template-card-copy"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.category)} · ${escapeHtml(format.name)}</p></div><button class="template-use-label" type="button" data-template-id="${escapeHtml(item.id)}">${isSelected ? 'In editor ✓' : 'Use design ↗'}</button></div>
       </article>`;
     }).join('');
   }
@@ -441,6 +466,101 @@
         context.fillText('INKBACK  ·  A MOMENT', width * .9, height * .91);
         context.globalAlpha = 1;
         break;
+      case 'social-editorial': {
+        context.strokeStyle = accent;
+        context.lineWidth = Math.max(2, width * .003);
+        context.globalAlpha = .75;
+        context.beginPath(); context.arc(width * .79, height * .31, width * .105, 0, Math.PI * 2); context.stroke();
+        context.beginPath(); context.arc(width * .79, height * .31, width * .075, 0, Math.PI * 2); context.stroke();
+        context.globalAlpha = 1;
+        context.fillStyle = accent;
+        context.fillRect(width * .09, height * .82, width * .16, Math.max(3, width * .006));
+        context.font = `700 ${Math.max(9, width * .012)}px "DM Sans", sans-serif`;
+        context.fillText('SAVE THIS NOTE  ·  INKB / 01', width * .09, height * .89, width * .74);
+        break;
+      }
+      case 'social-photo': {
+        const frameX = width * .105, frameY = height * .205, frameW = width * .79, frameH = height * .47;
+        context.fillStyle = isDark ? '#30302D' : '#E6D9BC';
+        context.fillRect(frameX, frameY, frameW, frameH);
+        context.fillStyle = accent;
+        context.globalAlpha = .42;
+        context.beginPath(); context.arc(width * .68, height * .34, width * .16, 0, Math.PI * 2); context.fill();
+        context.globalAlpha = .55;
+        context.beginPath(); context.moveTo(frameX, frameY + frameH * .78); context.lineTo(width * .39, frameY + frameH * .28); context.lineTo(width * .60, frameY + frameH * .53); context.lineTo(width * .76, frameY + frameH * .34); context.lineTo(frameX + frameW, frameY + frameH * .76); context.lineTo(frameX + frameW, frameY + frameH); context.lineTo(frameX, frameY + frameH); context.closePath(); context.fill();
+        context.globalAlpha = 1;
+        context.strokeStyle = lightInk;
+        context.lineWidth = Math.max(1, width * .0018);
+        context.strokeRect(frameX, frameY, frameW, frameH);
+        context.fillStyle = isDark ? '#F5EEDC' : '#141210';
+        context.font = `700 ${Math.max(10, width * .014)}px "DM Sans", sans-serif`;
+        context.textAlign = 'center';
+        context.fillText('YOUR PHOTO GOES HERE', width * .5, frameY + frameH * .55);
+        context.textAlign = 'left';
+        break;
+      }
+      case 'social-carousel': {
+        const slide = Math.max(1, Number(project.slideNumber) || 1);
+        const total = Math.max(1, Number(project.slideCount) || 5);
+        context.fillStyle = ink;
+        context.font = `800 ${Math.max(12, width * .018)}px "DM Sans", sans-serif`;
+        context.textAlign = 'right';
+        context.fillText(`${String(slide).padStart(2, '0')}  /  ${String(total).padStart(2, '0')}`, width * .88, height * .13);
+        context.textAlign = 'left';
+        context.fillStyle = accent;
+        context.fillRect(width * .09, height * .83, width * .82, Math.max(3, width * .005));
+        context.fillStyle = ink;
+        context.font = `700 ${Math.max(9, width * .012)}px "DM Sans", sans-serif`;
+        context.fillText('SWIPE FOR THE NEXT NOTE  →', width * .09, height * .89, width * .8);
+        break;
+      }
+      case 'social-story': {
+        context.fillStyle = accent;
+        const gap = width * .012, barW = (width * .82 - gap * 4) / 5;
+        for (let index = 0; index < 5; index += 1) {
+          context.globalAlpha = index === 0 ? 1 : .32;
+          context.fillRect(width * .09 + index * (barW + gap), height * .105, barW, Math.max(3, width * .006));
+        }
+        context.globalAlpha = 1;
+        context.font = `700 ${Math.max(9, width * .012)}px "DM Sans", sans-serif`;
+        context.fillText('A MOMENT FOR YOURSELF', width * .09, height * .16, width * .8);
+        context.strokeStyle = accent;
+        context.lineWidth = Math.max(2, width * .003);
+        context.strokeRect(width * .09, height * .83, width * .82, height * .065);
+        context.textAlign = 'center';
+        context.font = `700 ${Math.max(10, width * .014)}px "DM Sans", sans-serif`;
+        context.fillText('TAP TO KEEP READING  ↗', width * .5, height * .864, width * .75);
+        context.textAlign = 'left';
+        break;
+      }
+      case 'social-product': {
+        context.fillStyle = accent;
+        context.beginPath(); context.arc(width * .5, height * .43, width * .22, 0, Math.PI * 2); context.fill();
+        context.fillStyle = isDark ? '#141210' : '#F5EEDC';
+        context.globalAlpha = .74;
+        context.beginPath(); context.arc(width * .5, height * .43, width * .17, 0, Math.PI * 2); context.fill();
+        context.globalAlpha = 1;
+        context.strokeStyle = isDark ? '#F5EEDC' : '#141210';
+        context.lineWidth = Math.max(2, width * .002);
+        context.beginPath(); context.arc(width * .5, height * .43, width * .22, 0, Math.PI * 2); context.stroke();
+        context.fillStyle = isDark ? '#F5EEDC' : '#141210';
+        context.textAlign = 'center';
+        context.font = `800 ${Math.max(10, width * .014)}px "DM Sans", sans-serif`;
+        context.fillText('FEATURED FIND  ·  01', width * .5, height * .17);
+        context.textAlign = 'left';
+        break;
+      }
+      case 'social-video': {
+        context.fillStyle = accent;
+        context.fillRect(width * .75, height * .18, width * .16, height * .64);
+        context.fillStyle = isDark ? '#141210' : '#F5EEDC';
+        context.beginPath();
+        context.moveTo(width * .805, height * .405); context.lineTo(width * .805, height * .595); context.lineTo(width * .88, height * .5); context.closePath(); context.fill();
+        context.fillStyle = ink;
+        context.font = `700 ${Math.max(9, width * .013)}px "DM Sans", sans-serif`;
+        context.fillText('INKBACK · A SMALL RESET', width * .09, height * .88, width * .65);
+        break;
+      }
       case 'festival':
         context.strokeStyle = accent;
         context.fillStyle = accent;
@@ -869,15 +989,18 @@
         resizeContext.fillRect(0, 0, resized.width, resized.height);
         resizeContext.drawImage(image, 0, 0, resized.width, resized.height);
         const source = resized.toDataURL('image/jpeg', .84);
+        const isPhotoLayout = state.layout === 'social-photo';
         const layer = {
           id: makeId(), type: 'image', name: file.name.replace(/\.[^.]+$/, '').slice(0, 28) || 'Photo',
-          src: source, x: 50, y: 49, width: .46, ratio: resized.width / resized.height,
-          cropAspect: 'original', cropZoom: 1, cropX: 50, cropY: 50,
+          src: source, x: 50, y: isPhotoLayout ? 43 : 49, width: isPhotoLayout ? .78 : .46, ratio: resized.width / resized.height,
+          cropAspect: isPhotoLayout ? 'landscape' : 'original', cropZoom: 1, cropX: 50, cropY: 50,
           opacity: 1, rotation: 0
         };
         imageCache.delete(source);
         mutate(() => {
-          state.layers.push(layer);
+          const mainTextIndex = isPhotoLayout ? state.layers.findIndex(item => item.type === 'text') : -1;
+          if (mainTextIndex >= 0) state.layers.splice(mainTextIndex, 0, layer);
+          else state.layers.push(layer);
           state.selectedId = layer.id;
         }, 'Photo added. It stays on this device.');
       };
@@ -999,6 +1122,8 @@
         const slideProject = JSON.parse(JSON.stringify(projectSnapshot));
         const slideMessage = slideProject.layers.find(layer => layer.id === messageLayer.id);
         slideMessage.text = lines[index];
+        slideProject.slideNumber = index + 1;
+        slideProject.slideCount = lines.length;
         const blob = await renderProjectPng(slideProject);
         totalBytes += blob.size;
         if (totalBytes > MAX_CAROUSEL_ZIP_BYTES) {
@@ -1053,6 +1178,10 @@
       renderGallery();
     });
     els.search.addEventListener('input', renderGallery);
+    els.formatFilter.addEventListener('change', () => {
+      activeFormat = els.formatFilter.value;
+      renderGallery();
+    });
     els.grid.addEventListener('click', event => {
       const button = event.target.closest('[data-template-id]');
       if (!button) return;

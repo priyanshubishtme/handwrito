@@ -7,72 +7,116 @@
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   };
 
-  // Each lesson has one continuous SVG path so a single pen movement can be replayed.
-  const lessons = [
+  // Thirty short sessions revisit seven core skills, building from comfortable movement to everyday writing.
+  const themes = [
     {
       id: 1,
-      title: 'Grip, posture + basic strokes',
-      overview: 'Settle into a position that lets your hand move without strain. A relaxed grip and a few steady lines make a comfortable base for everything that follows.',
-      instruction: 'Move from your shoulder or forearm for a long, easy line.',
-      focus: 'Sit comfortably, loosen your fingers, and draw a slow line without pressing hard.',
+      name: 'Grip, posture + basic strokes',
+      overview: 'Start with comfort: a relaxed grip, a steady writing position, and gentle movements. There is no need to press hard or make a perfect line.',
       path: 'M24 83 C62 82 88 80 126 79 S184 78 216 76',
-      mistakes: ['Squeezing the pen until your fingers tire.', 'Leaning close or twisting your wrist to reach the line.', 'Rushing the first few strokes.']
+      mistakes: ['Squeezing the pen until your fingers tire.', 'Leaning close or twisting your wrist to reach the line.', 'Rushing the first few strokes.'],
+      sessions: [
+        { title: 'Settle into your writing space', instruction: 'Let your shoulders drop and make one easy line from left to right.', focus: 'Set up comfortably, then write three slow lines. Notice how your hand feels rather than judging the result.' },
+        { title: 'Find a lighter grip', instruction: 'Hold the pen softly enough that your fingers can still move.', focus: 'Write a short row of loops or lines. Pause once to loosen your fingers and continue with less pressure.' },
+        { title: 'Follow a steady baseline', instruction: 'Let your forearm guide a line that travels at an easy pace.', focus: 'Write one short sentence on lined paper. Notice whether your words stay near the line without forcing them.' },
+        { title: 'Make a calm stroke pattern', instruction: 'Repeat one simple stroke at the same relaxed speed.', focus: 'Make a row of gentle curves, then a row of straight strokes. Keep the movement comfortable and unhurried.' }
+      ]
     },
     {
       id: 2,
-      title: 'Lowercase grouped shapes',
-      overview: 'Build lowercase letters from a few familiar movement families: round shapes, tall stems, and small arches. Practising a group at a time makes size and rhythm easier to notice.',
-      instruction: 'Trace one easy oval, then let it flow into a small arch.',
-      focus: 'Make a row of round letters, then a row of short arches. Keep them a similar height.',
+      name: 'Lowercase grouped shapes',
+      overview: 'Build lowercase letters from familiar families: round shapes, arches, tall stems, and letters that drop below the line. Work on one movement at a time.',
       path: 'M111 83 C74 83 56 69 58 48 C60 27 91 23 109 38 C126 52 119 73 109 82 C98 93 79 83 83 67 C87 52 107 47 125 54 C145 62 158 71 174 74 C190 78 204 77 217 75',
-      mistakes: ['Making round letters too narrow or too large beside their neighbours.', 'Lifting the pen when a relaxed continuous movement feels comfortable.', 'Pressing harder at the top of each curve.']
+      mistakes: ['Making round letters too narrow or too large beside their neighbours.', 'Lifting the pen when a relaxed continuous movement feels comfortable.', 'Pressing harder at the top of each curve.'],
+      sessions: [
+        { title: 'Round letters, one easy oval', instruction: 'Trace a loose oval, then let it close without a sharp corner.', focus: 'Practise a small row of o, a, and e. Aim for a similar, comfortable height rather than identical shapes.' },
+        { title: 'Arches with a soft rhythm', instruction: 'Move up and over each arch without tightening your fingers.', focus: 'Write a few rows of n, m, and h. Keep the arches relaxed and leave each letter enough room.' },
+        { title: 'Tall stems that feel even', instruction: 'Start near the top and bring each stem down with light pressure.', focus: 'Practise l, t, and k beside short letters. Notice the height difference without making the tall letters tower.' },
+        { title: 'Letters that dip below the line', instruction: 'Let the descender travel down and return without a sharp tug.', focus: 'Write g, y, and j on a line. Give each tail space so it does not run into the next line.' },
+        { title: 'Mix the lowercase families', instruction: 'Move from one familiar shape to the next at a steady pace.', focus: 'Write a short row using round, arched, tall, and descending letters. Choose one shape to make a little clearer.' }
+      ]
     },
     {
       id: 3,
-      title: 'Capitals + numbers',
-      overview: 'Give capitals and numbers a clear, steady shape without making them overpower the rest of the line. A little space around each one helps the whole page feel open.',
-      instruction: 'Start at the top and let one connected path make a simple capital shape.',
-      focus: 'Write a few names and numbers slowly. Keep capitals clear and comfortably sized.',
+      name: 'Capitals + numbers',
+      overview: 'Practise clear capitals and numerals that sit comfortably beside lowercase writing. Keep them distinct and readable without making them dominate the line.',
       path: 'M37 90 L83 28 L121 88 M57 63 L105 63 C128 63 141 51 137 39 C132 24 105 26 99 42 C90 67 119 82 149 77 C173 72 188 61 207 42',
-      mistakes: ['Making every capital much taller than it needs to be.', 'Crowding numbers or punctuation into the next word.', 'Changing the slant halfway through a line.']
+      mistakes: ['Making every capital much taller than it needs to be.', 'Crowding numbers or punctuation into the next word.', 'Changing the slant halfway through a line.'],
+      sessions: [
+        { title: 'Capitals with a clear size', instruction: 'Begin each capital deliberately, then return to your usual lowercase height.', focus: 'Write your name three times. Keep the first capital clear and let the rest of the word feel natural.' },
+        { title: 'Start names with confidence', instruction: 'Give the first letter a clear beginning without adding extra decoration.', focus: 'Write a few familiar names or places. Compare the capital with the lowercase letters beside it.' },
+        { title: 'Numbers with breathing room', instruction: 'Give each numeral its own space and keep the movement unhurried.', focus: 'Write a short date or a few numbers twice. Check that 1, 4, and 7 (or your own tricky numerals) stay easy to tell apart.' },
+        { title: 'Capitals and numbers in a line', instruction: 'Pause briefly before a capital or number, then return to your normal rhythm.', focus: 'Write a simple sentence that includes a name and a number. Keep both clear and comfortably sized.' }
+      ]
     },
     {
       id: 4,
-      title: 'Joins',
-      overview: 'Let connected writing feel like a comfortable path, not a race. Practise smooth links between letters while allowing yourself to lift the pen whenever a join feels awkward.',
-      instruction: 'Keep the movement light as one letter eases into the next.',
-      focus: 'Try a few short, familiar joins. Aim for an even rhythm, not maximum speed.',
+      name: 'Joins',
+      overview: 'Explore smooth links between letters without forcing every pair together. A natural pen lift is useful whenever a join feels awkward or unclear.',
       path: 'M22 77 C34 77 35 44 49 44 C63 44 52 80 66 80 C80 80 79 40 94 40 C109 40 99 76 113 76 C127 76 129 48 143 48 C157 48 150 78 164 78 C179 78 181 55 198 55 C207 55 211 62 218 66',
-      mistakes: ['Forcing every pair of letters into a join.', 'Pulling the next letter so close that it loses its shape.', 'Speeding up before the movement feels familiar.']
+      mistakes: ['Forcing every pair of letters into a join.', 'Pulling the next letter so close that it loses its shape.', 'Speeding up before the movement feels familiar.'],
+      sessions: [
+        { title: 'Connect two familiar letters', instruction: 'Let one letter flow into the next only when the movement feels easy.', focus: 'Choose two familiar pairs such as in, an, or th. Repeat each slowly and keep both letter shapes readable.' },
+        { title: 'Join a curve to a stem', instruction: 'Carry the exit of a round shape gently toward the next stem.', focus: 'Practise pairs such as ar, on, or um. Notice where your pen naturally wants to lift.' },
+        { title: 'Choose when to lift the pen', instruction: 'Pause and lift whenever a continuous join would feel cramped.', focus: 'Write a few short words twice: once with your natural lifts and once with a comfortable join. Keep the clearer version.' },
+        { title: 'Find a connected rhythm', instruction: 'Let the rhythm stay even; do not let joining turn into rushing.', focus: 'Write one short line using only the joins that feel familiar. Keep the letter shapes open and distinct.' }
+      ]
     },
     {
       id: 5,
-      title: 'Words + spacing',
-      overview: 'Comfortable spaces make words easier to read at a glance. Notice the small gaps between letters and the slightly bigger pause between one word and the next.',
-      instruction: 'Let the pen pause gently between two short words.',
-      focus: 'Write a short phrase twice. Leave a clear, similar gap between each word.',
+      name: 'Words + spacing',
+      overview: 'Comfortable spaces make writing easier to read. Notice the smaller gaps between letters and the slightly larger pause between separate words.',
       path: 'M22 68 C43 68 48 52 61 52 C75 52 67 77 82 77 C96 77 102 54 116 54 C125 54 128 62 134 67 C148 67 153 49 167 49 C181 49 173 77 190 77 C202 77 207 69 218 67',
-      mistakes: ['Leaving no breathing room between separate words.', 'Making spaces so wide that a word looks split.', 'Changing letter size to fill the end of a line.']
+      mistakes: ['Leaving no breathing room between separate words.', 'Making spaces so wide that a word looks split.', 'Changing letter size to fill the end of a line.'],
+      sessions: [
+        { title: 'Notice the gaps inside words', instruction: 'Give each letter room to be recognised without breaking the word apart.', focus: 'Write three short words and look at the gaps between their letters. Choose one word to rewrite with more even spacing.' },
+        { title: 'Give each word room', instruction: 'Pause gently between words, using a similar gap each time.', focus: 'Copy a short phrase twice. Look for a clear word-space that is wider than the gaps between letters.' },
+        { title: 'Keep spacing steady in a phrase', instruction: 'Let your hand keep a comfortable pace from one word to the next.', focus: 'Write a phrase with both short and long words. Notice whether the spaces stay comfortable across the whole line.' },
+        { title: 'Finish a line without crowding', instruction: 'Keep your usual letter size even when the line is nearly full.', focus: 'Write one sentence across a line. Leave a calm margin at the end instead of squeezing in the last word.' }
+      ]
     },
     {
       id: 6,
-      title: 'Sentences + paragraphs',
-      overview: 'Bring your letters together in a thought that sounds like you. A steady baseline, useful punctuation, and a little room at the start of a paragraph can make longer writing feel calm.',
-      instruction: 'Carry one gentle rhythm from the first word to the last.',
-      focus: 'Copy one short sentence, then add a second line with a small paragraph indent.',
+      name: 'Sentences + paragraphs',
+      overview: 'Bring your letters together in longer writing. A steady baseline, useful pauses, and room between lines can make a whole thought feel calm.',
       path: 'M20 74 C35 73 39 45 52 45 C65 45 57 74 70 74 C83 74 89 51 103 51 C117 51 111 75 126 75 C140 75 145 54 159 54 C173 54 169 75 183 75 C198 75 204 62 218 60',
-      mistakes: ['Letting the last words get smaller as the line fills up.', 'Drifting above or below the writing line.', 'Forgetting that a short pause can make a long sentence easier.']
+      mistakes: ['Letting the last words get smaller as the line fills up.', 'Drifting above or below the writing line.', 'Forgetting that a short pause can make a long sentence easier.'],
+      sessions: [
+        { title: 'Copy one steady sentence', instruction: 'Carry a relaxed rhythm from the first word to the final punctuation.', focus: 'Copy one short sentence. Keep your letter size and baseline comfortable from beginning to end.' },
+        { title: 'Pause at punctuation', instruction: 'Let a small pause at punctuation help you reset, not rush ahead.', focus: 'Write two short sentences. Make the full stop or comma clear and notice how a pause changes your rhythm.' },
+        { title: 'Keep a second line aligned', instruction: 'Return to the next line with the same relaxed size and pace.', focus: 'Copy a sentence that takes two lines. Keep the second line easy to follow rather than squeezing it in.' },
+        { title: 'Give a paragraph a beginning', instruction: 'Leave a little space before the first word of a new paragraph.', focus: 'Write two related sentences on separate lines. Add a small indent before the second thought.' },
+        { title: 'Reread and rewrite one line', instruction: 'Read your line once, then choose one small change to try.', focus: 'Copy a short paragraph, reread it for comfort and clarity, then rewrite one line with your chosen adjustment.' }
+      ]
     },
     {
       id: 7,
-      title: 'A real letter',
-      overview: 'Use the movements you have explored to write a note that matters to you. It can be a thank-you, a hello, or a few words you want to remember.',
-      instruction: 'Give one word a soft flourish, then finish in your everyday hand.',
-      focus: 'Write a small real note. Keep it personal, legible, and comfortably yours.',
+      name: 'A real letter',
+      overview: 'Bring the skills together in writing that belongs to you. A note, message, list, or letter can be useful and personal without looking like a handwriting sample.',
       path: 'M23 79 C38 79 44 52 58 52 C74 52 63 82 80 82 C96 82 101 37 119 37 C139 37 120 85 143 85 C163 85 157 56 175 56 C192 56 188 78 218 72',
-      mistakes: ['Trying to make the whole note look like a handwriting sample.', 'Overworking a flourish until it feels uncomfortable.', 'Judging today’s page against someone else’s style.']
+      mistakes: ['Trying to make the whole note look like a handwriting sample.', 'Overworking a flourish until it feels uncomfortable.', 'Judging today’s page against someone else’s style.'],
+      sessions: [
+        { title: 'Write a note to someone', instruction: 'Let one word have a little character, then return to your everyday hand.', focus: 'Write a few genuine lines to someone you care about. Aim for comfortable, readable writing—not a perfect page.' },
+        { title: 'Make a small thank-you', instruction: 'Keep the pace easy enough that each sentence sounds like you.', focus: 'Write a short thank-you note. Notice one skill from the journey that helped your hand feel more settled.' },
+        { title: 'Use your hand in daily life', instruction: 'Write naturally, lifting the pen or joining letters as you prefer.', focus: 'Make a real list, reminder, or message you can use today. Let usefulness matter more than appearance.' },
+        { title: 'Keep a page for your future self', instruction: 'Finish with a relaxed line and a kind thought about your progress.', focus: 'Write the same sentence you saved on Day 1, or a short note to your future self. Notice what feels different, with no score or judgment.' }
+      ]
     }
   ];
+
+  let nextDayId = 1;
+  const lessons = themes.flatMap(theme => theme.sessions.map(session => ({
+    id: nextDayId++,
+    themeId: theme.id,
+    themeName: theme.name,
+    title: session.title,
+    overview: theme.overview,
+    instruction: session.instruction,
+    focus: session.focus,
+    path: theme.path,
+    mistakes: theme.mistakes
+  })));
+  const totalDays = lessons.length;
 
   const goalTips = {
     neater: [
@@ -113,33 +157,14 @@
     ]
   };
 
-  const promptSets = {
-    general: [
-      'Write one familiar sentence slowly. Let your hand settle before you worry about how it looks.',
-      'Try a line of round letters, then notice which movement felt most comfortable.',
-      'Copy a few words you enjoy. Give each one a little room to breathe.',
-      'Write one sentence at an easy pace. A pause at the end is part of the practice.',
-      'Make a small note to yourself. One honest line is plenty for today.',
-      'Choose three letters and write them a few times without pressing hard.',
-      'Write a line from a book or song you like. Keep it comfortable and yours.'
-    ],
-    hindi: [
-      'Write one familiar Hindi word or sentence slowly. Let each character have room.',
-      'Practise a few familiar Devanagari characters and notice how your hand moves.',
-      'Copy one short Hindi phrase, leaving a little space between the words.',
-      'Write a line in Hindi at an easy pace. Clear matras matter more than speed.',
-      'Make a small note to yourself in Hindi. One line is a lovely start.',
-      'Choose a few Hindi characters you enjoy writing and repeat them gently.',
-      'Write a short Hindi sentence and let your hand settle into its rhythm.'
-    ]
-  };
-
   const defaultState = {
     setupComplete: false,
     goal: '',
     minutes: 10,
+    completedDays: [],
     completedStops: [],
     checks: {},
+    notes: {},
     lastPracticeDate: '',
     streak: 0,
     practiceDates: [],
@@ -150,7 +175,7 @@
   let state = { ...defaultState };
   let localStorageWorks = true;
   let mediaMode = 'checking';
-  let selectedStop = 1;
+  let selectedDay = 1;
   let strokeAnimationFrame = 0;
   let selectedImageLoad = 0;
   let sessionLatestPhotoKey = '';
@@ -167,21 +192,57 @@
     return `${result.getFullYear()}-${String(result.getMonth() + 1).padStart(2, '0')}-${String(result.getDate()).padStart(2, '0')}`;
   };
 
+  function isDateKey(value) {
+    return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
+  }
+
   function readState() {
     try {
       const saved = localStorage.getItem(stateKey);
       if (!saved) return;
       const parsed = JSON.parse(saved);
       if (!parsed || typeof parsed !== 'object') return;
+
+      const completedByDay = new Map();
+      if (Array.isArray(parsed.completedDays)) {
+        parsed.completedDays.forEach(entry => {
+          const day = Number(typeof entry === 'object' && entry ? entry.day : entry);
+          if (!Number.isInteger(day) || day < 1 || day > totalDays) return;
+          const date = typeof entry === 'object' && entry && isDateKey(entry.date) ? entry.date : '';
+          completedByDay.set(day, { day, date });
+        });
+      } else if (Array.isArray(parsed.completedStops)) {
+        // Carry the old seven-stop progress forward as one completed intro session per skill.
+        parsed.completedStops.forEach(stopId => {
+          const theme = themes.find(item => item.id === Number(stopId));
+          const firstSession = theme && lessons.find(lesson => lesson.themeId === theme.id);
+          if (firstSession) completedByDay.set(firstSession.id, { day: firstSession.id, date: '' });
+        });
+      }
+
+      const practiceDates = Array.isArray(parsed.practiceDates)
+        ? parsed.practiceDates.filter(isDateKey)
+        : [];
+      if (isDateKey(parsed.lastPracticeDate)) practiceDates.push(parsed.lastPracticeDate);
+      const notes = {};
+      if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) {
+        Object.entries(parsed.notes).forEach(([key, note]) => {
+          const day = Number(key);
+          if (Number.isInteger(day) && day >= 1 && day <= totalDays && typeof note === 'string') notes[String(day)] = note.slice(0, 500);
+        });
+      }
       state = {
         ...defaultState,
         ...parsed,
-        completedStops: Array.isArray(parsed.completedStops) ? parsed.completedStops.filter(id => lessons.some(lesson => lesson.id === Number(id))).map(Number) : [],
-        checks: parsed.checks && typeof parsed.checks === 'object' ? parsed.checks : {},
-        practiceDates: Array.isArray(parsed.practiceDates) ? parsed.practiceDates.filter(value => typeof value === 'string') : []
+        completedDays: [...completedByDay.values()].sort((a, b) => a.day - b.day),
+        completedStops: Array.isArray(parsed.completedStops) ? parsed.completedStops.filter(id => themes.some(theme => theme.id === Number(id))).map(Number) : [],
+        checks: parsed.checks && typeof parsed.checks === 'object' && !Array.isArray(parsed.checks) ? parsed.checks : {},
+        notes,
+        practiceDates: [...new Set(practiceDates)].sort()
       };
       state.setupComplete = Boolean(state.setupComplete && ['neater', 'cursive', 'faster', 'hindi'].includes(state.goal));
       state.minutes = [5, 10, 20].includes(Number(state.minutes)) ? Number(state.minutes) : 10;
+      state.lastPracticeDate = isDateKey(state.lastPracticeDate) ? state.lastPracticeDate : '';
       state.streak = Number.isFinite(Number(state.streak)) ? Math.max(0, Number(state.streak)) : 0;
     } catch (error) {
       // A blocked or damaged local store should not prevent the lessons from working.
@@ -202,14 +263,15 @@
   function renderStorageNote() {
     const note = $('#storage-note');
     if (!note) return;
+    const localOnly = 'Local only—no login or backend. Your practice history is kept in this browser; clearing browser data removes it.';
     if (!localStorageWorks) {
-      note.textContent = 'Browser storage is unavailable, so progress will last only until this page closes.';
+      note.textContent = `${localOnly} Browser storage is unavailable, so progress lasts only until this page closes.`;
     } else if (mediaMode === 'checking') {
-      note.textContent = 'Your progress saves in this browser. Checking whether private photo storage is available…';
+      note.textContent = `${localOnly} Checking whether private, on-device photo storage is available…`;
     } else if (mediaMode === 'ready') {
-      note.textContent = 'Your progress and compressed practice photos stay in this browser. Nothing is uploaded.';
+      note.textContent = `${localOnly} Compressed practice photos are stored on this device. Nothing is uploaded.`;
     } else {
-      note.textContent = 'Your progress saves in this browser. Photo backup is unavailable, so selected images are only kept for this visit.';
+      note.textContent = `${localOnly} Photo storage is unavailable, so selected images are kept only for this visit.`;
     }
   }
 
@@ -235,10 +297,10 @@
     }
   })();
 
-  function photoKey(kind, stopId) {
+  function photoKey(kind, dayId) {
     return kind === 'day1'
       ? `${mediaPrefix}:photo:day1`
-      : `${mediaPrefix}:photo:lesson:${stopId}`;
+      : `${mediaPrefix}:photo:lesson:${dayId}`;
   }
 
   function photoLabel(key) {
@@ -246,7 +308,7 @@
     if (key.endsWith(':day1')) return 'Day 1 page';
     const match = key.match(/:lesson:(\d+)$/);
     const lesson = match ? lessons.find(item => item.id === Number(match[1])) : null;
-    return lesson ? `Stop ${String(lesson.id).padStart(2, '0')} page` : 'Practice page';
+    return lesson ? `Day ${String(lesson.id).padStart(2, '0')} practice page` : 'Practice page';
   }
 
   async function loadPhoto(key) {
@@ -303,32 +365,59 @@
   }
 
   function currentStreak() {
+    const dates = new Set(state.practiceDates);
     const today = todayKey();
-    if (state.lastPracticeDate === today || state.lastPracticeDate === dateBefore(today, 1)) return state.streak;
-    return 0;
+    let cursor = dates.has(today) ? today : dateBefore(today, 1);
+    if (!dates.has(cursor)) return 0;
+    let streak = 0;
+    while (dates.has(cursor)) {
+      streak += 1;
+      cursor = dateBefore(cursor, 1);
+    }
+    return streak;
+  }
+
+  function completedDay(day) {
+    return state.completedDays.find(entry => entry.day === day);
+  }
+
+  function nextPracticeDay() {
+    return lessons.find(lesson => !completedDay(lesson.id)) || lessons[lessons.length - 1];
+  }
+
+  function formatDate(date) {
+    if (!isDateKey(date)) return '';
+    const [year, month, day] = date.split('-').map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
   function renderDailyPrompt() {
     const today = todayKey();
     const [year, month, day] = today.split('-').map(Number);
-    const dateIndex = Math.floor(Date.UTC(year, month - 1, day) / 86400000);
-    const prompts = state.goal === 'hindi' ? promptSets.hindi : promptSets.general;
+    const next = nextPracticeDay();
+    const isComplete = state.completedDays.length >= totalDays;
+    const practicedToday = state.practiceDates.includes(today);
+    const streak = currentStreak();
     $('#today-date').textContent = new Date(year, month - 1, day).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
-    $('#daily-prompt').textContent = prompts[dateIndex % prompts.length];
-    const last = state.lastPracticeDate;
-    if (last === today) {
-      $('#daily-nudge').textContent = 'You showed up today. That is enough; let the rest of your day be yours.';
-    } else if (last === dateBefore(today, 1)) {
-      $('#daily-nudge').textContent = 'Your streak is still warm, but there’s no pressure. A few minutes is plenty.';
-    } else if (last) {
-      $('#daily-nudge').textContent = 'A pause never erases your progress. Begin again today if you’d like.';
+    $('#daily-title').textContent = isComplete ? 'Thirty days, well practised.' : `Up next · Day ${String(next.id).padStart(2, '0')}`;
+    $('#daily-prompt').textContent = isComplete
+      ? 'You’ve completed all 30 sessions. Revisit a favourite practice or keep writing in the way that feels like you.'
+      : next.focus;
+    if (isComplete) {
+      $('#daily-nudge').textContent = 'Your completed days and dates stay in your record. Take a look back whenever you like.';
+    } else if (practicedToday) {
+      $('#daily-nudge').textContent = 'You made time to practise today. The next session will be here when you’re ready.';
+    } else if (streak > 0) {
+      $('#daily-nudge').textContent = 'A few minutes is plenty. If you miss a day, your completed sessions will still be here.';
+    } else if (state.practiceDates.length) {
+      $('#daily-nudge').textContent = 'Welcome back. Continue with the next uncompleted session—there’s no catch-up to do.';
     } else {
-      $('#daily-nudge').textContent = 'There’s no catch-up to do. Your journey will be here when you return.';
+      $('#daily-nudge').textContent = 'This is a 30-session path, not a calendar deadline. Missed days never erase your progress.';
     }
-    $('#streak-count').textContent = String(currentStreak());
-    $('#streak-note').textContent = currentStreak() > 0
-      ? (last === today ? 'You made time for yourself today.' : 'A small practice keeps it going.')
-      : (last ? 'A pause never clears your progress.' : 'Begin whenever you’re ready.');
+    $('#streak-count').textContent = String(streak);
+    $('#streak-note').textContent = streak > 0
+      ? (practicedToday ? 'You made time for yourself today.' : 'Your recent rhythm is still here.')
+      : (state.practiceDates.length ? 'A pause never clears your progress.' : 'Begin whenever you’re ready.');
   }
 
   function renderProfile() {
@@ -348,16 +437,124 @@
     if (selectedMinutes) selectedMinutes.checked = true;
   }
 
+  function renderJourneyMap() {
+    const container = $('#journey-days');
+    if (!container.children.length) {
+      const groups = themes.map(theme => {
+        const group = document.createElement('section');
+        group.className = 'theme-group';
+        group.dataset.themeId = String(theme.id);
+        const heading = document.createElement('div');
+        heading.className = 'theme-heading';
+        const title = document.createElement('h3');
+        title.textContent = theme.name;
+        const count = document.createElement('span');
+        count.className = 'theme-count';
+        count.dataset.themeCount = String(theme.id);
+        heading.append(title, count);
+        const days = document.createElement('div');
+        days.className = 'theme-days';
+        lessons.filter(lesson => lesson.themeId === theme.id).forEach(lesson => {
+          const button = document.createElement('button');
+          button.className = 'journey-stop';
+          button.type = 'button';
+          button.dataset.dayId = String(lesson.id);
+          button.setAttribute('aria-pressed', 'false');
+          const number = document.createElement('span');
+          number.className = 'day-number';
+          number.textContent = `DAY ${String(lesson.id).padStart(2, '0')}`;
+          const name = document.createElement('span');
+          name.className = 'day-name';
+          name.textContent = lesson.title;
+          const status = document.createElement('span');
+          status.className = 'day-status';
+          button.append(number, name, status);
+          days.append(button);
+        });
+        group.append(heading, days);
+        return group;
+      });
+      container.append(...groups);
+    }
+
+    themes.forEach(theme => {
+      const themeLessons = lessons.filter(lesson => lesson.themeId === theme.id);
+      const completedCount = themeLessons.filter(lesson => completedDay(lesson.id)).length;
+      const count = $(`[data-theme-count="${theme.id}"]`);
+      if (count) count.textContent = `${completedCount}/${themeLessons.length} days`;
+    });
+
+    $$('.journey-stop').forEach(button => {
+      const day = Number(button.dataset.dayId);
+      const record = completedDay(day);
+      const next = nextPracticeDay().id === day;
+      const lesson = lessons[day - 1];
+      const status = $('.day-status', button);
+      button.classList.toggle('is-complete', Boolean(record));
+      button.classList.toggle('is-next', next && !record);
+      button.setAttribute('aria-pressed', String(day === selectedDay));
+      button.setAttribute('aria-label', `Day ${day}: ${lesson.title}${record ? `, completed${record.date ? ` on ${formatDate(record.date)}` : ''}` : next ? ', next practice' : ', not completed'}`);
+      if (next && !record) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+      status.textContent = record ? 'Completed' : next ? 'Next practice' : 'Not yet done';
+    });
+  }
+
+  function renderPracticeRecord() {
+    const records = [...state.completedDays].sort((a, b) => a.day - b.day);
+    const list = $('#practice-record-list');
+    list.replaceChildren();
+    $('#record-summary').textContent = records.length >= totalDays
+      ? 'All 30 sessions completed. Your full practice record and dates are saved here.'
+      : records.length
+        ? `${records.length} of ${totalDays} sessions completed. Your next practice is Day ${String(nextPracticeDay().id).padStart(2, '0')}.`
+        : 'No sessions completed yet. Each finished practice stays on your record.';
+    records.forEach(record => {
+      const lesson = lessons[record.day - 1];
+      const item = document.createElement('li');
+      const detail = document.createElement('span');
+      detail.className = 'record-day';
+      const title = document.createElement('strong');
+      title.textContent = `Day ${String(record.day).padStart(2, '0')} · ${lesson.title}`;
+      const theme = document.createElement('small');
+      theme.textContent = lesson.themeName;
+      detail.append(title, theme);
+      const note = (state.notes[String(record.day)] || '').trim();
+      if (note) {
+        const reflection = document.createElement('small');
+        reflection.className = 'record-note';
+        reflection.textContent = `Your note: ${note}`;
+        detail.append(reflection);
+      }
+      item.append(detail);
+      if (record.date) {
+        const date = document.createElement('time');
+        date.dateTime = record.date;
+        date.textContent = formatDate(record.date);
+        item.append(date);
+      } else {
+        const carried = document.createElement('span');
+        carried.className = 'record-carried';
+        carried.textContent = 'From earlier journey';
+        item.append(carried);
+      }
+      list.append(item);
+    });
+  }
+
   function renderProgress() {
-    const count = state.completedStops.length;
+    const count = state.completedDays.length;
+    const next = nextPracticeDay();
+    const complete = count >= totalDays;
     $('#progress-count').textContent = String(count);
     $('#progress-bar').setAttribute('aria-valuenow', String(count));
-    $('#progress-fill').style.width = `${(count / lessons.length) * 100}%`;
-    $$('.journey-stop').forEach(button => {
-      const completed = state.completedStops.includes(Number(button.dataset.stopId));
-      button.classList.toggle('is-complete', completed);
-      button.setAttribute('aria-label', `${button.getAttribute('aria-label').replace(/, completed$/, '')}${completed ? ', completed' : ''}`);
-    });
+    $('#progress-fill').style.width = `${(count / totalDays) * 100}%`;
+    $('#next-day-label').textContent = complete ? 'ALL 30 DAYS COMPLETE' : `UP NEXT · DAY ${String(next.id).padStart(2, '0')}`;
+    $('#next-day-title').textContent = complete ? 'Choose a favourite session to revisit' : next.title;
+    $('#next-day-detail').textContent = complete ? 'Your full practice record is saved above.' : next.focus;
+    $('#next-practice-button').textContent = complete ? 'Revisit Day 30' : `Start Day ${next.id} practice`;
+    renderJourneyMap();
+    renderPracticeRecord();
     renderDailyPrompt();
   }
 
@@ -383,10 +580,11 @@
   }
 
   function renderLesson() {
-    const lesson = lessons.find(item => item.id === selectedStop) || lessons[0];
+    const lesson = lessons.find(item => item.id === selectedDay) || lessons[0];
     $('#lesson-title').textContent = lesson.title;
     $('#lesson-overview').textContent = lesson.overview;
-    $('#lesson-step').textContent = `STOP ${String(lesson.id).padStart(2, '0')} / 07`;
+    $('#lesson-step').textContent = `DAY ${String(lesson.id).padStart(2, '0')} / 30 · SKILL ${lesson.themeId} / 7`;
+    $('#lesson-focus').textContent = lesson.focus;
     $('#stroke-instruction').textContent = lesson.instruction;
     $('#stroke-demo-path').setAttribute('d', lesson.path);
     $('#stroke-demo').setAttribute('aria-label', `A single animated stroke for ${lesson.title}`);
@@ -395,23 +593,31 @@
       item.textContent = mistake;
       return item;
     }));
-    $('#goal-tip').textContent = state.goal && goalTips[state.goal] ? goalTips[state.goal][lesson.id - 1] : '';
+    $('#goal-tip').textContent = state.goal && goalTips[state.goal] ? goalTips[state.goal][lesson.themeId - 1] : '';
+    $('#practice-done-label').textContent = completedDay(lesson.id)
+      ? `Practise Day ${lesson.id} again`
+      : `Finish Day ${lesson.id}’s practice`;
 
+    const savedNote = state.notes[String(lesson.id)] || '';
+    $('#practice-note').value = savedNote;
+    $('#practice-note-status').textContent = savedNote.trim()
+      ? `Saved for Day ${lesson.id} in this browser.`
+      : 'Your note will stay with this practice day.';
     const checks = state.checks[String(lesson.id)] || {};
     $$('[data-check]').forEach(input => { input.checked = Boolean(checks[input.dataset.check]); });
     $$('.journey-stop').forEach(button => {
-      const selected = Number(button.dataset.stopId) === lesson.id;
+      const selected = Number(button.dataset.dayId) === lesson.id;
       button.setAttribute('aria-pressed', String(selected));
     });
 
     const key = photoKey('lesson', lesson.id);
     const inputId = `lesson-photo-input-${lesson.id}`;
     $('#lesson-photo-card').innerHTML = `
-      <h3>Save a page from this stop</h3>
-      <p>Choose a photo of your practice to compare with your first page later.</p>
+      <h3>Save a page from Day ${lesson.id}</h3>
+      <p>Choose a photo of this practice to compare with your first page later.</p>
       <label class="button button-outline upload-button" for="${inputId}">Choose a practice image</label>
-      <input class="visually-hidden" id="${inputId}" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" data-upload-kind="lesson" data-stop-id="${lesson.id}" aria-describedby="lesson-photo-status media-note">
-      <p class="upload-status" id="lesson-photo-status" role="status" aria-live="polite">No photo saved for this stop.</p>
+      <input class="visually-hidden" id="${inputId}" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" data-upload-kind="lesson" data-day-id="${lesson.id}" aria-describedby="lesson-photo-status media-note">
+      <p class="upload-status" id="lesson-photo-status" role="status" aria-live="polite">No photo saved for this day.</p>
     `;
     selectedImageLoad += 1;
     const requestId = selectedImageLoad;
@@ -419,10 +625,10 @@
       if (requestId !== selectedImageLoad) return;
       $('#lesson-photo-status').textContent = blob
         ? (mediaMode === 'ready' ? 'A compressed photo is saved on this device.' : 'A compressed photo is available for this visit.')
-        : 'No photo saved for this stop.';
+        : 'No photo saved for this day.';
       if (blob) addLessonRemoveButton();
     });
-    $('#print-stop').textContent = `STOP ${String(lesson.id).padStart(2, '0')} / 07`;
+    $('#print-stop').textContent = `DAY ${String(lesson.id).padStart(2, '0')} / 30`;
     $('#print-title').textContent = lesson.title;
     $('#print-overview').textContent = lesson.overview;
     $('#print-focus-text').textContent = lesson.focus;
@@ -452,18 +658,19 @@
     });
   }
 
-  function handleStopSelection(event) {
+  function handleDaySelection(event) {
     const button = event.target.closest('.journey-stop');
     if (!button) return;
-    selectedStop = Number(button.dataset.stopId);
+    selectedDay = Number(button.dataset.dayId);
     renderLesson();
+    renderJourneyMap();
     $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function handleSelfCheck(event) {
     const input = event.target.closest('[data-check]');
     if (!input) return;
-    const id = String(selectedStop);
+    const id = String(selectedDay);
     state.checks[id] = state.checks[id] || {};
     state.checks[id][input.dataset.check] = input.checked;
     saveState();
@@ -471,21 +678,28 @@
 
   function markPractice() {
     const today = todayKey();
-    const yesterday = dateBefore(today, 1);
-    const alreadyPractised = state.lastPracticeDate === today;
-    const alreadyCompleted = state.completedStops.includes(selectedStop);
-    if (state.lastPracticeDate !== today) {
-      state.streak = state.lastPracticeDate === yesterday ? Math.max(1, state.streak) + 1 : 1;
-      state.lastPracticeDate = today;
-      state.practiceDates = [...new Set([...state.practiceDates, today])].slice(-120);
+    const alreadyPractised = state.practiceDates.includes(today);
+    const alreadyCompleted = Boolean(completedDay(selectedDay));
+    const lesson = lessons[selectedDay - 1];
+    if (!alreadyCompleted) {
+      state.completedDays.push({ day: selectedDay, date: today });
+      state.completedDays.sort((a, b) => a.day - b.day);
     }
-    if (!alreadyCompleted) state.completedStops = [...state.completedStops, selectedStop];
+    if (!alreadyPractised) state.practiceDates = [...new Set([...state.practiceDates, today])].sort();
+    state.lastPracticeDate = today;
+    state.streak = currentStreak();
     saveState();
     renderProgress();
-    const lesson = lessons[selectedStop - 1];
-    $('#practice-feedback').textContent = alreadyPractised
-      ? (alreadyCompleted ? 'You’re all set for today. Come back whenever you like.' : `${lesson.title} is now in your progress. You’ve already counted today’s practice.`)
-      : `Lovely work. ${lesson.title} is saved in your progress.`;
+    if (alreadyCompleted) {
+      $('#practice-feedback').textContent = alreadyPractised
+        ? `Day ${selectedDay} was already on your record. Today’s practice is noted too.`
+        : `You revisited Day ${selectedDay}. Your completed-day record stays unchanged.`;
+    } else {
+      $('#practice-feedback').textContent = alreadyPractised
+        ? `Day ${selectedDay} is now on your 30-day record. Today’s practice was already counted.`
+        : `Lovely work. Day ${selectedDay} is saved in your progress.`;
+    }
+    $('#practice-done-label').textContent = `Practise Day ${selectedDay} again`;
   }
 
   function loadImageElement(file) {
@@ -548,7 +762,7 @@
     const file = input.files && input.files[0];
     if (!file) return;
     const kind = input.dataset.uploadKind;
-    const stopId = Number(input.dataset.stopId || 0);
+    const dayId = Number(input.dataset.dayId || input.dataset.stopId || 0);
     const status = kind === 'day1' ? $('#day1-upload-status') : $('#lesson-photo-status');
     if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') {
       status.textContent = 'Please choose a JPG, PNG, WebP, GIF, BMP, or AVIF image.';
@@ -564,7 +778,7 @@
     input.value = '';
     try {
       const blob = await compressImage(file);
-      const key = photoKey(kind, stopId);
+      const key = photoKey(kind, dayId);
       sessionPhotos.set(key, blob);
       sessionLatestPhotoKey = key;
       sessionLatestPhotoDate = todayKey();
@@ -594,8 +808,8 @@
           : `Compressed to ${prettySize(blob.size)} for this visit. Photo storage is unavailable.`;
       }
       await refreshComparison();
-      if (kind === 'lesson' && key === photoKey('lesson', selectedStop)) addLessonRemoveButton();
-      const currentLessonKey = photoKey('lesson', selectedStop);
+      if (kind === 'lesson' && key === photoKey('lesson', selectedDay)) addLessonRemoveButton();
+      const currentLessonKey = photoKey('lesson', selectedDay);
       if (kind === 'lesson' && key === currentLessonKey) {
         const lessonStatus = $('#lesson-photo-status');
         if (lessonStatus) lessonStatus.textContent = status.textContent;
@@ -605,8 +819,8 @@
     }
   }
 
-  async function removePhoto(kind, stopId) {
-    const key = photoKey(kind, stopId);
+  async function removePhoto(kind, dayId) {
+    const key = photoKey(kind, dayId);
     try {
       if (await mediaReady) await window.InkbackMedia.remove(key);
       sessionPhotos.delete(key);
@@ -635,12 +849,28 @@
 
   function bindInteractions() {
     setupSelectionForm();
-    $('.map-board').addEventListener('click', handleStopSelection);
+    $('.map-board').addEventListener('click', handleDaySelection);
     document.addEventListener('change', event => {
       if (event.target.matches('[data-check]')) handleSelfCheck(event);
       if (event.target.matches('input[type="file"][data-upload-kind]')) handleUpload(event.target);
     });
+    $('#practice-note').addEventListener('input', event => {
+      const day = String(selectedDay);
+      const note = event.currentTarget.value.slice(0, 500);
+      if (note.trim()) state.notes[day] = note;
+      else delete state.notes[day];
+      saveState();
+      $('#practice-note-status').textContent = note.trim()
+        ? `Saved for Day ${selectedDay} in this browser.`
+        : 'Your note will stay with this practice day.';
+    });
     $('#practice-done').addEventListener('click', markPractice);
+    $('#next-practice-button').addEventListener('click', () => {
+      selectedDay = nextPracticeDay().id;
+      renderLesson();
+      renderJourneyMap();
+      $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     $('#replay-stroke').addEventListener('click', animateStroke);
     $('#print-sheet-button').addEventListener('click', () => window.print());
     $('#remove-day1-photo').addEventListener('click', () => removePhoto('day1'));
@@ -660,13 +890,15 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'text-button remove-photo';
-    button.dataset.removeLessonPhoto = String(selectedStop);
-    button.textContent = 'Remove this stop’s photo';
+    button.dataset.removeLessonPhoto = String(selectedDay);
+    button.textContent = 'Remove this day’s photo';
     card.append(button);
   }
 
 
   function start() {
+    selectedDay = nextPracticeDay().id;
+    renderJourneyMap();
     bindInteractions();
     renderProfile();
     renderProgress();
@@ -675,7 +907,7 @@
     mediaReady.then(async () => {
       await refreshDayOnePhoto();
       await refreshComparison();
-      const lesson = lessons.find(item => item.id === selectedStop) || lessons[0];
+      const lesson = lessons.find(item => item.id === selectedDay) || lessons[0];
       const blob = await loadPhoto(photoKey('lesson', lesson.id));
       if (blob) addLessonRemoveButton();
     });

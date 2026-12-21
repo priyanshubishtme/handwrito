@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F5EEDC">
-  <meta name="description" content="Make thoughtful quote cards, notes, announcements, and more with Inkback templates. Your work stays on your device.">
+  <meta name="description" content="Create thoughtful social posts, stories, and handwritten-style designs with Inkback templates. Your work stays on your device.">
   <title>Templates — Inkback</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,8 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✳</span> A LITTLE SPACE FOR YOUR WORDS</p>
         <h1 id="hero-title">Make it yours.<br><em>Make it by hand.</em></h1>
-        <p class="hero-intro">Start with a good-looking page, then make room for your words. Quotes, notes, study pages, and all the little things worth sharing.</p>
+        <p class="hero-intro">Create posts, stories, and thoughtful notes with layouts made for the places you share them. Start with a design, then make it unmistakably yours.</p>
+        <div class="hero-format-tags" aria-label="Available design sizes"><span>POST · 1:1</span><span>PORTRAIT · 4:5</span><span>STORY · 9:16</span><span>VIDEO · 16:9</span></div>
         <div class="hero-actions">
           <a class="button button-dark" href="#template-gallery">Browse all templates <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="#template-editor">Jump into the editor <span aria-hidden="true">↗</span></a>
@@ -55,12 +56,13 @@
     <section class="gallery-section" id="template-gallery" aria-labelledby="gallery-title">
       <div class="wrap">
         <div class="section-heading">
-          <div><p class="eyebrow">THE TEMPLATE SHELF <span class="eyebrow-count">01 — 21</span></p><h2 id="gallery-title">Find your starting <em>point.</em></h2></div>
-          <p class="section-note">Pick a design, change the words, move things around. There are no wrong turns.</p>
+          <div><p class="eyebrow">THE TEMPLATE SHELF <span class="eyebrow-count" id="template-total">01 — 30 DESIGNS</span></p><h2 id="gallery-title">Find your starting <em>point.</em></h2></div>
+          <p class="section-note">Browse by collection or canvas size. Every design opens in the editor at its intended format.</p>
         </div>
         <div class="gallery-tools">
           <label class="search-field"><span class="visually-hidden">Search templates</span><span aria-hidden="true">⌕</span><input id="template-search" type="search" placeholder="Search templates…" autocomplete="off"><kbd>/</kbd></label>
-          <p class="results-count" id="results-count" aria-live="polite">21 designs</p>
+          <label class="format-filter"><span>CANVAS SIZE</span><select id="format-filter" aria-label="Filter templates by canvas size"><option value="all">All sizes</option><option value="square">Instagram post · 1:1</option><option value="portrait">Portrait post · 4:5</option><option value="story">Story · 9:16</option><option value="youtube">YouTube thumbnail · 16:9</option><option value="a4">A4 print</option></select></label>
+          <p class="results-count" id="results-count" aria-live="polite">30 designs</p>
         </div>
         <div class="filter-list" id="filter-list" role="group" aria-label="Filter by collection"></div>
         <div class="template-grid" id="template-grid" aria-live="polite"></div>
@@ -70,8 +72,8 @@
     <section class="editor-section" id="template-editor" aria-labelledby="editor-title">
       <div class="wrap">
         <div class="section-heading editor-heading">
-          <div><p class="eyebrow">THE MAKING TABLE <span class="eyebrow-count">02 — MAKE IT YOURS</span></p><h2 id="editor-title">A few little <em>adjustments.</em></h2></div>
-          <p class="section-note">Select an element on the page to edit it. Drag it to find a better place.</p>
+          <div><p class="eyebrow">THE MAKING TABLE <span class="eyebrow-count">02 — MAKE IT YOURS</span></p><h2 id="editor-title">Make a design <em>your own.</em></h2></div>
+          <p class="section-note">Choose a size, add your words or a photo, then move each layer right on the canvas.</p>
         </div>
         <div class="editor-toolbar">
           <div class="toolbar-project"><span class="toolbar-label">CURRENT DESIGN</span><strong id="current-design-name">A little reminder</strong></div>

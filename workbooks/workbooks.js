@@ -4,29 +4,74 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-// Each preset is just a title, a few practice lines, and gentle print settings.
+// Presets are source text and print settings; the A4 maker paginates them when opened.
 const workbooks = [
-  { id: 'pencil-strokes', category: 'basics', title: 'Pencil warm-ups', description: 'Long lines, waves, and loops to get your hand moving.', pages: 4, level: 'Beginner', font: 'Caveat', size: 34, text: 'Tall lines\nSmall waves\nRound loops\nSoft curves' },
-  { id: 'small-letters', category: 'basics', title: 'Small letters', description: 'Meet lowercase letters in calm, bite-sized groups.', pages: 6, level: 'Beginner', font: 'Patrick Hand', size: 32, text: 'a a a a\ne e e e\ni i i i\no o o o\nu u u u\nm n r s' },
-  { id: 'capital-letters', category: 'basics', title: 'Capital letters', description: 'Practice tall capitals, one friendly group at a time.', pages: 6, level: 'Beginner', font: 'Patrick Hand', size: 32, text: 'A B C D E\nF G H I J\nK L M N O\nP Q R S T\nU V W X Y Z' },
-  { id: 'cursive-joins', category: 'cursive', title: 'Cursive joins', description: 'Follow the little bridges that connect each letter.', pages: 5, level: 'Getting started', font: 'Dancing Script', size: 34, text: 'ai  al  an  ar\nbe  bl  br  by\nch  cl  cr  st\nre  ri  th  wh' },
-  { id: 'cursive-words', category: 'cursive', title: 'A few lovely words', description: 'Connect letters in useful words and easy phrases.', pages: 6, level: 'Getting started', font: 'Dancing Script', size: 36, text: 'hello\nlittle\nfriend\nhandwriting\na little kindness' },
-  { id: 'thirty-day', category: 'cursive', title: '30-day practice', description: 'A small daily ritual for steadier, more relaxed writing.', pages: 30, level: 'All levels', font: 'Homemade Apple', size: 30, text: 'Day 1: small steps\nToday I write with care.\nA little practice adds up.' },
-  { id: 'number-shapes', category: 'numbers', title: 'Number shapes', description: 'Trace each number, then write it in your own hand.', pages: 5, level: 'Beginner', font: 'Patrick Hand', size: 38, text: '0  0  0  0\n1  1  1  1\n2  2  2  2\n3  3  3  3\n4  5  6  7  8  9' },
-  { id: 'count-and-write', category: 'numbers', title: 'Count and write', description: 'Practice number groups and keep the spacing even.', pages: 6, level: 'Beginner', font: 'Caveat', size: 36, text: '1   2   3   4   5\n6   7   8   9   10\n11   12   13   14\n15   16   17   18' },
-  { id: 'number-words', category: 'numbers', title: 'Number words', description: 'Take number practice from figures to words.', pages: 5, level: 'Growing confidence', font: 'Patrick Hand', size: 34, text: 'one\ntwo\nthree\nfour\nfive\nten' },
-  { id: 'hindi-varnamala', category: 'hindi', title: 'Hindi varnamala', description: 'A gentle first pass through Hindi vowels and consonants.', pages: 8, level: 'Beginner', font: 'Kalam', size: 34, text: 'अ आ इ ई उ ऊ\nऋ ए ऐ ओ औ अं अः\nक ख ग घ ङ\nच छ ज झ ञ\nट ठ ड ढ ण\nत थ द ध न\nप फ ब भ म\nय र ल व श ष स ह' },
-  { id: 'hindi-matras', category: 'hindi', title: 'Matras & sounds', description: 'Practice familiar consonant and matra combinations.', pages: 6, level: 'Getting started', font: 'Kalam', size: 34, text: 'का कि की कु कू\nके कै को कौ\nमा मि मी मु मू\nमे मै मो मौ' },
-  { id: 'hindi-words', category: 'hindi', title: 'Hindi words', description: 'Write a few short, familiar Hindi words with care.', pages: 5, level: 'Growing confidence', font: 'Kalam', size: 35, text: 'कमल\nमाला\nनमस्ते\nभारत\nपानी' },
-  { id: 'common-words', category: 'words', title: 'Common words', description: 'Build a steady hand with words you see every day.', pages: 8, level: 'Beginner', font: 'Caveat', size: 35, text: 'the\nand\nis\nit\nin\nat\nto\nwe\nyou\ncan' },
-  { id: 'everyday-words', category: 'words', title: 'Everyday words', description: 'Practice useful words from home, school, and the world.', pages: 6, level: 'Getting started', font: 'Patrick Hand', size: 34, text: 'morning\nwindow\nfamily\nkindness\ngarden\nnotebook' },
-  { id: 'word-patterns', category: 'words', title: 'Letter patterns', description: 'Notice familiar letter pairs as you write each word.', pages: 5, level: 'Growing confidence', font: 'Caveat', size: 34, text: 'little\npeople\nbright\nthought\nthrough\nquiet' },
-  { id: 'short-sentences', category: 'sentences', title: 'Short sentences', description: 'Practice spacing and punctuation with simple lines.', pages: 6, level: 'Beginner', font: 'Patrick Hand', size: 30, text: 'I can take my time.\nThe sun is warm.\nWe write one line.' },
-  { id: 'kind-words', category: 'sentences', title: 'Kind words', description: 'Copy small reminders that are good to keep close.', pages: 5, level: 'Getting started', font: 'Caveat', size: 32, text: 'You are doing well.\nSmall steps count.\nKeep going gently.' },
-  { id: 'copywork', category: 'sentences', title: 'A little copywork', description: 'Stretch out with short, thoughtful lines to copy.', pages: 7, level: 'Growing confidence', font: 'Dancing Script', size: 29, text: 'Take a breath and begin.\nThere is no need to hurry.\nA good line starts with care.' }
+  { id: 'pencil-strokes', category: 'basics', title: 'Pencil warm-ups', description: 'Long lines, waves, and loops to get your hand moving.', level: 'Beginner', font: 'Caveat', size: 34, text: 'Tall lines\nSmall waves\nRound loops\nSoft curves' },
+  { id: 'small-letters', category: 'basics', title: 'Small letters', description: 'Meet lowercase letters in calm, bite-sized groups.', level: 'Beginner', font: 'Patrick Hand', size: 32, text: 'a a a a\ne e e e\ni i i i\no o o o\nu u u u\nm n r s' },
+  { id: 'capital-letters', category: 'basics', title: 'Capital letters', description: 'Practice tall capitals, one friendly group at a time.', level: 'Beginner', font: 'Patrick Hand', size: 32, text: 'A B C D E\nF G H I J\nK L M N O\nP Q R S T\nU V W X Y Z' },
+  { id: 'cursive-joins', category: 'cursive', title: 'Cursive joins', description: 'Follow the little bridges that connect each letter.', level: 'Getting started', font: 'Dancing Script', size: 34, text: 'ai  al  an  ar\nbe  bl  br  by\nch  cl  cr  st\nre  ri  th  wh' },
+  { id: 'cursive-words', category: 'cursive', title: 'A few lovely words', description: 'Connect letters in useful words and easy phrases.', level: 'Getting started', font: 'Dancing Script', size: 36, text: 'hello\nlittle\nfriend\nhandwriting\na little kindness' },
+  { id: 'thirty-day', category: 'cursive', title: '30-day practice', description: 'Thirty short daily prompts for a steady handwriting habit.', level: 'All levels', font: 'Homemade Apple', size: 30, text: 'Day 01 · Start with a calm line.\nDay 02 · Make a row of gentle loops.\nDay 03 · Write your name with care.\nDay 04 · Practice the letters you enjoy.\nDay 05 · Give each word a little space.\nDay 06 · Keep your letters sitting on the line.\nDay 07 · Copy a kind word.\nDay 08 · Join two letters smoothly.\nDay 09 · Make a neat row of tall letters.\nDay 10 · Write a word that makes you smile.\nDay 11 · Slow down and shape each curve.\nDay 12 · Practice a short greeting.\nDay 13 · Leave a clear space between words.\nDay 14 · Write one sentence with care.\nDay 15 · Try a line of flowing cursive.\nDay 16 · Practice the letters in your name.\nDay 17 · Copy a word from a favorite book.\nDay 18 · Keep your writing light and easy.\nDay 19 · Make a row of round letters.\nDay 20 · Write a sentence about today.\nDay 21 · Connect each letter gently.\nDay 22 · Practice a few familiar words.\nDay 23 · Make your lowercase letters even.\nDay 24 · Copy a helpful reminder.\nDay 25 · Write a line without rushing.\nDay 26 · Give capitals a confident start.\nDay 27 · Practice a favorite sentence.\nDay 28 · Notice how your writing has grown.\nDay 29 · Write a note to someone you love.\nDay 30 · Celebrate your steady practice.' },
+  { id: 'number-shapes', category: 'numbers', title: 'Number shapes', description: 'Trace each number, then write it in your own hand.', level: 'Beginner', font: 'Patrick Hand', size: 38, text: '0  0  0  0\n1  1  1  1\n2  2  2  2\n3  3  3  3\n4  5  6  7  8  9' },
+  { id: 'count-and-write', category: 'numbers', title: 'Count and write', description: 'Practice number groups and keep the spacing even.', level: 'Beginner', font: 'Caveat', size: 36, text: '1   2   3   4   5\n6   7   8   9   10\n11   12   13   14\n15   16   17   18' },
+  { id: 'number-words', category: 'numbers', title: 'Number words', description: 'Take number practice from figures to words.', level: 'Growing confidence', font: 'Patrick Hand', size: 34, text: 'one\ntwo\nthree\nfour\nfive\nten' },
+  { id: 'hindi-varnamala', category: 'hindi', title: 'Hindi varnamala', description: 'A gentle first pass through Hindi vowels and consonants.', level: 'Beginner', font: 'Kalam', size: 34, text: 'अ आ इ ई उ ऊ\nऋ ए ऐ ओ औ अं अः\nक ख ग घ ङ\nच छ ज झ ञ\nट ठ ड ढ ण\nत थ द ध न\nप फ ब भ म\nय र ल व श ष स ह' },
+  { id: 'hindi-matras', category: 'hindi', title: 'Matras & sounds', description: 'Practice familiar consonant and matra combinations.', level: 'Getting started', font: 'Kalam', size: 34, text: 'का कि की कु कू\nके कै को कौ\nमा मि मी मु मू\nमे मै मो मौ' },
+  { id: 'hindi-words', category: 'hindi', title: 'Hindi words', description: 'Write a few short, familiar Hindi words with care.', level: 'Growing confidence', font: 'Kalam', size: 35, text: 'कमल\nमाला\nनमस्ते\nभारत\nपानी' },
+  { id: 'common-words', category: 'words', title: 'Common words', description: 'Build a steady hand with words you see every day.', level: 'Beginner', font: 'Caveat', size: 35, text: 'the\nand\nis\nit\nin\nat\nto\nwe\nyou\ncan' },
+  { id: 'everyday-words', category: 'words', title: 'Everyday words', description: 'Practice useful words from home, school, and the world.', level: 'Getting started', font: 'Patrick Hand', size: 34, text: 'morning\nwindow\nfamily\nkindness\ngarden\nnotebook' },
+  { id: 'word-patterns', category: 'words', title: 'Letter patterns', description: 'Notice familiar letter pairs as you write each word.', level: 'Growing confidence', font: 'Caveat', size: 34, text: 'little\npeople\nbright\nthought\nthrough\nquiet' },
+  { id: 'short-sentences', category: 'sentences', title: 'Short sentences', description: 'Practice spacing and punctuation with simple lines.', level: 'Beginner', font: 'Patrick Hand', size: 30, text: 'I can take my time.\nThe sun is warm.\nWe write one line.' },
+  { id: 'kind-words', category: 'sentences', title: 'Kind words', description: 'Copy small reminders that are good to keep close.', level: 'Getting started', font: 'Caveat', size: 32, text: 'You are doing well.\nSmall steps count.\nKeep going gently.' },
+  { id: 'copywork', category: 'sentences', title: 'A little copywork', description: 'Stretch out with short, thoughtful lines to copy.', level: 'Growing confidence', font: 'Dancing Script', size: 29, text: 'Take a breath and begin.\nThere is no need to hurry.\nA good line starts with care.' },
+
+  { id: 'lowercase-alphabet', category: 'basics', title: 'Lowercase alphabet a–z', description: 'Practice every lowercase letter, from a through z.', level: 'Beginner', font: 'Patrick Hand', size: 34, text: 'a a a a\nb b b b\nc c c c\nd d d d\ne e e e\nf f f f\ng g g g\nh h h h\ni i i i\nj j j j\nk k k k\nl l l l\nm m m m\nn n n n\no o o o\np p p p\nq q q q\nr r r r\ns s s s\nt t t t\nu u u u\nv v v v\nw w w w\nx x x x\ny y y y\nz z z z' },
+  { id: 'abc-letter-forms', category: 'basics', title: 'ABC letter forms', description: 'A–Z in clear groups for first letter-shape practice.', level: 'Beginner', font: 'Patrick Hand', size: 34, text: 'a b c d e\nf g h i j\nk l m n o\np q r s t\nu v w x y z\nA B C D E\nF G H I J\nK L M N O\nP Q R S T\nU V W X Y Z' },
+  { id: 'letter-families', category: 'basics', title: 'Letter shape families', description: 'Build control with round, tall, and below-the-line forms.', level: 'Beginner', font: 'Caveat', size: 34, text: 'c o a d g q\ni l t j f\nn m h r b p\nv w x y z\nRound letters\nTall letters\nLetters with tails' },
+  { id: 'vowels-and-consonants', category: 'basics', title: 'Vowels & consonants', description: 'Practice the vowels, then meet them in simple groups.', level: 'Beginner', font: 'Patrick Hand', size: 34, text: 'a e i o u\nA E I O U\nba be bi bo bu\nma me mi mo mu\nsa se si so su' },
+  { id: 'alphabet-pairs', category: 'basics', title: 'Uppercase & lowercase pairs', description: 'Match each capital to its small-letter partner.', level: 'Beginner', font: 'Patrick Hand', size: 33, text: 'A a   B b   C c   D d\nE e   F f   G g   H h\nI i   J j   K k   L l\nM m   N n   O o   P p\nQ q   R r   S s   T t\nU u   V v   W w   X x\nY y   Z z' },
+
+  { id: 'cursive-lowercase', category: 'cursive', title: 'Cursive lowercase alphabet', description: 'Flow through every lowercase letter in short groups.', level: 'Getting started', font: 'Dancing Script', size: 36, text: 'a b c d e\nf g h i j\nk l m n o\np q r s t\nu v w x y z' },
+  { id: 'cursive-capitals', category: 'cursive', title: 'Cursive capitals', description: 'Practice graceful capital forms in easy alphabet groups.', level: 'Getting started', font: 'Dancing Script', size: 35, text: 'A B C D E\nF G H I J\nK L M N O\nP Q R S T\nU V W X Y Z' },
+  { id: 'cursive-join-sets', category: 'cursive', title: 'Joined-letter pathways', description: 'Repeat common entry, exit, and bridge-letter joins.', level: 'Getting started', font: 'Dancing Script', size: 34, text: 'in  im  il  it\nan  am  ap  at\non  om  or  ot\nch  sh  th  wh\nbr  cr  dr  tr\nll  le  ly  st\nri  re  ro  ra' },
+  { id: 'cursive-loops', category: 'cursive', title: 'Cursive loops & lines', description: 'Warm up with connected loops, waves, and flowing strokes.', level: 'Beginner', font: 'Dancing Script', size: 34, text: 'light loops\nsoft waves\nrising lines\nround curves\nlink and lift\nslow and smooth' },
+  { id: 'cursive-phrases', category: 'cursive', title: 'Cursive phrases', description: 'Connect familiar words in short, useful phrases.', level: 'Growing confidence', font: 'Dancing Script', size: 33, text: 'good morning\nthank you\nsee you soon\nwith kind regards\none step at a time\npractice makes progress' },
+
+  { id: 'count-to-twenty', category: 'numbers', title: 'Counting 1 to 20', description: 'Write each number in order and keep a steady size.', level: 'Beginner', font: 'Patrick Hand', size: 36, text: '1   2   3   4   5\n6   7   8   9   10\n11   12   13   14   15\n16   17   18   19   20' },
+  { id: 'tens-to-one-hundred', category: 'numbers', title: 'Tens to one hundred', description: 'Practice number sequences in clear, even groups.', level: 'Beginner', font: 'Caveat', size: 36, text: '10   20   30   40\n50   60   70   80\n90   100\n100   90   80   70\n60   50   40   30' },
+  { id: 'number-patterns', category: 'numbers', title: 'Skip-counting patterns', description: 'Follow 2s, 5s, and 10s to practice number rhythm.', level: 'Growing confidence', font: 'Patrick Hand', size: 34, text: '2   4   6   8   10\n12   14   16   18   20\n5   10   15   20   25\n30   35   40   45   50\n10   20   30   40   50' },
+  { id: 'number-bonds', category: 'numbers', title: 'Number bonds & sums', description: 'Copy simple number facts with tidy spacing.', level: 'Growing confidence', font: 'Patrick Hand', size: 34, text: '1 + 1 = 2\n2 + 3 = 5\n4 + 2 = 6\n5 + 5 = 10\n10 - 1 = 9\n8 - 3 = 5' },
+  { id: 'number-words-to-twenty', category: 'numbers', title: 'Number words to twenty', description: 'Practice spelling number names from one to twenty.', level: 'Growing confidence', font: 'Caveat', size: 34, text: 'one   two   three\nfour   five   six\nseven   eight   nine\nten   eleven   twelve\nthirteen   fourteen   fifteen\nsixteen   seventeen   eighteen\nnineteen   twenty' },
+
+  { id: 'hindi-swar', category: 'hindi', title: 'Hindi swar · vowels', description: 'Focus on Hindi vowels and their familiar forms.', level: 'Beginner', font: 'Kalam', size: 36, text: 'अ आ इ ई\nउ ऊ ऋ ए\nऐ ओ औ अं अः\nअ आ इ ई उ ऊ\nए ऐ ओ औ' },
+  { id: 'hindi-vyanjan', category: 'hindi', title: 'Hindi vyanjan · consonants', description: 'Practice consonants in traditional varnamala groups.', level: 'Beginner', font: 'Kalam', size: 35, text: 'क ख ग घ ङ\nच छ ज झ ञ\nट ठ ड ढ ण\nत थ द ध न\nप फ ब भ म\nय र ल व\nश ष स ह' },
+  { id: 'hindi-matra-rows', category: 'hindi', title: 'Hindi matra practice', description: 'Write consonant-and-matra combinations across the page.', level: 'Getting started', font: 'Kalam', size: 34, text: 'का कि की कु कू\nके कै को कौ कं\nना नि नी नु नू\nने नै नो नौ\nपा पि पी पु पू\nपे पै पो पौ' },
+  { id: 'hindi-simple-words', category: 'hindi', title: 'Hindi everyday words', description: 'Copy short words for home, school, and daily life.', level: 'Growing confidence', font: 'Kalam', size: 35, text: 'घर\nफल\nजल\nकिताब\nविद्यालय\nदोस्त\nसुबह\nधन्यवाद' },
+  { id: 'hindi-sentences', category: 'hindi', title: 'Hindi short sentences', description: 'Practice spacing and simple sentence forms in Hindi.', level: 'Growing confidence', font: 'Kalam', size: 32, text: 'मेरा नाम लिखो।\nआज का दिन अच्छा है।\nमैं धीरे धीरे लिखता हूँ।\nहम रोज़ अभ्यास करते हैं।' },
+
+  { id: 'sight-words', category: 'words', title: 'First common words', description: 'Practice small, high-frequency words used every day.', level: 'Beginner', font: 'Patrick Hand', size: 35, text: 'a   I   the\nis   in   it\non   to   we\nhe   she   they\nwas   are   you\nfor   and   with' },
+  { id: 'short-vowel-words', category: 'words', title: 'Short vowel words', description: 'Write short words and notice their middle sounds.', level: 'Beginner', font: 'Caveat', size: 35, text: 'cat   map   bag\nhen   bed   red\npig   sit   win\nhop   fox   top\ncup   sun   bus' },
+  { id: 'long-vowel-words', category: 'words', title: 'Long vowel words', description: 'Practice familiar words with long vowel patterns.', level: 'Growing confidence', font: 'Patrick Hand', size: 34, text: 'make   name   game\nthese   green   sleep\ntime   smile   shine\nhome   stone   those\ncute   music   use' },
+  { id: 'home-and-school-words', category: 'words', title: 'Home & school words', description: 'Build fluency with useful words from familiar places.', level: 'Getting started', font: 'Caveat', size: 35, text: 'pencil\nclassroom\nbackpack\nreading\nplayground\nkitchen\nbirthday\nweekend' },
+  { id: 'spelling-families', category: 'words', title: 'Word families', description: 'Notice spelling patterns as you move through word groups.', level: 'Growing confidence', font: 'Patrick Hand', size: 34, text: 'cat   hat   mat   sat\npen   ten   hen   den\nlight   night   right\nplay   stay   away\ntrain   brain   chair' },
+
+  { id: 'sentence-building', category: 'sentences', title: 'Sentence practice', description: 'Copy complete thoughts with capitals and punctuation.', level: 'Beginner', font: 'Patrick Hand', size: 31, text: 'I like to learn new things.\nMy letters are growing neat.\nWe can practice every day.\nA little care makes a difference.' },
+  { id: 'punctuation-copywork', category: 'sentences', title: 'Capitals & punctuation', description: 'Practice question marks, commas, and sentence endings.', level: 'Getting started', font: 'Caveat', size: 30, text: 'Where is my blue pencil?\nYes, I am ready to write.\nFirst, take a breath. Then begin.\nWhat would you like to learn?' },
+  { id: 'paragraph-copywork', category: 'sentences', title: 'Paragraph copywork', description: 'Stretch into longer lines and a short paragraph.', level: 'Growing confidence', font: 'Patrick Hand', size: 27, text: 'Every day gives us a fresh chance to learn. We can slow down, notice each letter, and leave a little room between our words. With patient practice, our writing becomes clearer and more confident.' },
+  { id: 'nature-paragraph', category: 'sentences', title: 'A walk in the garden', description: 'Copy a gentle nature paragraph, one phrase at a time.', level: 'Growing confidence', font: 'Dancing Script', size: 27, text: 'The garden is quiet in the morning. A small bird rests beside the flowers. The leaves move softly in the breeze, and the day begins with a little light.' },
+  { id: 'daily-journal-lines', category: 'sentences', title: 'Daily journal lines', description: 'Practice complete sentences for a short daily reflection.', level: 'All levels', font: 'Caveat', size: 30, text: 'Today I noticed…\nSomething I enjoyed was…\nOne thing I learned is…\nTomorrow I would like to…' },
+
+  { id: 'mixed-daily-warmup', category: 'mixed', title: 'Daily mixed warm-up', description: 'A useful blend of strokes, letters, words, and one sentence.', level: 'All levels', font: 'Caveat', size: 32, text: 'Soft waves\na e i o u\nM m   N n   R r\nhello   friend   practice\nI can take my time.' },
+  { id: 'mixed-alphabet-to-sentence', category: 'mixed', title: 'Letters to sentences', description: 'Move from alphabet shapes to words and a short sentence.', level: 'Beginner', font: 'Patrick Hand', size: 32, text: 'a b c d e\nA B C D E\nmy   name   is\nMy name is written here.\nOne clear letter at a time.' },
+  { id: 'mixed-words-and-numbers', category: 'mixed', title: 'Words & numbers', description: 'Switch between everyday words, figures, and number names.', level: 'Getting started', font: 'Caveat', size: 34, text: 'one   two   three\n1   2   3   4   5\nseven   eight   nine\n10   20   30   40\ncount   write   learn' },
+  { id: 'mixed-full-workout', category: 'mixed', title: 'Complete handwriting workout', description: 'A balanced practice set of letters, joins, words, and copywork.', level: 'All levels', font: 'Patrick Hand', size: 31, text: 'a b c d e\nA B C D E\nch   sh   th   wh\ncareful   steady   clear\nSmall steps make strong habits.' },
+  { id: 'mixed-spelling-copywork', category: 'mixed', title: 'Spelling & copywork mix', description: 'Pair word patterns with sentences for a varied practice page.', level: 'Growing confidence', font: 'Caveat', size: 31, text: 'light   night   right\ntrain   brain   chair\nA bright light fills the room.\nWe learn a little more each day.' },
+  { id: 'mixed-seven-day', category: 'mixed', title: '7-day practice sampler', description: 'One small, varied prompt for each day of the week.', level: 'All levels', font: 'Caveat', size: 31, text: 'Day 1 · Trace a few tall lines.\nDay 2 · Practice lowercase vowels.\nDay 3 · Write your favorite word.\nDay 4 · Join two cursive letters.\nDay 5 · Copy a short sentence.\nDay 6 · Write numbers from one to ten.\nDay 7 · Celebrate your practice.' }
 ];
 
-const categoryNames = { basics: 'Basics', cursive: 'Cursive', numbers: 'Numbers', hindi: 'Hindi', words: 'Words', sentences: 'Sentences' };
+const categoryNames = { basics: 'Basics', cursive: 'Cursive', numbers: 'Numbers', hindi: 'Hindi', words: 'Words', sentences: 'Sentences', mixed: 'Mixed practice', own: 'My own text' };
+const personalWorkbookKey = 'inkback-workbook-maker-v1';
+const handwritingFonts = ['Caveat', 'Patrick Hand', 'Dancing Script', 'Homemade Apple', 'Kalam'];
 const fontControl = $('#handwriting-font');
 const textControl = $('#practice-text');
 const sizeControl = $('#letter-size');
@@ -39,6 +84,7 @@ const showNameControl = $('#show-name');
 const showDateControl = $('#show-date');
 const previewPages = $('#preview-pages');
 const makerStatus = $('#maker-status');
+const personalSaveStatus = $('#personal-save-status');
 const printButton = $('#print-workbook');
 const pageCountLabel = $('#preview-page-count');
 const resultGrid = $('#workbook-grid');
@@ -48,6 +94,66 @@ const emptyLibrary = $('#empty-library');
 let selectedFilter = 'all';
 let workbookTitle = 'My own practice';
 let previewVersion = 0;
+
+function readPersonalWorkbook() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(personalWorkbookKey) || 'null');
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return null;
+    return {
+      title: typeof saved.title === 'string' ? saved.title.slice(0, 60) : 'My own practice',
+      text: typeof saved.text === 'string' ? saved.text.slice(0, 700) : '',
+      font: handwritingFonts.includes(saved.font) ? saved.font : 'Caveat',
+      size: Math.max(20, Math.min(52, Number(saved.size) || 34)),
+      lineStyle: ['four-line', 'ruled', 'blank'].includes(saved.lineStyle) ? saved.lineStyle : 'four-line',
+      traceStyle: ['dark', 'light', 'dotted', 'empty'].includes(saved.traceStyle) ? saved.traceStyle : 'light',
+      repeats: [1, 2, 3, 4, 5].includes(Number(saved.repeats)) ? String(saved.repeats) : '3',
+      name: typeof saved.name === 'string' ? saved.name.slice(0, 40) : '',
+      date: typeof saved.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(saved.date) ? saved.date : '',
+      showName: typeof saved.showName === 'boolean' ? saved.showName : true,
+      showDate: typeof saved.showDate === 'boolean' ? saved.showDate : true
+    };
+  } catch (error) {
+    return null;
+  }
+}
+
+function savePersonalWorkbook() {
+  const saved = {
+    title: workbookTitle,
+    text: textControl.value.slice(0, 700),
+    font: fontControl.value,
+    size: Number(sizeControl.value),
+    lineStyle: lineControl.value,
+    traceStyle: traceControl.value,
+    repeats: Number(repeatControl.value),
+    name: nameControl.value.slice(0, 40),
+    date: dateControl.value,
+    showName: showNameControl.checked,
+    showDate: showDateControl.checked
+  };
+  try {
+    localStorage.setItem(personalWorkbookKey, JSON.stringify(saved));
+    personalSaveStatus.textContent = 'Your personal workbook is saved in this browser and included in Export backup.';
+  } catch (error) {
+    personalSaveStatus.textContent = 'This browser could not save the workbook. Export or print it before leaving this page.';
+  }
+}
+
+function applyPersonalWorkbook(saved) {
+  if (!saved) return;
+  workbookTitle = saved.title || 'My own practice';
+  textControl.value = saved.text;
+  fontControl.value = saved.font;
+  sizeControl.value = String(saved.size);
+  lineControl.value = saved.lineStyle;
+  traceControl.value = saved.traceStyle;
+  repeatControl.value = saved.repeats;
+  nameControl.value = saved.name;
+  dateControl.value = saved.date;
+  showNameControl.checked = saved.showName;
+  showDateControl.checked = saved.showDate;
+  updateLearnerFields();
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -79,12 +185,13 @@ function makeCard(workbook) {
   copy.append(element('h3', '', workbook.title));
   copy.append(element('p', 'card-description', workbook.description));
   const meta = element('p', 'card-meta');
-  meta.append(element('span', '', `${workbook.pages} ${workbook.pages === 1 ? 'page' : 'pages'}`));
+  const practiceLines = workbook.text.split(/\r?\n/).filter(line => line.trim()).length;
+  meta.append(element('span', '', `${practiceLines} ${practiceLines === 1 ? 'practice line' : 'practice lines'}`));
   meta.append(element('span', '', workbook.level));
   copy.append(meta);
-  const button = element('button', 'button button-outline card-load', 'Use this workbook');
+  const button = element('button', 'button button-outline card-load', 'Open in A4 maker');
   button.type = 'button';
-  button.setAttribute('aria-label', `Load ${workbook.title} into the custom workbook maker`);
+  button.setAttribute('aria-label', `Open ${workbook.title} in the A4 maker to personalize, print, or save as PDF`);
   button.append(element('span', '', ' ↗'));
   button.addEventListener('click', () => loadWorkbook(workbook));
   copy.append(button);
@@ -92,26 +199,77 @@ function makeCard(workbook) {
   return card;
 }
 
+function focusCustomMaker() {
+  $('#workbook-maker').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  textControl.focus({ preventScroll: true });
+  textControl.select();
+}
+
+function makeCustomCard() {
+  const workbook = { title: 'Your words, your workbook', text: 'Name · word · sentence' };
+  const card = element('article', 'workbook-card custom-workbook-card');
+  card.append(makeThumbnail(workbook));
+  const copy = element('div', 'card-copy');
+  copy.append(element('p', 'card-category', 'Your own text'));
+  copy.append(element('h3', '', 'Make a custom workbook'));
+  copy.append(element('p', 'card-description', 'Practice any letters, name, words, sentences, or paragraph. Your text stays in this browser.'));
+  const meta = element('p', 'card-meta');
+  meta.append(element('span', '', 'Up to 700 characters'));
+  meta.append(element('span', '', 'Live A4 preview'));
+  copy.append(meta);
+  const button = element('button', 'button button-primary card-load', 'Start with my own text');
+  button.type = 'button';
+  button.addEventListener('click', focusCustomMaker);
+  copy.append(button);
+  card.append(copy);
+  return card;
+}
+
 function updateLibrary() {
-  const query = searchInput.value.trim().toLocaleLowerCase();
-  const shown = workbooks.filter(workbook => {
-    const matchesCollection = selectedFilter === 'all' || selectedFilter === workbook.category;
-    const searchable = `${workbook.title} ${workbook.description} ${workbook.level} ${categoryNames[workbook.category]} ${workbook.text}`.toLocaleLowerCase();
-    return matchesCollection && (!query || searchable.includes(query));
-  });
-  resultGrid.replaceChildren(...shown.map(makeCard));
-  emptyLibrary.hidden = shown.length > 0;
-  libraryCount.textContent = `${shown.length} ${shown.length === 1 ? 'workbook' : 'workbooks'}${selectedFilter === 'all' ? '' : ` in ${selectedFilter === 'own' ? 'My own text' : categoryNames[selectedFilter]}`}${query ? ` matching “${searchInput.value.trim()}”` : ''}`;
-  if (!shown.length) {
-    if (selectedFilter === 'own') {
+  const rawQuery = searchInput.value.trim();
+  const query = rawQuery.toLocaleLowerCase();
+  const customSearchText = 'your words your workbook make a custom workbook my own text custom personal page practice any arbitrary text letters name words sentences paragraph paragraphs 700 characters live a4 preview';
+  const shown = selectedFilter === 'own'
+    ? []
+    : workbooks.filter(workbook => {
+      const matchesCollection = selectedFilter === 'all' || selectedFilter === workbook.category;
+      const searchable = `${workbook.title} ${workbook.description} ${workbook.level} ${categoryNames[workbook.category]} ${workbook.text}`.toLocaleLowerCase();
+      return matchesCollection && (!query || searchable.includes(query));
+    });
+  const showCustomOption = selectedFilter === 'own' && (!query || customSearchText.includes(query));
+  const cards = selectedFilter === 'own' ? (showCustomOption ? [makeCustomCard()] : []) : shown.map(makeCard);
+  resultGrid.replaceChildren(...cards);
+  emptyLibrary.hidden = cards.length > 0;
+
+  if (selectedFilter === 'own') {
+    libraryCount.textContent = showCustomOption
+      ? `1 custom workbook option${query ? ` matching “${rawQuery}”` : ' · use any text up to 700 characters'}`
+      : `No custom workbook option matching “${rawQuery}”`;
+  } else {
+    const total = selectedFilter === 'all' ? workbooks.length : workbooks.filter(workbook => workbook.category === selectedFilter).length;
+    const collection = selectedFilter === 'all' ? 'workbooks' : `${categoryNames[selectedFilter]} workbooks`;
+    libraryCount.textContent = `${shown.length} of ${total} ${collection}${query ? ` matching “${rawQuery}”` : ''}`;
+  }
+
+  if (!cards.length) {
+    if (selectedFilter === 'own' && !query) {
       $('#empty-title').textContent = 'Your own text is ready when you are.';
-      $('#empty-copy').textContent = 'Type a word, a name, or a line you would like to practice in the custom maker below.';
+      $('#empty-copy').textContent = 'Type any letters, name, word, sentence, or paragraph in the custom maker below.';
     } else {
       $('#empty-title').textContent = 'No workbook found just yet.';
-      $('#empty-copy').textContent = query ? 'Try a shorter search or choose another collection.' : 'Try another collection, or make a page with your own words.';
+      $('#empty-copy').textContent = selectedFilter === 'own'
+        ? 'Try a different search, or clear the search to see the custom workbook option.'
+        : query ? 'Try a shorter search or choose another collection.' : 'Try another collection, or make a page with your own words.';
     }
   }
 }
+
+$$('[data-filter-count]').forEach(count => {
+  const filter = count.dataset.filterCount;
+  const total = filter === 'all' ? workbooks.length : filter === 'own' ? 1 : workbooks.filter(workbook => workbook.category === filter).length;
+  count.textContent = String(total);
+});
+$('#workbook-total').textContent = String(workbooks.length);
 
 $$('.filter-chip').forEach(button => button.addEventListener('click', () => {
   selectedFilter = button.dataset.filter;
@@ -121,10 +279,6 @@ $$('.filter-chip').forEach(button => button.addEventListener('click', () => {
     chip.setAttribute('aria-pressed', String(active));
   });
   updateLibrary();
-  if (selectedFilter === 'own') {
-    $('#workbook-maker').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    textControl.focus({ preventScroll: true });
-  }
 }));
 searchInput.addEventListener('input', updateLibrary);
 
@@ -141,6 +295,7 @@ function loadWorkbook(workbook) {
   updateLearnerFields();
   updatePreview();
   makerStatus.textContent = `${workbook.title} is ready to personalize. You can change any setting before printing.`;
+  savePersonalWorkbook();
   $('#workbook-maker').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 
@@ -301,11 +456,18 @@ function updateTitleForOwnText() {
 [textControl, nameControl, dateControl].forEach(input => input.addEventListener('input', () => {
   if (input === textControl) updateTitleForOwnText();
   else updatePreview();
+  savePersonalWorkbook();
 }));
-[fontControl, sizeControl, lineControl, traceControl, repeatControl].forEach(input => input.addEventListener('input', updatePreview));
-[fontControl, lineControl, traceControl, repeatControl].forEach(input => input.addEventListener('change', updatePreview));
-showNameControl.addEventListener('change', () => { updateLearnerFields(); updatePreview(); });
-showDateControl.addEventListener('change', () => { updateLearnerFields(); updatePreview(); });
+[fontControl, sizeControl, lineControl, traceControl, repeatControl].forEach(input => input.addEventListener('input', () => {
+  updatePreview();
+  savePersonalWorkbook();
+}));
+[fontControl, lineControl, traceControl, repeatControl].forEach(input => input.addEventListener('change', () => {
+  updatePreview();
+  savePersonalWorkbook();
+}));
+showNameControl.addEventListener('change', () => { updateLearnerFields(); updatePreview(); savePersonalWorkbook(); });
+showDateControl.addEventListener('change', () => { updateLearnerFields(); updatePreview(); savePersonalWorkbook(); });
 
 async function waitForFonts() {
   if (!document.fonts) return;
@@ -361,16 +523,19 @@ $('#reset-workbook').addEventListener('click', () => {
   setToday();
   updateLearnerFields();
   updatePreview();
+  savePersonalWorkbook();
   textControl.focus();
 });
 
 // The parent-provided backup script can use these controls. Keep updates in sync after a restore.
 document.addEventListener('backup:restored', () => {
+  applyPersonalWorkbook(readPersonalWorkbook());
   updateLearnerFields();
   updatePreview();
 });
 
 setToday();
+applyPersonalWorkbook(readPersonalWorkbook());
 updateLearnerFields();
 try {
   const incoming = JSON.parse(sessionStorage.getItem('inkback-workbook-draft') || 'null');
@@ -378,6 +543,7 @@ try {
     textControl.value = incoming.message.slice(0, 700);
     sessionStorage.removeItem('inkback-workbook-draft');
     workbookTitle = 'A page from Scan';
+    savePersonalWorkbook();
   }
 } catch (error) {
   // The custom workbook remains empty and ready if session storage is unavailable.
