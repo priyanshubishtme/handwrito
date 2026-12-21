@@ -10,6 +10,10 @@ Inkback is a free, browser-only handwriting practice site built with plain HTML,
 
 There is no `npm install`, build command, account, backend, or API key.
 
+## Deploy it
+
+The recommended host is GitHub Pages: this repository is a static site with no build step. Follow [`DEPLOYMENT.md`](DEPLOYMENT.md) for the beginner-friendly setup, live URL, update workflow, troubleshooting, and guidance on moving local progress with a backup.
+
 ## Pages
 
 - `index.html` — Home puts the 30-day Journey, printable workbook shelf, and personal workbook maker first; the live typing demo, handwriting context, and secondary tools follow.
