@@ -70,8 +70,7 @@ h1 em, h2 em, h3 em { color: var(--accent-dark); font-weight: 800; }
 .button-primary:hover { color: var(--ink); background: var(--accent); }
 .button-yellow { color: var(--ink); background: var(--accent); clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
 .button-yellow:hover { background: #FFC72D; }
-.button-quiet { border: 0; color: var(--ink); }
-.button-quiet:hover { color: var(--accent-dark); background: transparent; }
+
 .button-outline { border: 1px solid var(--ink); background: transparent; }
 .button-outline:hover { color: var(--ink); background: var(--accent); border-color: var(--accent); }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }

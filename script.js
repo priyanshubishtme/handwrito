@@ -9,16 +9,16 @@
   const navLinks = $('#nav-links');
   const menuToggle = $('#menu-toggle');
   const path = window.location.pathname.toLowerCase();
-  const featureFolder = /\/(write|journey|workbooks|templates|scan)\/?$/.test(path);
+  const featureFolder = /\/(write|journey|workbooks|scan)\/?$/.test(path);
   const prefix = featureFolder ? '../' : '';
 
-  // Give all older pages the same six links while keeping newer folder pages' paths intact.
+  // Give all pages the same five links while keeping feature-folder paths intact.
   const sections = [
     ['Home', 'index.html', 'home'],
     ['Write', 'write/', 'write'],
     ['Journey', 'journey/', 'journey'],
     ['Workbooks', 'workbooks/', 'workbooks'],
-    ['Templates', 'templates/', 'templates'],
+
     ['Scan', 'scan/', 'scan']
   ];
   if (navLinks) {
@@ -40,7 +40,7 @@
   if (/\/journey(?:\/|$)/.test(path)) pageKey = 'journey';
   else if (/\/workbooks(?:\/|$)/.test(path)) pageKey = 'workbooks';
   else if (/\/write(?:\/|$)/.test(path) || path.endsWith('/studio.html') || path.endsWith('/letter.html')) pageKey = 'write';
-  else if (/\/templates(?:\/|$)/.test(path) || path.endsWith('/templates.html')) pageKey = 'templates';
+
   else if (/\/scan(?:\/|$)/.test(path) || path.endsWith('/ocr.html')) pageKey = 'scan';
   else if (path.endsWith('/practice.html')) pageKey = 'journey';
   $$('.nav-links a[data-page]').forEach(link => {

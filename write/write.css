@@ -101,12 +101,10 @@ input[type="range"] { width: 100%; height: 23px; margin: 2px 0 0; accent-color: 
 .action-stack .button-primary:hover:not(:disabled) { color: var(--ink); background: var(--accent); }
 .action-stack .button-secondary { border: 1px solid rgb(20 18 16 / 30%); background: transparent; }
 .action-stack .button-secondary:hover { background: #F5EACB; }
-.action-stack .button-quiet { min-height: 35px; border: 0; background: transparent; color: var(--blue, #1C2F6B); text-align: left; }
+
 .action-stack .button:disabled { cursor: not-allowed; opacity: .46; }
 .clear-button { justify-self: start; padding: 2px 0; border: 0; background: transparent; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
-.template-fallback { margin-top: 12px; padding: 11px; border: 1px solid rgb(20 18 16 / 16%); background: #F5EEDC; }
-.template-fallback textarea { min-height: 75px; margin: 5px 0; font-size: 16px !important; }
-.template-fallback a { display: inline-block; color: var(--blue, #1C2F6B); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
 [hidden] { display: none !important; }
 
 .preview-panel { min-width: 0; padding-top: 3px; }

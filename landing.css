@@ -1,4 +1,4 @@
-/* Home only: the writing-table hero, live preview, and template fan. */
+/* Home only: the writing-table hero and live preview. */
 .home-hero { position: relative; min-height: max(710px, calc(100svh - var(--nav-height))); padding: 0 0 118px; background: var(--bg); isolation: isolate; }
 .hero-layout { min-height: min(710px, calc(100svh - var(--nav-height))); display: grid; grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); align-items: center; gap: clamp(36px, 6vw, 90px); padding-top: 32px; }
 .hero-copy { position: relative; z-index: 2; max-width: 660px; padding-bottom: 54px; }
@@ -47,10 +47,10 @@
 .home-data-note { display: flex; align-items: flex-start; gap: 10px; max-width: 930px; margin: 19px 0 0; color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
 .home-data-note > span { flex: 0 0 auto; color: var(--accent-dark); }
 .home-demo { background: #FBF8EF; border-block: 1px solid var(--line); }
-.demo-layout, .template-fan-layout { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(48px, 8vw, 120px); }
+.demo-layout { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(48px, 8vw, 120px); }
 .demo-copy { max-width: 560px; }
-.demo-copy h2, .section-intro h2, .fan-copy h2 { margin: 15px 0 20px; font-size: clamp(44px, 5.4vw, 70px); line-height: .99; letter-spacing: -.065em; }
-.demo-copy > p:not(.eyebrow), .fan-copy > p:not(.eyebrow) { color: var(--ink-soft); font-size: 17px; line-height: 1.7; }
+.demo-copy h2, .section-intro h2 { margin: 15px 0 20px; font-size: clamp(44px, 5.4vw, 70px); line-height: .99; letter-spacing: -.065em; }
+.demo-copy > p:not(.eyebrow) { color: var(--ink-soft); font-size: 17px; line-height: 1.7; }
 .demo-copy .field-label { margin: 25px 0 8px; color: var(--ink-soft); font-size: 13px; }
 .demo-copy textarea { min-height: 104px; background: #fffefa; }
 .demo-controls { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 18px; margin-top: 17px; }
@@ -75,10 +75,10 @@
 .reason p { max-width: 430px; margin: 0; color: var(--ink-soft); font-size: 16px; line-height: 1.65; }
 .reason-mark { color: var(--accent-dark); font: 26px var(--serif); text-align: right; }
 .tools-section { background: #FBF8EF; }
-.tool-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
-.tool-card { position: relative; grid-column: span 2; min-height: 300px; display: flex; flex-direction: column; align-items: flex-start; padding: 23px; border: 1px solid var(--line); background: #fffefa; clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 17px, 100% 100%, 0 100%); transition: transform .2s, box-shadow .2s, background .2s; }
+.tool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.tool-card { position: relative; min-height: 300px; display: flex; flex-direction: column; align-items: flex-start; padding: 23px; border: 1px solid var(--line); background: #fffefa; clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 17px, 100% 100%, 0 100%); transition: transform .2s, box-shadow .2s, background .2s; }
 .tool-card:hover { background: #fff; transform: translateY(-4px); box-shadow: 0 12px 24px rgb(20 18 16 / 8%); }
-.tool-card:nth-child(4) { grid-column: 2 / span 2; }
+
 .tool-index { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .1em; }
 .tool-icon { display: grid; width: 53px; height: 53px; place-items: center; margin: 22px 0 15px; background: var(--accent); color: var(--ink); font: 700 29px/1 var(--hand); }
 .tool-icon-script { color: #fffefa; background: var(--accent-dark); }
@@ -87,20 +87,7 @@
 .tool-card p { max-width: 310px; margin: 0 0 15px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
 .tool-link { display: flex; align-items: center; gap: 8px; margin-top: auto; color: var(--accent-dark); font-size: 15px; font-weight: 700; }
 .tool-card:hover .tool-link { text-decoration: underline; text-underline-offset: 4px; }
-.template-fan-section { overflow: hidden; background: var(--bg); }
-.fan-copy { max-width: 480px; }
-.fan-copy .button { margin-top: 12px; }
-.template-fan { position: relative; min-height: 430px; display: grid; place-items: center; }
-.fan-card { position: absolute; width: min(58%, 285px); aspect-ratio: .77; display: flex; flex-direction: column; justify-content: space-between; padding: 23px; border: 1px solid rgb(20 18 16 / 12%); box-shadow: 10px 15px 0 rgb(20 18 16 / 11%); transition: transform .25s; }
-.fan-card span, .fan-card small { font-size: 10px; font-weight: 800; letter-spacing: .1em; }
-.fan-card strong { font: 600 clamp(26px, 3vw, 40px)/1.04 var(--hand); }
-.fan-card em { color: var(--accent-dark); font-style: normal; }
-.fan-card-one { left: 8%; z-index: 1; color: #fffefa; background: var(--accent-dark); transform: rotate(-12deg) translateY(6px); }
-.fan-card-two { z-index: 2; color: var(--ink); background: #fffefa; transform: rotate(1deg) translateY(-5px); }
-.fan-card-three { right: 7%; z-index: 3; color: var(--ink); background: #F7D985; transform: rotate(12deg) translateY(8px); }
-.fan-card-three:hover { transform: rotate(5deg) translateY(-8px); }
-.fan-card-two:hover { transform: rotate(-3deg) translateY(-13px); }
-.fan-card-one:hover { transform: rotate(-7deg) translateY(-8px); }
+
 .home-close { padding: 100px 0 110px; border-top: 1px solid var(--line); background: var(--bg-deep); }
 .home-close-inner { display: flex; flex-direction: column; align-items: flex-start; }
 .home-close h2 { margin: 16px 0 27px; font-size: clamp(50px, 6.8vw, 84px); line-height: .98; letter-spacing: -.065em; }
@@ -117,7 +104,8 @@
   .hero-note { inset-inline: 8%; padding-inline: 34px; }
   .hero-note-greeting { margin-bottom: 36px; }
   .reason { grid-template-columns: 40px minmax(215px, .9fr) 1fr 24px; gap: 14px; }
-  .demo-layout, .template-fan-layout { gap: 48px; }
+  .demo-layout { gap: 48px; }
+  .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .priority-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .priority-card:first-child { grid-column: 1 / -1; min-height: 245px; }
   .tool-card { padding: 19px; }
@@ -141,9 +129,9 @@
   .hero-signature { right: -3%; bottom: -.23em; left: 1%; font-size: clamp(105px, 24vw, 170px); }
   .scroll-pen, .pen-route { display: none; }
   .section-intro { display: block; margin-bottom: 32px; }
-  .section-intro h2, .demo-copy h2, .fan-copy h2 { font-size: clamp(43px, 9.5vw, 62px); }
+  .section-intro h2, .demo-copy h2 { font-size: clamp(43px, 9.5vw, 62px); }
   .section-lede { max-width: 580px; margin-top: 18px; font-size: 16px; }
-  .demo-layout, .template-fan-layout { grid-template-columns: 1fr; gap: 30px; }
+  .demo-layout { grid-template-columns: 1fr; gap: 30px; }
   .priority-grid { grid-template-columns: 1fr; gap: 12px; }
   .priority-card, .priority-card:first-child { grid-column: auto; min-height: 245px; padding: 21px; }
   .priority-card h3 { max-width: 360px; font-size: 26px; }
@@ -156,12 +144,10 @@
   .reason p { grid-column: 2; font-size: 15px; }
   .reason-mark { grid-column: 3; grid-row: 1; }
   .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .tool-card, .tool-card:nth-child(4) { grid-column: auto; min-height: 305px; padding: 16px; }
-  .tool-card:last-child { grid-column: 1 / -1; min-height: 250px; }
+  .tool-card { min-height: 305px; padding: 16px; }
   .tool-card h3 { font-size: 23px; }
   .tool-card p { font-size: 14px; }
-  .template-fan { min-height: 380px; }
-  .fan-card { width: 54%; padding: 18px; }
+
   .home-close { padding: 75px 0 82px; }
   .home-close h2 { font-size: clamp(46px, 10vw, 66px); }
   .home-footer { min-height: 100px; flex-wrap: wrap; padding-block: 20px; }
@@ -184,15 +170,13 @@
   .demo-page { min-height: 310px; padding: 22px; }
   .demo-page-copy { min-height: 160px; font-size: 29px; }
   .demo-page-doodle { bottom: 18%; }
-  .tool-card, .tool-card:nth-child(4) { min-height: 300px; padding: 13px; }
+  .tool-grid { grid-template-columns: 1fr; }
+  .tool-card { min-height: 270px; padding: 16px; }
   .tool-card h3 { font-size: 21px; }
   .tool-card p { font-size: 13px; }
   .tool-index { font-size: 10px; }
   .tool-icon { width: 44px; height: 44px; margin: 18px 0 13px; }
-  .template-fan { min-height: 320px; }
-  .fan-card { padding: 14px; }
-  .fan-card span, .fan-card small { font-size: 8px; }
-  .fan-card strong { font-size: 26px; }
+
   .home-footer nav { width: 100%; flex-wrap: wrap; gap: 10px 16px; }
 }
 @media (prefers-reduced-motion: reduce) {

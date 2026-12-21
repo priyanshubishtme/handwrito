@@ -46,7 +46,7 @@
     textDownloadButton.disabled = !hasText;
     $('#scan-to-write').disabled = !hasText;
     $('#scan-to-workbook').disabled = !hasText;
-    $('#scan-to-template').disabled = !hasText;
+
     imageDownloadButton.disabled = !sourceImage || isScanning;
     scanButton.disabled = !sourceImage || isScanning;
     resetButton.disabled = !sourceImage || isScanning;
@@ -322,7 +322,7 @@
   imageDownloadButton.addEventListener('click', downloadImage);
   $('#scan-to-write').addEventListener('click', () => sendWords('inkback-write-text-draft', '../write/', 'Write'));
   $('#scan-to-workbook').addEventListener('click', () => sendWords('inkback-workbook-draft', '../workbooks/#workbook-maker', 'Workbooks'));
-  $('#scan-to-template').addEventListener('click', () => sendWords('inkback-write-template-draft', '../templates/#template-editor', 'Templates'));
+
   resetButton.addEventListener('click', () => {
     resetAdjustments();
     renderPreview();

@@ -4,9 +4,9 @@ This guide is for publishing Inkback as a static website. The project uses plain
 
 ## Recommended host: GitHub Pages
 
-The repository is `priyanshubishtme/handwrito`. Its expected GitHub Pages project URL is:
+The repository is [`priyanshubishtme/inkback`](https://github.com/priyanshubishtme/inkback). Its expected GitHub Pages project URL is:
 
-**<https://priyanshubishtme.github.io/handwrito/>**
+**<https://priyanshubishtme.github.io/inkback/>**
 
 This is the expected address, not a confirmation that Pages is enabled. GitHub displays the actual published URL in the repository's Pages settings after the first successful deployment. GitHub Pages is available for public repositories on its free plan; if your repository or account plan does not allow Pages, see [Other static hosts](#other-static-hosts).
 
@@ -24,26 +24,27 @@ There is no compilation step between the repository and the browser. GitHub Page
 
 ## Enable GitHub Pages
 
-1. Sign in to GitHub and open the [Inkback repository](https://github.com/priyanshubishtme/handwrito).
+1. Sign in to GitHub and open the [Inkback repository](https://github.com/priyanshubishtme/inkback).
 2. Select **Settings** → **Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select branch **`master`** and folder **`/(root)`**, then select **Save**.
 5. Open the repository's **Actions** tab and wait for the Pages deployment to finish successfully. The first run can take a few minutes.
-6. Return to **Settings** → **Pages** and open the site URL GitHub shows there. The expected project URL is <https://priyanshubishtme.github.io/handwrito/>.
+6. Return to **Settings** → **Pages** and open the site URL GitHub shows there. The expected project URL is <https://priyanshubishtme.github.io/inkback/>.
 7. Once the certificate is ready, enable **Enforce HTTPS** in Pages settings.
 
-Choose `/(root)` because `index.html` is at the repository root. Feature pages are in `write/`, `journey/`, `workbooks/`, `templates/`, and `scan/`; their relative links support the `/handwrito/` project-site path.
+Choose `/(root)` because `index.html` is at the repository root. Active feature pages are in `write/`, `journey/`, `workbooks/`, and `scan/`; their relative links support the `/inkback/` project-site path. The old `/templates/` address redirects to Workbooks.
 
 ## Check the published site
 
 After the Pages workflow succeeds, check the actual URL shown in GitHub settings:
 
-- Home loads and the navigation opens all six pages.
-- Write, Journey, Workbooks, Templates, and Scan work at desktop and mobile widths.
+- Home loads and the navigation opens Home, Write, Journey, Workbooks, and Scan.
+- The four tool pages work at desktop and mobile widths.
 - A Journey entry survives a refresh, and the backup panel can export and import data.
-- A workbook opens a useful print preview.
-- In Templates, add and crop a photo, export PNG/JPG, and export a small carousel ZIP.
+- A workbook opens a useful print preview, including the personal workbook maker.
+- In Write, adjust a page and test print/download actions.
 - In Scan, image cleanup works; OCR can load its external library and language data.
+- The retired `/templates/` address opens Workbooks.
 
 Google Fonts and the optional Home animation and Scan OCR resources are loaded from third-party CDNs, so those features need an internet connection. The rest of the site is served as static files.
 
@@ -66,7 +67,7 @@ No `npm install`, build command, backend, or API key is required for the current
 
 ## Move local progress to the published site
 
-Journey notes, progress, self-checks, workbook settings, template drafts, and compressed Journey photos are stored in the current browser. Browser storage is separated by website origin, so data saved on `localhost` will not appear automatically on GitHub Pages.
+Journey notes, progress, self-checks, workbook settings, and compressed Journey photos are stored in the current browser. Browser storage is separated by website origin, so data saved on `localhost` will not appear automatically on GitHub Pages.
 
 Before switching:
 
@@ -89,4 +90,4 @@ Backup files are not encrypted and may contain personal notes and photos. Store 
 
 ## Other static hosts
 
-Netlify or another static host can also serve this project. Connect the GitHub repository, leave the build command empty, and publish the repository root (`.`). The host must serve `index.html` at the site root and preserve the feature folders. Hosting on a different domain does not transfer browser progress; use the backup export/import workflow.
+Netlify or another static host can also serve this project. Connect the GitHub repository, leave the build command empty, and publish the repository root (`.`). The host must serve `index.html` at the site root and preserve the active feature folders. Hosting on a different domain does not transfer browser progress; use the backup export/import workflow.

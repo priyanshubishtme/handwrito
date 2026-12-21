@@ -6,7 +6,7 @@ const messageInput = $('#message-input');
 const paperStack = $('#paper-stack');
 const statusMessage = $('#write-status');
 const downloadButton = $('#download-button');
-const templateButton = $('#template-button');
+
 const supportedPhotoTypes = ['image/jpeg', 'image/png', 'image/webp'];
 const fontFamilies = { neat: 'Caveat', cursive: 'Homemade Apple', quick: 'Reenie Beanie', hindi: 'Kalam' };
 const doodleArt = {
@@ -37,11 +37,8 @@ function setStatus(message, isError = false) {
   statusMessage.textContent = message;
   statusMessage.dataset.state = isError ? 'error' : 'info';
 }
-function currentHasWords() {
-  return Boolean(messageInput.value.trim());
-}
 function currentHasContent() {
-  return currentHasWords() || Boolean(state.photo);
+  return Boolean(messageInput.value.trim()) || Boolean(state.photo);
 }
 function updateOutputs() {
   $('#message-count').textContent = `${messageInput.value.length} / 8000`;
@@ -53,7 +50,7 @@ function updateOutputs() {
   const names = { '#141210': 'Ink black', '#1C2F6B': 'Notebook blue', '#704356': 'Berry' };
   $('#ink-name').textContent = names[state.ink.toUpperCase()] || 'Custom ink';
   downloadButton.disabled = !currentHasContent() || isExporting;
-  templateButton.disabled = !currentHasWords();
+
   $('#print-button').disabled = !currentHasContent();
 }
 function fontForStyle() {
@@ -698,38 +695,7 @@ $('#clear-button').addEventListener('click', () => {
   messageInput.focus();
 });
 
-$('#template-button').addEventListener('click', async () => {
-  if (!currentHasWords()) {
-    setStatus('Write a few words before using them in a template.', true);
-    return;
-  }
-  const draft = {
-    message: messageInput.value,
-    style: state.style,
-    paper: state.paper,
-    ink: state.ink,
-    createdAt: new Date().toISOString()
-  };
-  try {
-    sessionStorage.setItem('inkback-write-template-draft', JSON.stringify(draft));
-  } catch (error) {
-    // Clipboard handoff remains available if this browser blocks session storage.
-  }
-  try {
-    if (!navigator.clipboard?.writeText) throw new Error('Clipboard access is not available here.');
-    await navigator.clipboard.writeText(messageInput.value);
-    setStatus('Your words are copied. Opening Templates with your note ready to edit.');
-    window.setTimeout(() => { window.location.href = '../templates/#template-editor'; }, 650);
-  } catch (error) {
-    const fallback = $('#template-fallback');
-    const copyText = $('#template-copy-text');
-    fallback.hidden = false;
-    copyText.value = messageInput.value;
-    copyText.focus();
-    copyText.select();
-    setStatus('Clipboard access is blocked in this browser. Your words are selected below; copy them, then open the template maker.');
-  }
-});
+
 window.addEventListener('resize', scheduleRender, { passive: true });
 window.addEventListener('pagehide', () => {
   if (state.photoUrl) URL.revokeObjectURL(state.photoUrl);
