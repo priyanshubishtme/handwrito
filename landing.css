@@ -84,7 +84,7 @@
 .tool-icon-script { color: #fffefa; background: var(--accent-dark); }
 .tool-icon-scan { color: #fffefa; background: var(--ink); }
 .tool-card h3 { margin: 0 0 8px; font-size: 27px; line-height: 1.05; }
-.tool-card p { max-width: 310px; margin: 0 0 15px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+.tool-card p { max-width: 310px; margin: 0 0 15px; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
 .tool-link { display: flex; align-items: center; gap: 8px; margin-top: auto; color: var(--accent-dark); font-size: 15px; font-weight: 700; }
 .tool-card:hover .tool-link { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -104,6 +104,8 @@
   .hero-note { inset-inline: 8%; padding-inline: 34px; }
   .hero-note-greeting { margin-bottom: 36px; }
   .reason { grid-template-columns: 40px minmax(215px, .9fr) 1fr 24px; gap: 14px; }
+  .section-intro { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .section-lede { max-width: 620px; margin: 0; }
   .demo-layout { gap: 48px; }
   .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .priority-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -141,12 +143,12 @@
   .demo-page-copy { min-height: 185px; font-size: clamp(31px, 7vw, 43px); }
   .reason { grid-template-columns: 31px minmax(0, 1fr) 22px; gap: 7px 12px; min-height: 0; padding: 20px 0; }
   .reason h3 { font-size: 22px; }
-  .reason p { grid-column: 2; font-size: 15px; }
+  .reason p { grid-column: 2; font-size: 16px; }
   .reason-mark { grid-column: 3; grid-row: 1; }
   .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .tool-card { min-height: 305px; padding: 16px; }
   .tool-card h3 { font-size: 23px; }
-  .tool-card p { font-size: 14px; }
+  .tool-card p { font-size: 16px; }
 
   .home-close { padding: 75px 0 82px; }
   .home-close h2 { font-size: clamp(46px, 10vw, 66px); }
@@ -173,7 +175,7 @@
   .tool-grid { grid-template-columns: 1fr; }
   .tool-card { min-height: 270px; padding: 16px; }
   .tool-card h3 { font-size: 21px; }
-  .tool-card p { font-size: 13px; }
+  .tool-card p { font-size: 16px; }
   .tool-index { font-size: 10px; }
   .tool-icon { width: 44px; height: 44px; margin: 18px 0 13px; }
 

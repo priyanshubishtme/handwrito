@@ -48,7 +48,7 @@ body { font-size: 17px; }
 .card-copy { min-width: 0; }
 .card-category { margin: 0 0 7px; color: var(--accent-dark); font-size: 13px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
 .card-copy h3 { margin: 0 0 7px; font-size: 22px; line-height: 1.14; letter-spacing: -.045em; }
-.card-description { min-height: 48px; margin: 0 0 13px; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+.card-description { min-height: 48px; margin: 0 0 13px; color: var(--ink-soft); font-size: 16px; line-height: 1.5; }
 .card-meta { display: flex; flex-wrap: wrap; gap: 7px 12px; margin: 0 0 14px; color: var(--muted); font-size: 14px; }
 .card-meta span + span::before { content: '·'; margin-right: 12px; color: var(--accent-dark); }
 .card-load { min-height: 43px; padding-inline: 14px; font-size: 15px; }
