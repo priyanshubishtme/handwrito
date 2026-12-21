@@ -1,4 +1,4 @@
-// Shared behavior: active navigation, mobile menu, reveals, and scroll motion.
+// Shared behavior: navigation, one-time reveals, and the reversible landing-page pen.
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,103 +26,130 @@ if (nav && menuToggle) {
   });
 }
 
-function setCompleteMotion(reveals, paths) {
-  reveals.forEach(element => element.classList.add('is-visible'));
-  paths.forEach(path => { path.style.strokeDashoffset = '0'; });
-}
-
-function setupMotion() {
+function setupReveals() {
   const reveals = $$('[data-reveal]');
-  const heroPath = $('.hero-script path');
-  const drawnPath = $('.drawn-word path');
-  const paths = [heroPath, drawnPath].filter(Boolean);
+  const paths = $$('.hero-script path, .drawn-word path');
   if (reducedMotion) {
-    setCompleteMotion(reveals, paths);
+    reveals.forEach(element => element.classList.add('is-visible'));
+    paths.forEach(path => { path.style.strokeDashoffset = '0'; });
     return;
   }
 
   if (window.gsap && window.ScrollTrigger) {
-    const gsap = window.gsap;
-    gsap.registerPlugin(window.ScrollTrigger);
+    const { gsap, ScrollTrigger } = window;
+    gsap.registerPlugin(ScrollTrigger);
     reveals.forEach(element => gsap.fromTo(element, { autoAlpha: 0, y: 20 }, {
       autoAlpha: 1,
       y: 0,
       duration: .72,
       ease: 'power2.out',
-      scrollTrigger: { trigger: element, start: 'top 88%', toggleActions: 'play none none reverse' }
+      scrollTrigger: { trigger: element, start: 'top 88%', once: true }
     }));
 
-    if ($('.hero-art')) {
-      gsap.fromTo('.hero-note', { opacity: 0, y: 22, rotate: 1 }, { opacity: 1, y: 0, rotate: -2, duration: 1, ease: 'power2.out' });
-      gsap.to('.hero-art', { y: 18, ease: 'none', scrollTrigger: { trigger: '.home-hero', start: 'top top', end: 'bottom top', scrub: 1 } });
-    }
-    if (heroPath) {
-      const length = heroPath.getTotalLength();
-      heroPath.style.strokeDasharray = String(length);
-      heroPath.style.strokeDashoffset = String(length);
-      gsap.to(heroPath, { strokeDashoffset: 0, duration: 2, delay: .55, ease: 'none' });
-    }
-    if (drawnPath) {
-      const length = drawnPath.getTotalLength();
-      drawnPath.style.strokeDasharray = String(length);
-      drawnPath.style.strokeDashoffset = String(length);
-      gsap.to(drawnPath, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.drawn-word', start: 'top 82%', end: 'top 45%', scrub: 1 } });
-    }
-
-    const signature = $('#hero-signature');
-    if (signature) {
-      const letters = $$('span', signature);
-      gsap.to(letters, {
-        y: 115,
-        x: index => (index - (letters.length - 1) / 2) * 12,
-        opacity: .48,
+    paths.forEach(path => {
+      const length = path.getTotalLength();
+      path.style.strokeDasharray = String(length);
+      path.style.strokeDashoffset = String(length);
+      gsap.to(path, {
+        strokeDashoffset: 0,
+        duration: 2,
+        delay: path.closest('.hero-note') ? .3 : 0,
         ease: 'none',
-        stagger: .035,
-        scrollTrigger: { trigger: '.home-hero', start: 'top top', end: 'bottom top', scrub: 1 }
+        scrollTrigger: { trigger: path, start: 'top 82%', once: true }
       });
-    }
-
-    const pen = $('#scroll-pen');
-    const route = $('.pen-route path');
-    if (pen && route && window.innerWidth > 700) {
-      const routeLength = route.getTotalLength();
-      const updatePen = progress => {
-        const distance = routeLength * progress;
-        const point = route.getPointAtLength(distance);
-        const ahead = route.getPointAtLength(Math.min(routeLength, distance + 2));
-        const angle = Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI;
-        const x = (point.x / 1000) * window.innerWidth;
-        const y = (point.y / 1000) * window.innerHeight;
-        const opacity = progress > .78 ? Math.max(0, 1 - (progress - .78) / .22) : 1;
-        const scale = .86 + .18 * Math.sin(progress * Math.PI);
-        pen.style.opacity = String(opacity);
-        pen.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg) scale(${scale}) translate(-92%, -50%)`;
-      };
-      window.ScrollTrigger.create({
-        trigger: '#home',
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: .8,
-        onUpdate: instance => updatePen(instance.progress),
-        onRefresh: instance => updatePen(instance.progress)
-      });
-      window.addEventListener('resize', () => window.ScrollTrigger.refresh(), { passive: true });
-    }
+    });
     return;
   }
 
   if (!('IntersectionObserver' in window)) {
-    setCompleteMotion(reveals, paths);
+    reveals.forEach(element => element.classList.add('is-visible'));
+    paths.forEach(path => { path.style.strokeDashoffset = '0'; });
     return;
   }
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     entry.target.classList.add('is-visible');
-    if (entry.target.matches('.drawn-word')) entry.target.querySelector('path').style.strokeDashoffset = '0';
+    const path = entry.target.matches('path') ? entry.target : entry.target.querySelector('.hero-script path, .drawn-word path');
+    if (path) path.style.strokeDashoffset = '0';
     observer.unobserve(entry.target);
   }), { threshold: .12 });
   reveals.forEach(element => observer.observe(element));
-  if (drawnPath) observer.observe($('.drawn-word'));
-  if (heroPath) heroPath.style.strokeDashoffset = '0';
+  paths.forEach(path => observer.observe(path));
 }
-setupMotion();
+
+const clamp01 = value => Math.max(0, Math.min(1, value));
+function scrollProgress(element, throughPageEnd = false) {
+  if (!element) return 0;
+  const start = element.getBoundingClientRect().top + window.scrollY;
+  const pageEnd = document.documentElement.scrollHeight - window.innerHeight;
+  const distance = throughPageEnd ? Math.max(1, pageEnd - start) : Math.max(1, element.offsetHeight);
+  return clamp01((window.scrollY - start) / distance);
+}
+
+function setupLandingMotion() {
+  const hero = $('#home-hero');
+  const home = $('#home');
+  const signature = $('#hero-signature');
+  const letters = signature ? $$('span', signature) : [];
+  const pen = $('#scroll-pen');
+  const route = $('#pen-route .pen-trail');
+  const desktopMotion = window.matchMedia('(min-width: 701px)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let routeLength = 0;
+  let frame = 0;
+
+  if (route && !reduced.matches) {
+    routeLength = route.getTotalLength();
+    route.style.strokeDasharray = `${routeLength} ${routeLength}`;
+    route.style.strokeDashoffset = String(routeLength);
+  }
+
+  function update() {
+    frame = 0;
+    if (reduced.matches) {
+      if (pen) pen.style.opacity = '0';
+      if (route) route.style.strokeDashoffset = '0';
+      return;
+    }
+    const heroProgress = scrollProgress(hero);
+    letters.forEach((letter, index) => {
+      const outward = (index - (letters.length - 1) / 2) * 13 * heroProgress;
+      letter.style.transform = `translate3d(${outward}px, ${115 * heroProgress}px, 0)`;
+      letter.style.opacity = String(1 - heroProgress * .48);
+    });
+
+    if (!pen || !route || !desktopMotion.matches || !routeLength) return;
+    const progress = scrollProgress(home, true);
+    const distance = routeLength * progress;
+    const point = route.getPointAtLength(distance);
+    const aheadDistance = Math.min(routeLength, distance + 2);
+    const ahead = route.getPointAtLength(aheadDistance);
+    const previous = route.getPointAtLength(Math.max(0, distance - 2));
+    const direction = distance >= routeLength - 2 ? previous : ahead;
+    const dx = (direction.x - point.x) * window.innerWidth;
+    const dy = (direction.y - point.y) * window.innerHeight;
+    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+    const x = (point.x / 1000) * window.innerWidth;
+    const y = (point.y / 1000) * window.innerHeight;
+    const fade = progress > .88 ? Math.max(0, 1 - (progress - .88) / .12) : 1;
+    const scale = .88 + .15 * Math.sin(progress * Math.PI);
+    // The nib is at the left end of the SVG pen; anchor it to the drawn route.
+    pen.style.opacity = String(fade);
+    pen.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle + 180}deg) scale(${scale}) translate(-7.3%, -50%)`;
+    route.style.strokeDashoffset = String(routeLength * (1 - progress));
+    route.style.opacity = String(.28 * fade);
+  }
+
+  function scheduleUpdate() {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+  desktopMotion.addEventListener('change', scheduleUpdate);
+  reduced.addEventListener('change', scheduleUpdate);
+  document.fonts?.ready.then(scheduleUpdate);
+  update();
+}
+
+setupReveals();
+setupLandingMotion();

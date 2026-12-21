@@ -1,72 +1,106 @@
-/* The practice maker keeps the shared Inkback shell and styles its worksheet locally. */
+/* Guided workshop paths and their matching print-at-home practice pages. */
 .practice-page { padding-top: 88px; }
-.practice-intro { margin-bottom: 38px; }
+.practice-intro { max-width: 850px; margin-bottom: 65px; }
+.workshop-path, .practice-tips, .worksheet-builder { margin-top: 78px; }
+.workshop-section-heading, .worksheet-builder-heading { display: flex; align-items: end; justify-content: space-between; gap: 34px; margin-bottom: 24px; }
+.workshop-section-heading h2, .tips-heading h2, .worksheet-builder-heading h2 { margin: 11px 0 0; font-size: clamp(38px, 5vw, 58px); line-height: 1; }
+.workshop-section-heading > p, .worksheet-builder-heading > p { max-width: 360px; margin: 0 0 3px; color: var(--ink-soft); font-size: 13px; line-height: 1.8; }
+.course-switcher { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.course-option { display: grid; grid-template-columns: 33px 1fr; align-items: start; gap: 11px; min-height: 88px; padding: 18px 13px; border: 0; border-right: 1px solid var(--line); background: transparent; text-align: left; transition: background .2s, color .2s; }
+.course-option:last-child { border-right: 0; }
+.course-option:hover, .course-option.is-active { color: var(--accent); background: var(--paper); }
+.course-option-number { color: var(--muted); font-size: 10px; letter-spacing: .1em; }
+.course-option strong, .course-option small { display: block; }
+.course-option strong { font: 400 22px/1.2 var(--serif); }
+.course-option small { margin-top: 5px; color: var(--ink-soft); font-size: 10px; line-height: 1.5; }
+.course-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .45fr); align-items: end; gap: 30px; padding: 25px 0 21px; }
+.course-label { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+.course-overview h3 { margin: 5px 0 3px; font-size: 30px; }
+.course-overview p { max-width: 620px; margin: 0; color: var(--ink-soft); font-size: 12px; line-height: 1.7; }
+.course-progress { display: grid; gap: 5px; color: var(--ink-soft); font-size: 10px; }
+.course-progress progress { width: 100%; height: 4px; accent-color: var(--accent); }
+.course-progress small { color: var(--muted); font-size: 9px; }
+.lesson-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.lesson-card { min-width: 0; display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--line); background: var(--paper); transition: border-color .2s; }
+.lesson-card.is-complete { border-color: var(--accent); }
+.lesson-card-head { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+.lesson-mark { color: var(--accent); }
+.lesson-card h3 { margin: 15px 0 5px; font-size: 27px; line-height: 1.1; }
+.lesson-focus { margin: 0 0 9px; color: var(--ink); font-size: 12px; font-weight: 700; line-height: 1.6; }
+.lesson-routine { min-height: 41px; margin: 0; color: var(--ink-soft); font-size: 11px; line-height: 1.65; }
+.lesson-sample { margin: 14px 0 18px; padding: 10px 12px; border-left: 1px solid var(--accent); color: var(--accent); background: var(--bg); font: 22px/1.4 var(--hand); }
+.lesson-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+.lesson-actions .button { min-height: 39px; padding-inline: 12px; font-size: 10px; }
+.lesson-complete { margin: 0; font-size: 10px; }
+.practice-tips { padding-top: 64px; border-top: 1px solid var(--line); }
+.tips-heading { margin-bottom: 26px; }
+.tips-heading h2 { max-width: 620px; }
+.tips-list { border-top: 1px solid var(--line); }
+.tip-row { display: grid; grid-template-columns: 55px minmax(0, 1fr); gap: 17px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+.tip-number { padding-top: 4px; color: var(--accent); font-size: 10px; }
+.tip-row h3 { margin: 0 0 4px; font-size: 21px; }
+.tip-row p { max-width: 690px; margin: 0; color: var(--ink-soft); font-size: 11px; line-height: 1.8; }
+.research-note { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px 12px; margin-top: 26px; padding: 18px 0; border-block: 1px solid var(--line); }
+.research-mark { grid-row: span 2; color: var(--accent); }
+.research-note p { max-width: 850px; margin: 0; color: var(--ink-soft); font-size: 10px; line-height: 1.8; }
+.research-note p strong { color: var(--ink); }
+.research-note div { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.research-note a { color: var(--accent); font-size: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.worksheet-builder { padding-top: 65px; border-top: 1px solid var(--line); }
+.worksheet-builder-heading { margin-bottom: 32px; }
 .practice-workspace { display: grid; grid-template-columns: minmax(265px, .78fr) minmax(0, 1.22fr); align-items: start; gap: clamp(28px, 5vw, 58px); }
 .practice-controls { min-width: 0; }
-.practice-section-title { margin: 0 0 22px; font-size: 31px; line-height: 1.15; }
-.practice-controls > .field-label { margin-top: 20px; }
+.practice-section-title { margin: 0 0 22px; font-size: 29px; line-height: 1.15; }
+.practice-controls > .field-label { margin-top: 19px; }
 .practice-controls > .practice-section-title + .field-label { margin-top: 0; }
 .practice-controls textarea { min-height: 124px; }
-.practice-help { margin: 8px 0 0; }
+.practice-help { margin: 7px 0 0; }
 .practice-choice-grid, .practice-learner-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 13px; }
-.practice-choice-grid .field-label, .practice-learner-fields .field-label { margin-top: 19px; }
-.practice-choice-grid select { font-size: 14px; }
-.practice-trace-option { min-width: 0; margin: 19px 0 0; padding: 0; border: 0; }
-.practice-trace-option .field-label { margin-bottom: 9px; }
-.practice-checkbox { display: inline-flex; align-items: center; gap: 10px; min-height: 28px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.practice-choice-grid .field-label, .practice-learner-fields .field-label { margin-top: 18px; }
+.practice-choice-grid select { font-size: 12px; }
+.practice-trace-option { min-width: 0; margin: 18px 0 0; padding: 0; border: 0; }
+.practice-trace-option .field-label { margin-bottom: 8px; }
+.practice-checkbox { display: inline-flex; align-items: center; gap: 10px; min-height: 28px; font-size: 12px; font-weight: 700; cursor: pointer; }
 .practice-checkbox input { flex: 0 0 18px; width: 18px; height: 18px; min-width: 18px; min-height: 18px; margin: 0; padding: 0; border: 0; background: transparent; appearance: auto; }
 .practice-trace-option .tiny-note { margin: 4px 0 0 28px; }
-.optional-label { margin-left: 4px; color: var(--muted); font-size: 10px; letter-spacing: .06em; }
-.practice-status { min-height: 25px; margin: 18px 0 10px; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
+.optional-label { margin-left: 4px; color: var(--muted); font-size: 9px; letter-spacing: .06em; }
+.practice-status { min-height: 25px; margin: 18px 0 10px; color: var(--ink-soft); font-size: 11px; line-height: 1.5; }
 .practice-status.is-error { color: var(--accent-dark); }
 .practice-print-button { width: 100%; }
-.practice-print-note { margin: 12px 0 0; }
-
+.practice-print-note { margin: 11px 0 0; }
 .practice-output { min-width: 0; }
 .practice-preview-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
-.practice-preview-heading h2 { margin: 0; font-size: 31px; line-height: 1.2; }
-.preview-live-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.practice-preview-heading h3 { margin: 0; font-size: 27px; line-height: 1.2; }
+.preview-live-label { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .1em; }
 .practice-sheet-stage { padding: 18px; border: 1px solid var(--line); background: var(--bg-deep); }
-.practice-sheet {
-  --practice-blue: #2C4A8F;
-  width: 100%;
-  max-width: 560px;
-  min-height: 0;
-  margin: 0 auto;
-  padding: 30px clamp(24px, 5vw, 40px) 24px;
-  display: flex;
-  flex-direction: column;
-  color: var(--ink);
-  background-color: var(--paper);
-  background-image: none;
-  border: 1px solid #e3ded5;
-
-  aspect-ratio: 210 / 297;
-}
+.practice-sheet { --practice-blue: #2C4A8F; width: 100%; max-width: 560px; min-height: 0; margin: 0 auto; padding: 30px clamp(24px, 5vw, 40px) 24px; display: flex; flex-direction: column; color: var(--ink); background: var(--paper); border: 1px solid #e3ded5; aspect-ratio: 210 / 297; }
 .practice-sheet[data-paper-size="letter"] { aspect-ratio: 8.5 / 11; }
 .worksheet-header { padding-bottom: 13px; border-bottom: 1px solid rgb(44 74 143 / 34%); }
-.worksheet-kicker { margin: 0 0 5px; color: var(--practice-blue); font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+.worksheet-kicker { margin: 0 0 5px; color: var(--practice-blue); font-size: 8px; font-weight: 700; letter-spacing: .14em; }
 .worksheet-kicker span { padding-inline: 3px; }
-.worksheet-title { margin: 0 0 12px; color: var(--ink); font-size: clamp(26px, 4vw, 34px); line-height: 1.08; }
+.worksheet-title { margin: 0 0 12px; color: var(--ink); font-size: clamp(25px, 4vw, 33px); line-height: 1.08; }
 .worksheet-learner-details { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.worksheet-detail { min-width: 0; }
-.worksheet-detail-label { display: block; color: var(--practice-blue); font-size: 8px; font-weight: 700; letter-spacing: .1em; }
-.worksheet-detail-value { display: block; min-height: 23px; overflow: hidden; border-bottom: 1px solid rgb(44 74 143 / 48%); color: var(--ink); font-size: 13px; line-height: 1.6; text-overflow: ellipsis; white-space: nowrap; }
-.worksheet-instruction { margin: 11px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
-.practice-activities { display: grid; gap: 8px; margin-top: 14px; }
+.worksheet-detail-label { display: block; color: var(--practice-blue); font-size: 7px; font-weight: 700; letter-spacing: .1em; }
+.worksheet-detail-value { display: block; min-height: 23px; overflow: hidden; border-bottom: 1px solid rgb(44 74 143 / 48%); color: var(--ink); font-size: 12px; line-height: 1.6; text-overflow: ellipsis; white-space: nowrap; }
+.worksheet-instruction { margin: 10px 0 0; color: var(--ink-soft); font-size: 10px; line-height: 1.45; }
+.practice-activities { display: grid; gap: 7px; margin-top: 13px; }
 .practice-activity { min-width: 0; padding-bottom: 3px; border-bottom: 1px solid var(--line); break-inside: avoid; }
-.activity-heading { display: flex; align-items: baseline; gap: 8px; margin: 0 0 2px; color: var(--practice-blue); font-size: 12px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
-.activity-number { flex: 0 0 auto; font-size: 9px; letter-spacing: .08em; }
+.activity-heading { display: flex; align-items: baseline; gap: 8px; margin: 0 0 2px; color: var(--practice-blue); font-size: 10px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.activity-number { flex: 0 0 auto; font-size: 8px; letter-spacing: .08em; }
 .practice-guides { display: grid; gap: 0; }
-.writing-guide { position: relative; height: 28px; border-bottom: 1px solid rgb(44 74 143 / 55%); }
+.writing-guide { position: relative; height: 26px; border-bottom: 1px solid rgb(44 74 143 / 55%); }
+.practice-sheet[data-guide-size="small"] .writing-guide { height: 21px; }
+.practice-sheet[data-guide-size="large"] .writing-guide { height: 32px; }
 .writing-guide::before, .writing-guide::after { position: absolute; right: 0; left: 0; content: ""; pointer-events: none; }
 .writing-guide::before { top: 0; border-top: 1px solid rgb(44 74 143 / 27%); }
 .writing-guide::after { top: 50%; border-top: 1px dashed rgb(44 74 143 / 28%); }
-.trace-row { height: 34px; }
-.trace-copy { position: absolute; right: 5px; bottom: 0; left: 6px; max-width: calc(100% - 12px); overflow: hidden; color: rgb(44 74 143 / 43%); font-size: clamp(14px, 4vw, 27px); line-height: 1; text-overflow: clip; white-space: nowrap; }
-.worksheet-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; border-top: 1px solid rgb(44 74 143 / 32%); color: var(--ink-soft); font-size: 9px; letter-spacing: .04em; }
-.preview-caption { margin: 10px 0 0; text-align: left; }
-
+.practice-sheet[data-guide-style="baseline"] .writing-guide::before, .practice-sheet[data-guide-style="baseline"] .writing-guide::after { display: none; }
+.trace-row { height: 32px; }
+.practice-sheet[data-guide-size="small"] .trace-row { height: 27px; }
+.practice-sheet[data-guide-size="large"] .trace-row { height: 38px; }
+.trace-copy { position: absolute; right: 5px; bottom: 0; left: 6px; max-width: calc(100% - 12px); overflow: hidden; color: rgb(44 74 143 / 47%); font-size: clamp(14px, 4vw, 26px); line-height: 1; text-overflow: clip; white-space: nowrap; }
+.worksheet-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; border-top: 1px solid rgb(44 74 143 / 32%); color: var(--ink-soft); font-size: 8px; letter-spacing: .04em; }
+.preview-caption { margin: 9px 0 0; text-align: left; }
 @media (max-width: 900px) {
   .practice-workspace { grid-template-columns: minmax(245px, .88fr) minmax(0, 1.12fr); gap: 26px; }
   .practice-sheet-stage { padding: 12px; }
@@ -74,12 +108,22 @@
 }
 @media (max-width: 700px) {
   .practice-page { padding-top: 76px; }
+  .practice-intro { margin-bottom: 48px; }
+  .workshop-path, .practice-tips, .worksheet-builder { margin-top: 58px; }
+  .workshop-section-heading, .worksheet-builder-heading { display: block; }
+  .workshop-section-heading > p, .worksheet-builder-heading > p { margin-top: 15px; }
+  .course-switcher { grid-template-columns: 1fr; }
+  .course-option { min-height: 68px; grid-template-columns: 28px 1fr; padding: 13px 10px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .course-option:last-child { border-bottom: 0; }
+  .course-option strong { font-size: 20px; }
+  .course-overview { grid-template-columns: 1fr; gap: 15px; }
+  .lesson-grid { grid-template-columns: 1fr; }
   .practice-workspace { grid-template-columns: 1fr; gap: 34px; }
   .practice-output { grid-row: 2; }
   .practice-sheet-stage { padding: 12px; }
   .practice-sheet { padding: 26px 30px 22px; }
-  .worksheet-title { font-size: clamp(26px, 7vw, 34px); }
-  .trace-copy { font-size: clamp(14px, 5vw, 26px); }
+  .worksheet-title { font-size: clamp(25px, 7vw, 33px); }
+  .trace-copy { font-size: clamp(14px, 5vw, 25px); }
 }
 @media (max-width: 420px) {
   .practice-choice-grid, .practice-learner-fields { grid-template-columns: 1fr; gap: 0; }
@@ -87,31 +131,21 @@
   .practice-sheet-stage { padding: 7px; }
   .practice-sheet { padding: 22px 19px 18px; }
   .worksheet-learner-details { gap: 10px; }
+  .lesson-card { padding: 16px; }
+  .lesson-actions { gap: 7px; }
 }
-
 @page { size: A4 portrait; margin: 0; }
 @media print {
   html, body { width: auto; min-width: 0; margin: 0 !important; padding: 0 !important; background: #fff !important; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .site-header, .footer, .practice-intro { display: none !important; }
+  .site-header, .footer, .practice-intro, .workshop-path, .practice-tips, .worksheet-builder-heading { display: none !important; }
   .practice-page { min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
   .practice-page > .wrap { width: auto !important; max-width: none !important; margin: 0 !important; }
   .practice-workspace { display: block !important; }
   .practice-controls, .practice-preview-heading, .preview-caption { display: none !important; }
   .practice-output { width: auto; margin: 0; padding: 0; border: 0; background: transparent; }
   .practice-sheet-stage { margin: 0; padding: 0; border: 0; background: transparent; }
-  .practice-sheet {
-    width: 210mm;
-    height: 297mm;
-    max-width: none;
-    min-height: 0;
-    margin: 0;
-    padding: 10mm 12mm;
-    border: 0;
-    box-shadow: none;
-    aspect-ratio: auto;
-    overflow: hidden;
-  }
+  .practice-sheet { width: 210mm; height: 297mm; max-width: none; min-height: 0; margin: 0; padding: 10mm 12mm; border: 0; aspect-ratio: auto; overflow: hidden; }
   .practice-sheet[data-paper-size="letter"] { width: 8.5in; height: 11in; }
   .worksheet-header { padding-bottom: 4mm; }
   .worksheet-kicker { margin-bottom: 1mm; font-size: 7pt; }
@@ -125,7 +159,11 @@
   .activity-heading { gap: 2mm; margin-bottom: 1mm; font-size: 9pt; }
   .activity-number { font-size: 7pt; }
   .writing-guide { height: 9mm; }
+  .practice-sheet[data-guide-size="small"] .writing-guide { height: 7mm; }
+  .practice-sheet[data-guide-size="large"] .writing-guide { height: 11mm; }
   .trace-row { height: 10mm; }
+  .practice-sheet[data-guide-size="small"] .trace-row { height: 8mm; }
+  .practice-sheet[data-guide-size="large"] .trace-row { height: 12mm; }
   .trace-copy { right: 2mm; left: 2mm; font-size: 15pt; }
   .worksheet-footer { padding-top: 3mm; font-size: 7pt; }
 }

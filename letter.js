@@ -5,7 +5,10 @@ const signoff = document.querySelector('#letter-signoff');
 const sender = document.querySelector('#letter-name');
 const dateInput = document.querySelector('#letter-date');
 const fontInput = document.querySelector('#letter-font');
-const toneInput = document.querySelector('#letter-tone');
+const toneInputs = [...document.querySelectorAll('input[name="letter-tone"]')];
+const rulingInput = document.querySelector('#letter-ruling');
+const alignmentInput = document.querySelector('#letter-alignment');
+const photoPositionInput = document.querySelector('#letter-photo-position');
 const preview = document.querySelector('#letter-preview');
 const previewPaper = document.querySelector('#letter-paper-preview');
 const photoInput = document.querySelector('#letter-photo');
@@ -37,11 +40,16 @@ function formatDate(value) {
 function letterHasWords() {
   return Boolean([greeting.value, body.value, signoff.value, sender.value].some(text => text.trim()) || letterImage);
 }
+function selectedTone() {
+  return toneInputs.find(input => input.checked)?.value || 'warm';
+}
 function updateLetter() {
   const style = fontInput.value;
   const font = fontFamilies[style] || fontFamilies.neat;
   preview.className = `letter-copy handwriting ${style}`;
-  previewPaper.className = `editor-preview paper paper-tone-${toneInput.value}`;
+  previewPaper.className = `editor-preview paper paper-tone-${selectedTone()} paper-lines-${rulingInput.value} letter-align-${alignmentInput.value}`;
+  if (photoPositionInput.value === 'end') previewPaper.insertBefore(photoPreview, previewPaper.querySelector('.paper-sign'));
+  else previewPaper.insertBefore(photoPreview, preview);
   preview.replaceChildren();
 
   const paragraphs = [];
@@ -71,8 +79,8 @@ function updateLetter() {
 }
 
 dateInput.value = todayValue();
-[greeting, body, signoff, sender, dateInput, fontInput, toneInput].forEach(input => input.addEventListener('input', updateLetter));
-fontInput.addEventListener('change', updateLetter);
+[greeting, body, signoff, sender, dateInput, fontInput, rulingInput, alignmentInput, photoPositionInput].forEach(input => input.addEventListener('input', updateLetter));
+[fontInput, rulingInput, alignmentInput, photoPositionInput, ...toneInputs].forEach(input => input.addEventListener('change', updateLetter));
 
 function isSupportedPhoto(file) {
   const extension = file.name.split('.').pop().toLowerCase();
@@ -141,7 +149,10 @@ document.querySelector('#clear-letter').addEventListener('click', () => {
   sender.value = '';
   dateInput.value = todayValue();
   fontInput.value = 'neat';
-  toneInput.value = 'warm';
+  toneInputs.forEach(input => { input.checked = input.value === 'warm'; });
+  rulingInput.value = 'ruled';
+  alignmentInput.value = 'left';
+  photoPositionInput.value = 'top';
   removePhoto();
   greeting.focus();
 });
@@ -185,12 +196,23 @@ function makeLetterCanvas() {
   canvas.width = 1080;
   canvas.height = 1920;
   const context = canvas.getContext('2d');
-  context.fillStyle = paperTones[toneInput.value] || paperTones.warm;
+  context.fillStyle = paperTones[selectedTone()] || paperTones.warm;
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.strokeStyle = 'rgba(44,74,143,.16)';
-  context.lineWidth = 1;
-  for (let y = 178; y < canvas.height; y += 82) {
-    context.beginPath(); context.moveTo(0, y); context.lineTo(canvas.width, y); context.stroke();
+  if (rulingInput.value !== 'plain') {
+    context.strokeStyle = 'rgba(44,74,143,.16)';
+    context.lineWidth = 1;
+    if (rulingInput.value === 'grid') {
+      for (let x = 50; x < canvas.width; x += 42) {
+        context.beginPath(); context.moveTo(x, 0); context.lineTo(x, canvas.height); context.stroke();
+      }
+      for (let y = 50; y < canvas.height; y += 42) {
+        context.beginPath(); context.moveTo(0, y); context.lineTo(canvas.width, y); context.stroke();
+      }
+    } else {
+      for (let y = 178; y < canvas.height; y += 82) {
+        context.beginPath(); context.moveTo(0, y); context.lineTo(canvas.width, y); context.stroke();
+      }
+    }
   }
   context.fillStyle = '#767E8C';
   context.font = '22px "Courier Prime"';
@@ -200,10 +222,14 @@ function makeLetterCanvas() {
   context.textAlign = 'left';
 
   let startY = 230;
+  let photoSize = null;
   if (letterImage) {
     const scale = Math.min(380 / letterImage.width, 200 / letterImage.height);
-    context.drawImage(letterImage, 88, startY, letterImage.width * scale, letterImage.height * scale);
-    startY += 242;
+    photoSize = { width: letterImage.width * scale, height: letterImage.height * scale };
+    if (photoPositionInput.value === 'top') {
+      context.drawImage(letterImage, 88, startY, photoSize.width, photoSize.height);
+      startY += photoSize.height + 42;
+    }
   }
   const text = [greeting.value, body.value, signoff.value, sender.value].filter(Boolean).join('\n');
   const font = fontFamilies[fontInput.value] || fontFamilies.neat;
@@ -217,11 +243,19 @@ function makeLetterCanvas() {
   }
   context.fillStyle = '#141C2B';
   context.font = `${fontSize}px "${font}"`;
+  const alignment = alignmentInput.value;
+  context.textAlign = alignment;
+  const textX = alignment === 'center' ? canvas.width / 2 : 88;
   let y = startY;
   lines.forEach(line => {
-    if (line) context.fillText(line, 88, y);
+    if (line) context.fillText(line, textX, y);
     y += line ? fontSize * 1.4 : fontSize * .7;
   });
+  if (letterImage && photoPositionInput.value === 'end' && photoSize) {
+    const photoY = Math.min(y + 24, canvas.height - photoSize.height - 120);
+    context.drawImage(letterImage, 88, Math.max(startY, photoY), photoSize.width, photoSize.height);
+  }
+  context.textAlign = 'left';
   context.fillStyle = '#767E8C';
   context.font = '18px "Courier Prime"';
   context.fillText('MADE SLOWLY WITH INKBACK', 88, canvas.height - 60);

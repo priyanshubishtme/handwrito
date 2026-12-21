@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#EFE9DD">
-  <meta name="description" content="Make a simple handwriting practice sheet in your browser, then print it or save it as a PDF.">
-  <title>Handwriting practice — Inkback</title>
+  <meta name="description" content="Follow a short handwriting workshop, make a practice sheet, and print it at home.">
+  <title>Handwriting workshop — Inkback</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@400;500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Gochi+Hand&family=Handlee&family=Homemade+Apple&family=Indie+Flower&family=Kalam:wght@300;400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Patrick+Hand&family=Reenie+Beanie&family=Shadows+Into+Light&display=swap" rel="stylesheet">
@@ -20,114 +20,84 @@
   <header class="site-header"><nav class="nav wrap" aria-label="Main navigation">
     <a class="brand" href="index.html" aria-label="Inkback home">Inkback<span>.</span></a>
     <div class="nav-links" id="nav-links"><a href="index.html#why" data-page="home">Why write</a><a href="studio.html" data-page="studio">Studio</a><a href="letter.html" data-page="letter">Letters</a><a href="tools.html" data-page="tools" aria-current="page">Tools</a></div>
-    <a class="nav-cta" href="studio.html">Try the studio <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+    <a class="nav-cta" href="#worksheet-maker">Make a practice page <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
   </nav></header>
   <main>
     <section class="section-space feature-page practice-page">
       <div class="wrap">
-        <div class="feature-intro practice-intro">
-          <p class="eyebrow">A QUIET PLACE TO PRACTICE</p>
-          <h1>Make room for<br><em>your own handwriting.</em></h1>
-          <p>Choose a few words, follow a tracing example if you like, and print a page to practice at your own pace.</p>
+        <div class="feature-intro practice-intro" data-reveal>
+          <p class="eyebrow">THE INKBACK HANDWRITING WORKSHOP</p>
+          <h1>A little practice.<br><em>A hand that feels like yours.</em></h1>
+          <p>Choose a short path, work on one thing at a time, then print a page to practice away from the screen. No grades, timers, or perfect letters expected.</p>
         </div>
 
-        <div class="practice-workspace">
-          <section class="practice-controls" aria-labelledby="practice-controls-heading">
-            <h2 id="practice-controls-heading" class="practice-section-title">Set up your page</h2>
-            <label class="field-label" for="practice-words">WORDS OR A SHORT SENTENCE</label>
-            <textarea id="practice-words" rows="4" maxlength="140" aria-describedby="practice-words-help practice-status">little
-remember
-take your time</textarea>
-            <p class="tiny-note practice-help" id="practice-words-help">One word or short sentence per line · up to 4 lines · 32 characters each.</p>
+        <section class="workshop-path" aria-labelledby="workshop-heading">
+          <div class="workshop-section-heading"><div><p class="eyebrow">A SELF-GUIDED PRACTICE PATH</p><h2 id="workshop-heading">Where would you like <em>to begin?</em></h2></div><p>Pick a path. Every lesson gives you one small focus and a line you can take to the worksheet.</p></div>
+          <div class="course-switcher" role="group" aria-label="Choose a handwriting practice path">
+            <button class="course-option is-active" type="button" data-course="print" aria-pressed="true"><span class="course-option-number">01</span><span><strong>Clear print</strong><small>Letters, size, and the line</small></span></button>
+            <button class="course-option" type="button" data-course="flow" aria-pressed="false"><span class="course-option-number">02</span><span><strong>Find your flow</strong><small>Loops, joins, and rhythm</small></span></button>
+            <button class="course-option" type="button" data-course="notes" aria-pressed="false"><span class="course-option-number">03</span><span><strong>Everyday notes</strong><small>Words, spacing, and a message</small></span></button>
+          </div>
+          <div class="course-overview"><div><span class="course-label" id="course-level">A GENTLE START</span><h3 id="course-title">Clear print</h3><p id="course-description">Get comfortable with letter shape and size before you move into words and a full sentence.</p></div><div class="course-progress"><span id="course-progress-label" aria-live="polite">0 of 4 lessons practiced</span><progress id="course-progress" max="4" value="0" aria-label="Lessons marked as practiced"></progress><small>Progress is saved only in this browser.</small></div></div>
+          <div class="lesson-grid" id="workshop-lessons" aria-live="polite"></div>
+        </section>
 
-            <div class="practice-choice-grid">
-              <div>
-                <label class="field-label" for="practice-font">HANDWRITING STYLE</label>
-                <select id="practice-font">
-                  <option value="Caveat">Caveat · easygoing</option>
-                  <option value="Patrick Hand">Patrick Hand · everyday</option>
-                  <option value="Indie Flower">Indie Flower · rounded</option>
-                  <option value="Dancing Script">Dancing Script · flowing</option>
-                  <option value="Architects Daughter">Architects Daughter · clear</option>
-                  <option value="Gochi Hand">Gochi Hand · casual</option>
-                  <option value="Handlee">Handlee · neat</option>
-                  <option value="Reenie Beanie">Reenie Beanie · quick note</option>
-                  <option value="Kalam">Kalam · Hindi-friendly</option>
-                </select>
+        <section class="practice-tips" aria-labelledby="practice-tips-heading">
+          <div class="tips-heading"><p class="eyebrow">A FEW THINGS TO NOTICE</p><h2 id="practice-tips-heading">Small adjustments, <em>not perfect pages.</em></h2></div>
+          <div class="tips-list">
+            <article class="tip-row"><span class="tip-number">01</span><div><h3>Get comfortable first</h3><p>Set the page where your arm can move easily. Loosen your grip if your fingers feel tense; take a pause if your hand gets tired.</p></div></article>
+            <article class="tip-row"><span class="tip-number">02</span><div><h3>Trace, cover, copy, compare</h3><p>Look at one example. Trace it, cover it, write it from memory, then compare the two. Repeat the same letter or word before adding a new one.</p></div></article>
+            <article class="tip-row"><span class="tip-number">03</span><div><h3>Check the line and the spaces</h3><p>Notice whether letters sit on the baseline, stay a similar size, and leave clear gaps between words. Pick just one detail to work on next.</p></div></article>
+          </div>
+          <aside class="research-note"><span class="research-mark" aria-hidden="true">✳</span><p><strong>Why these exercises?</strong> Handwriting instruction research with school-aged learners supports explicit models, repeated practice, and feedback. These are general practice prompts—not a validated course, assessment, or therapy program. The research below focuses on children, so results should not be assumed to apply to every adult learner.</p><div><a href="https://irrc.education.uiowa.edu/handwriting-hub" target="_blank" rel="noreferrer">Iowa Reading Research Center resources ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9204270/" target="_blank" rel="noreferrer">2022 review of handwriting fluency research ↗</a></div></aside>
+        </section>
+
+        <section class="worksheet-builder" id="worksheet-maker" aria-labelledby="worksheet-builder-heading">
+          <div class="worksheet-builder-heading"><div><p class="eyebrow">TAKE YOUR PRACTICE OFF-SCREEN</p><h2 id="worksheet-builder-heading">Make a page <em>of your own.</em></h2></div><p>Use a lesson prompt or add words that matter to you. Check the preview, then print it or save it as a PDF.</p></div>
+          <div class="practice-workspace">
+            <section class="practice-controls" aria-labelledby="practice-controls-heading">
+              <h3 id="practice-controls-heading" class="practice-section-title">Set up your page</h3>
+              <label class="field-label" for="practice-words">WORDS OR SHORT SENTENCES</label>
+              <textarea id="practice-words" rows="4" maxlength="180" aria-describedby="practice-words-help practice-status">a a a a
+o o o o
+little letters sit on the line
+A clear line is a kind one.</textarea>
+              <p class="tiny-note practice-help" id="practice-words-help">One item per line · up to 4 items · 40 characters each.</p>
+              <label class="field-label" for="worksheet-title-input">PAGE TITLE <span class="optional-label">OPTIONAL</span></label>
+              <input id="worksheet-title-input" type="text" maxlength="42" value="My practice page">
+
+              <div class="practice-choice-grid">
+                <div><label class="field-label" for="practice-font">MODEL HANDWRITING</label><select id="practice-font"><option value="Patrick Hand">Patrick Hand · clear print</option><option value="Caveat">Caveat · easygoing</option><option value="Indie Flower">Indie Flower · rounded</option><option value="Dancing Script">Dancing Script · flowing</option><option value="Architects Daughter">Architects Daughter · clear</option><option value="Gochi Hand">Gochi Hand · casual</option><option value="Handlee">Handlee · neat</option><option value="Reenie Beanie">Reenie Beanie · quick note</option><option value="Kalam">Kalam · Hindi-friendly</option></select></div>
+                <div><label class="field-label" for="practice-page-size">PAPER SIZE</label><select id="practice-page-size"><option value="a4">A4</option><option value="letter">US Letter</option></select></div>
               </div>
-              <div>
-                <label class="field-label" for="practice-page-size">PAPER SIZE</label>
-                <select id="practice-page-size">
-                  <option value="a4">A4</option>
-                  <option value="letter">US Letter</option>
-                </select>
+              <div class="practice-choice-grid guide-options">
+                <div><label class="field-label" for="practice-guide-style">GUIDE LINES</label><select id="practice-guide-style"><option value="three-line">Three-line guide</option><option value="baseline">Single writing line</option></select></div>
+                <div><label class="field-label" for="practice-guide-size">LINE HEIGHT</label><select id="practice-guide-size"><option value="standard">Standard</option><option value="large">Large</option><option value="small">Small</option></select></div>
               </div>
-            </div>
 
-            <fieldset class="practice-trace-option">
-              <legend class="field-label">TRACING</legend>
-              <label class="practice-checkbox" for="practice-trace">
-                <input id="practice-trace" type="checkbox" checked>
-                <span>Show a tracing example</span>
-              </label>
-              <p class="tiny-note">A pale example appears above the writing lines.</p>
-            </fieldset>
+              <fieldset class="practice-trace-option"><legend class="field-label">PRACTICE FORMAT</legend><label class="practice-checkbox" for="practice-trace"><input id="practice-trace" type="checkbox" checked><span>Show a model to trace first</span></label><p class="tiny-note">Trace the example, then copy it on the blank guide lines.</p></fieldset>
+              <label class="field-label" for="practice-repetitions">BLANK LINES PER ITEM</label><select id="practice-repetitions"><option value="1">1 line</option><option value="2">2 lines</option><option value="3" selected>3 lines</option></select>
+              <div class="practice-learner-fields"><div><label class="field-label" for="learner-name">LEARNER NAME <span class="optional-label">OPTIONAL</span></label><input id="learner-name" type="text" maxlength="32" autocomplete="name" placeholder="Add a name"></div><div><label class="field-label" for="learner-date">DATE <span class="optional-label">OPTIONAL</span></label><input id="learner-date" type="date"></div></div>
+              <p class="practice-status" id="practice-status" role="status" aria-live="polite">Your preview updates as you edit. Nothing is uploaded.</p>
+              <button class="button button-primary practice-print-button" id="print-worksheet" type="button">Print or save as PDF <span aria-hidden="true">↗</span></button>
+              <p class="tiny-note practice-print-note">In the print dialog, choose your printer or “Save as PDF.” Set the same paper size if your printer asks.</p>
+            </section>
 
-            <label class="field-label" for="practice-repetitions">EMPTY PRACTICE LINES</label>
-            <select id="practice-repetitions">
-              <option value="2">2 lines for each word</option>
-              <option value="3" selected>3 lines for each word</option>
-            </select>
-
-            <div class="practice-learner-fields">
-              <div>
-                <label class="field-label" for="learner-name">LEARNER NAME <span class="optional-label">OPTIONAL</span></label>
-                <input id="learner-name" type="text" maxlength="32" autocomplete="name" placeholder="Add a name">
-              </div>
-              <div>
-                <label class="field-label" for="learner-date">DATE <span class="optional-label">OPTIONAL</span></label>
-                <input id="learner-date" type="date">
-              </div>
-            </div>
-
-            <p class="practice-status" id="practice-status" role="status" aria-live="polite">Your preview updates as you edit. Nothing is uploaded.</p>
-            <button class="button button-primary practice-print-button" id="print-worksheet" type="button">Print or save as PDF <span aria-hidden="true">↗</span></button>
-            <p class="tiny-note practice-print-note">In the print dialog, choose your printer or “Save as PDF.” Google Fonts needs an internet connection; if it is unavailable, your browser will use a similar local handwriting font.</p>
-          </section>
-
-          <section class="practice-output" aria-labelledby="practice-preview-heading">
-            <div class="practice-preview-heading">
-              <h2 id="practice-preview-heading">Live preview</h2>
-              <span class="preview-live-label">UPDATES AS YOU TYPE</span>
-            </div>
-            <div class="practice-sheet-stage">
-              <article class="practice-sheet" id="practice-sheet" data-paper-size="a4" aria-label="Live preview of your handwriting practice worksheet">
-                <header class="worksheet-header">
-                  <p class="worksheet-kicker">INKBACK <span aria-hidden="true">✳</span> HANDWRITING PRACTICE</p>
-                  <h2 class="worksheet-title">My practice page</h2>
-                  <div class="worksheet-learner-details">
-                    <div class="worksheet-detail">
-                      <span class="worksheet-detail-label">LEARNER</span>
-                      <span class="worksheet-detail-value" id="worksheet-name"></span>
-                    </div>
-                    <div class="worksheet-detail">
-                      <span class="worksheet-detail-label">DATE</span>
-                      <span class="worksheet-detail-value" id="worksheet-date"></span>
-                    </div>
-                  </div>
-                  <p class="worksheet-instruction" id="worksheet-instruction">Trace the example, then write it on the guide lines.</p>
-                </header>
+            <section class="practice-output" aria-labelledby="practice-preview-heading">
+              <div class="practice-preview-heading"><h3 id="practice-preview-heading">Live preview</h3><span class="preview-live-label">UPDATES AS YOU TYPE</span></div>
+              <div class="practice-sheet-stage"><article class="practice-sheet" id="practice-sheet" data-paper-size="a4" data-guide-style="three-line" data-guide-size="standard" aria-label="Live preview of your handwriting practice worksheet">
+                <header class="worksheet-header"><p class="worksheet-kicker">INKBACK <span aria-hidden="true">✳</span> HANDWRITING WORKSHOP</p><h2 class="worksheet-title" id="worksheet-title">My practice page</h2><div class="worksheet-learner-details"><div class="worksheet-detail"><span class="worksheet-detail-label">LEARNER</span><span class="worksheet-detail-value" id="worksheet-name"></span></div><div class="worksheet-detail"><span class="worksheet-detail-label">DATE</span><span class="worksheet-detail-value" id="worksheet-date"></span></div></div><p class="worksheet-instruction" id="worksheet-instruction">Trace the example, then write it on the guide lines.</p></header>
                 <div class="practice-activities" id="practice-activities"></div>
                 <footer class="worksheet-footer"><span>Take your time. One line at a time.</span><span>INKBACK</span></footer>
-              </article>
-            </div>
-            <p class="preview-caption" id="preview-caption">A4 page · Choose A4 or US Letter in the print dialog if it asks.</p>
-          </section>
-        </div>
+              </article></div>
+              <p class="preview-caption" id="preview-caption">A4 page · Choose A4 or US Letter in the print dialog if it asks.</p>
+            </section>
+          </div>
+        </section>
       </div>
     </section>
   </main>
-  <footer class="footer wrap"><a class="brand" href="index.html">Inkback<span>.</span></a><p>Your words stay on this device.</p><a href="tools.html">Back to tools ↑</a></footer>
+  <footer class="footer wrap"><a class="brand" href="index.html">Inkback<span>.</span></a><p>Your words and photos stay on this device.</p><a href="tools.html">Back to tools ↑</a></footer>
 </body>
 </html>
