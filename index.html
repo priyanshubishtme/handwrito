@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3ed">
-  <meta name="description" content="Turn your words into handwriting, make a letter, and keep the good bits close with Inkback.">
-  <title>Inkback — Make words feel like you</title>
+  <meta name="description" content="Inkback is a slower way to put your own words on the page.">
+  <title>Inkback — A slower way to say what you mean</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Homemade+Apple&family=Kalam:wght@300;400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Homemade+Apple&family=Kalam:wght@300;400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Patrick+Hand&family=Reenie+Beanie&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="landing.css">
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script defer src="script.js"></script>
@@ -21,35 +22,34 @@
     <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 2.5 14.2 9.8 21.5 12l-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
     <symbol id="icon-flower" viewBox="0 0 80 100"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 46c0 19-2 34-1 48m0-32c-13-13-26-8-28 2 10 5 20 4 28-2m0 16c12-12 23-12 29-5-6 9-17 12-29 5"/><path d="M37 36c-15 1-18-12-7-15-5-12 8-18 12-6 8-11 19-3 13 7 13 5 7 19-5 15 0 14-14 15-17 2-11 7-22-3-9-10Z"/><circle cx="40" cy="34" r="2"/></g></symbol>
   </svg>
-
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Inkback home">inkback<span>✳</span></a>
+      <a class="brand" href="index.html" aria-label="Inkback home">inkback<span>✳</span></a>
       <div class="nav-links" id="nav-links">
-        <a href="#why">Why write</a>
-        <a href="#studio">Handwriting studio</a>
-        <a href="#letter">Letters</a>
-        <a href="#tools">Tools</a>
+        <a href="index.html#why" data-page="home">Why write</a>
+        <a href="studio.html" data-page="studio">Studio</a>
+        <a href="letter.html" data-page="letter">Letters</a>
+        <a href="tools.html" data-page="tools">Tools</a>
       </div>
-      <a class="nav-cta" href="#studio">Try the studio <svg><use href="#icon-arrow"/></svg></a>
+      <a class="nav-cta" href="studio.html">Try the studio <svg><use href="#icon-arrow"/></svg></a>
       <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </nav>
   </header>
 
   <main id="home">
-    <section class="hero section-shell">
+    <section class="hero home-hero section-shell">
       <div class="hero-layout wrap">
-        <div class="hero-copy">
+        <div class="hero-copy" data-reveal>
           <p class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE SPACE TO SLOW DOWN</p>
-          <h1 id="hero-title">Make words<br><em>feel like you.</em></h1>
-          <p class="hero-lede">Type a thought. Watch it find its own handwriting. Make a letter for someone you love, just because you can.</p>
+          <h1 id="hero-title">A slower way<br>to say what <em>you mean.</em></h1>
+          <p class="hero-lede">Some words feel better when you take the time to write them. Inkback gives you room to find your hand, make a letter, and keep your words close.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#studio">Find your handwriting <svg><use href="#icon-arrow"/></svg></a>
-            <a class="button button-quiet" href="#why">Why write by hand?</a>
+            <a class="button button-primary" href="studio.html">Open the handwriting studio <svg><use href="#icon-arrow"/></svg></a>
+            <a class="button button-quiet" href="letter.html">Write a letter</a>
           </div>
-          <p class="privacy-note"><span class="privacy-lock">✳</span> Your words and photos stay in this browser.</p>
+          <p class="privacy-note"><span class="privacy-lock">✳</span> Your words stay in this browser.</p>
         </div>
-        <div class="hero-art" aria-label="A handwritten note on a sheet of paper">
+        <div class="hero-art" aria-label="A handwritten note on a sheet of paper" data-reveal>
           <div class="paper-shadow paper-shadow-back"></div>
           <div class="paper-shadow paper-shadow-front"></div>
           <article class="hero-note">
@@ -63,131 +63,22 @@
           <p class="hero-art-caption">A slower way to say what you mean.</p>
         </div>
       </div>
-      <div class="hero-bottom wrap" aria-label="Inkback is free, private, and made for everyday words">
-        <span>01 <b>WRITE</b> without rushing</span>
-        <span>02 <b>MAKE</b> a little keepsake</span>
-        <span>03 <b>KEEP</b> it all on your device</span>
-      </div>
     </section>
 
     <section class="why section-shell section-space" id="why">
       <div class="wrap">
         <div class="section-intro" data-reveal>
-          <div><p class="eyebrow">A SMALL CASE FOR THE PAGE</p><h2>Not everything needs<br><em>to be sent instantly.</em></h2></div>
-          <p class="section-lede">Handwriting carries the shape of a person. It is a tiny thing, but it can make an ordinary message feel like it was made just for you.</p>
+          <div><p class="eyebrow">WHY WRITE BY HAND?</p><h2>Some things feel better<br><em>in your own words.</em></h2></div>
+          <p class="section-lede">A handwritten note does not need a big occasion. It only needs a thought you want to give a little time.</p>
         </div>
         <div class="reason-list">
-          <article class="reason" data-reveal><span class="reason-index">01</span><h3>It lets a thought <em>land.</em></h3><p>Take a breath. Find the right words. Leave a little room around them.</p><span class="reason-mark">✳</span></article>
-          <article class="reason" data-reveal><span class="reason-index">02</span><h3>It keeps the <em>person in it.</em></h3><p>The loops, the slant, the way you sign your name. No two notes are quite alike.</p><span class="reason-mark">↗</span></article>
-          <article class="reason" data-reveal><span class="reason-index">03</span><h3>It makes a moment <em>tangible.</em></h3><p>A page you can save, pin up, fold into a book, or pass along.</p><span class="reason-mark">♡</span></article>
+          <article class="reason" data-reveal><span class="reason-index">01</span><h3>A thought gets room to <em>land.</em></h3><p>Slow down, find the right words, and leave a little space around them.</p><span class="reason-mark">✳</span></article>
+          <article class="reason" data-reveal><span class="reason-index">02</span><h3>Your hand makes it <em>yours.</em></h3><p>The loops, the slant, the way you sign. No two notes are quite alike.</p><span class="reason-mark">♡</span></article>
         </div>
       </div>
-    </section>
-
-    <section class="studio-section section-shell section-space" id="studio">
-      <div class="wrap">
-        <div class="section-intro" data-reveal>
-          <div><p class="eyebrow">01 / THE HANDWRITING STUDIO</p><h2>Your words,<br><em>in another hand.</em></h2></div>
-          <p class="section-lede">Write a line on the left. Choose a style. Your page updates as you type—with a little human wobble in every word.</p>
-        </div>
-        <div class="studio-card" data-reveal>
-          <div class="studio-controls">
-            <label class="field-label" for="studio-input">WHAT WOULD YOU LIKE TO SAY?</label>
-            <textarea id="studio-input" rows="5" maxlength="500" placeholder="A thought, a note, a small hello…">The best things take a little time. A quiet morning, a warm cup of tea, and a note from someone you love.</textarea>
-            <div class="control-heading"><span class="field-label">CHOOSE A HAND</span><span class="control-hint">Tap to change the page</span></div>
-            <div class="style-picker" role="group" aria-label="Handwriting style">
-              <button class="style-option active" data-style="neat" aria-pressed="true"><span class="style-sample sample-neat">Ag</span><span class="style-name">Easygoing</span><span class="style-font">Caveat</span></button>
-              <button class="style-option" data-style="cursive" aria-pressed="false"><span class="style-sample sample-cursive">Ag</span><span class="style-name">A little fancy</span><span class="style-font">Homemade Apple</span></button>
-              <button class="style-option" data-style="hurried" aria-pressed="false"><span class="style-sample sample-hurried">Ag</span><span class="style-name">In a hurry</span><span class="style-font">Reenie Beanie</span></button>
-              <button class="style-option" data-style="hindi" aria-pressed="false"><span class="style-sample sample-hindi">अग</span><span class="style-name">Hindi</span><span class="style-font">Kalam</span></button>
-            </div>
-            <p class="studio-tip"><svg><use href="#icon-spark"/></svg> Try “flower”, “rain”, “tea”, “sun”, or “bird” for a little doodle.</p>
-
-            <button class="text-button" id="studio-clear" type="button">Clear the page</button>
-          </div>
-          <div class="studio-preview-wrap">
-            <div class="studio-paper paper">
-              <div class="paper-heading"><span>A PAGE OF YOUR OWN</span><span class="paper-date">JUST NOW</span></div>
-              <div class="paper-content style-neat" id="studio-output" aria-live="polite"></div>
-              <div class="paper-doodle" id="studio-doodle" aria-hidden="true"></div>
-              <div class="paper-sign">— inkback</div>
-            </div>
-            <p class="preview-caption">A tiny bit imperfect. Just like the real thing.</p>
-          </div>
-        </div>
-        <div class="drawn-word" data-reveal><span class="field-label">A HELLO, DRAWN IN ONE CONTINUOUS LINE</span><svg viewBox="0 0 320 90" role="img" aria-label="The word hello drawn by hand"><path d="M8 71 C15 55 25 25 34 20 C43 15 33 50 29 66 C38 54 46 42 53 43 C62 44 49 64 55 67 C63 71 77 45 83 44 C90 42 84 61 88 66 C93 72 104 65 107 59 C116 48 129 45 137 51 C145 57 137 68 127 66 C116 64 122 52 132 48 C145 43 149 63 157 67 C165 70 173 55 181 45 C188 36 194 23 200 25 C206 27 194 61 191 68 C201 54 212 45 219 47 C227 48 216 64 222 67 C230 71 239 56 245 49 C251 42 260 39 266 43 C273 47 264 56 256 56 C248 56 251 48 259 45 C271 40 279 54 287 58 C295 62 302 52 311 44"/></svg></div>
-      </div>
-    </section>
-
-    <section class="letter-section section-shell section-space" id="letter">
-      <div class="wrap">
-        <div class="section-intro" data-reveal>
-          <div><p class="eyebrow">02 / A LETTER, FROM YOU</p><h2>Some words deserve<br><em>a whole page.</em></h2></div>
-          <p class="section-lede">Start with a little letter. Change every line, add a photo, and download a keepsake you can print or send.</p>
-        </div>
-        <article class="sample-letter paper" data-reveal>
-          <div class="sample-letter-top"><span>A LETTER FOR SOMEONE, SOMEWHERE</span><span>✳</span></div>
-          <div class="sample-letter-copy handwriting neat" id="sample-letter"><p>Dear you,</p><p>I hope today has made a little room for you to breathe.</p><p>I saw something small and lovely and thought of you. It made me realize how often the best things are the ones we almost walk past.</p><p>So here is a note to say I am glad you are in my life. No big reason. Just because.</p><p>With love,<br>someone who is thinking of you</p></div>
-          <div class="sample-letter-date">SENT WITH CARE · ON AN ORDINARY DAY</div>
-        </article>
-        <div class="editor-title" data-reveal><div><p class="eyebrow">YOUR TURN</p><h3>Make one <em>your own.</em></h3></div><button class="button button-outline" id="download-letter" type="button">Download letter <span>↓</span></button></div>
-        <div class="letter-editor">
-          <div class="editor-fields">
-            <label class="field-label" for="letter-greeting">GREETING</label><input id="letter-greeting" value="Dear you," maxlength="80">
-            <label class="field-label" for="letter-body">YOUR NOTE</label><textarea id="letter-body" rows="6" maxlength="1200">I hope today has made a little room for you to breathe.
-
-I saw something small and lovely and thought of you. It made me realize how often the best things are the ones we almost walk past.
-
-So here is a note to say I am glad you are in my life. No big reason. Just because.</textarea>
-            <div class="editor-fields-two"><div><label class="field-label" for="letter-signoff">SIGN-OFF</label><input id="letter-signoff" value="With love," maxlength="100"></div><div><label class="field-label" for="letter-name">YOUR NAME</label><input id="letter-name" value="someone who is thinking of you" maxlength="100"></div></div>
-            <label class="field-label" for="letter-date">DATE</label><input id="letter-date" type="date">
-            <label class="field-label" for="letter-photo">ADD ONE PHOTO (OPTIONAL)</label><input id="letter-photo" type="file" accept="image/*">
-            <button class="text-button" id="remove-letter-photo" type="button" hidden>Remove photo</button>
-          </div>
-          <div class="editor-preview paper"><div class="paper-heading"><span>YOUR LETTER</span><span class="preview-date"></span></div><div class="letter-photo-preview" id="letter-photo-preview"></div><div class="letter-copy handwriting neat" id="letter-preview"></div><div class="paper-sign">made with care</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="tools-section section-shell section-space" id="tools">
-      <div class="wrap">
-        <div class="section-intro" data-reveal>
-          <div><p class="eyebrow">03 / LITTLE TOOLS</p><h2>Keep the good bits<br><em>close by.</em></h2></div>
-          <p class="section-lede">Turn a photo into editable words, or make a small design to share. Everything happens right here in your browser.</p>
-        </div>
-        <div class="tools-grid">
-          <article class="tool-panel" data-reveal>
-            <div class="tool-number">A</div><h3>Find the words<br><em>in a photo.</em></h3>
-            <p class="tool-description">Choose a photo of text and we’ll try to read it for you. Clear printed text works best; handwriting may be misread.</p>
-            <label class="upload-box" for="ocr-file"><span class="upload-icon">↑</span><span>Choose a photo</span><small>JPG, PNG, WEBP · stays on this device</small></label>
-            <input id="ocr-file" type="file" accept="image/*" hidden>
-            <p class="ocr-status" id="ocr-status" aria-live="polite">Your image is read in this browser.</p>
-            <label class="field-label" for="ocr-output">EDIT WHAT WE FOUND</label>
-            <textarea id="ocr-output" rows="5" placeholder="Your words will appear here…"></textarea>
-            <button class="button button-primary" id="ocr-handwriting" type="button">See it as handwriting <svg><use href="#icon-arrow"/></svg></button>
-            <div class="ocr-result paper"><div class="paper-heading"><span>YOUR FOUND WORDS</span><span>✳</span></div><div class="handwriting neat" id="ocr-preview">Your words will appear here…</div></div>
-          </article>
-          <article class="tool-panel template-panel" data-reveal>
-            <div class="tool-number">B</div><h3>A thought,<br><em>ready to share.</em></h3>
-            <p class="tool-description">A quote, a letter, a photo with a caption, or a small announcement. Make it yours and save it as a PNG.</p>
-            <div class="template-types" role="group" aria-label="Template design"><button class="template-type active" data-template="quote" aria-pressed="true">Quote</button><button class="template-type" data-template="letter" aria-pressed="false">Letter</button><button class="template-type" data-template="photo" aria-pressed="false">Photo + caption</button><button class="template-type" data-template="announcement" aria-pressed="false">Announcement</button></div>
-            <label class="field-label" for="template-text">YOUR WORDS</label><textarea id="template-text" rows="3" maxlength="300">The quiet moments are the ones I keep.</textarea>
-            <div class="template-fields"><div><label class="field-label" for="template-size">FORMAT</label><select id="template-size"><option value="square">Square · 1080 × 1080</option><option value="portrait">Portrait · 1080 × 1350</option><option value="story">Story · 1080 × 1920</option></select></div><div><label class="field-label" for="template-font">HANDWRITING</label><select id="template-font"><option value="Caveat">Easygoing</option><option value="Homemade Apple">A little fancy</option><option value="Reenie Beanie">In a hurry</option><option value="Kalam">Hindi</option></select></div></div>
-            <label class="field-label" for="template-photo">ADD A PHOTO (PHOTO TEMPLATE ONLY)</label><input id="template-photo" type="file" accept="image/*">
-            <div class="template-preview-wrap"><canvas id="template-canvas" aria-label="Preview of your downloadable design"></canvas></div>
-            <p class="template-status" id="template-status" aria-live="polite">Preview updates as you make changes.</p>
-            <button class="button button-primary button-wide" id="download-template" type="button">Download PNG <span>↓</span></button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing section-shell">
-      <div class="closing-inner wrap" data-reveal><p class="eyebrow">ONE LAST THING</p><h2>Write someone<br><em>into their day.</em></h2><p>It can be a whole letter. It can just be “thinking of you”.</p><div class="hero-actions"><a class="button button-light" href="#letter">Write a letter <svg><use href="#icon-arrow"/></svg></a><a class="closing-link" href="#studio">Or try the handwriting studio →</a></div></div>
-      <div class="closing-doodle" aria-hidden="true"><svg><use href="#icon-flower"/></svg></div>
     </section>
   </main>
 
-  <footer class="footer wrap"><a class="brand" href="#home">inkback<span>✳</span></a><p>Your words and photos stay on this device.</p><a href="#home">Back to top ↑</a></footer>
+  <footer class="footer wrap"><a class="brand" href="index.html">inkback<span>✳</span></a><p>Your words and photos stay on this device.</p><a href="#home">Back to top ↑</a></footer>
 </body>
 </html>

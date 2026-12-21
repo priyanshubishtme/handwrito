@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="Write and preview your own personal letter with Inkback.">
+  <title>Write a letter — Inkback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Homemade+Apple&family=Kalam:wght@300;400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Patrick+Hand&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="letter.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="script.js"></script>
+  <script defer src="letter.js"></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+  <header class="site-header"><nav class="nav wrap" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="Inkback home">inkback<span>✳</span></a>
+    <div class="nav-links" id="nav-links"><a href="index.html#why" data-page="home">Why write</a><a href="studio.html" data-page="studio">Studio</a><a href="letter.html" data-page="letter">Letters</a><a href="tools.html" data-page="tools">Tools</a></div>
+    <a class="nav-cta" href="studio.html">Handwriting studio <svg><use href="#icon-arrow"/></svg></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+  </nav></header>
+  <main>
+    <section class="letter-section section-space feature-page">
+      <div class="wrap">
+        <div class="feature-intro" data-reveal><p class="eyebrow">YOUR LETTER, YOUR WORDS</p><h1>A blank page<br><em>to make your own.</em></h1><p>This is not AI-written. Start with a greeting, add the words you choose, and watch your own letter take shape.</p></div>
+        <div class="letter-editor letter-editor-page" data-reveal>
+          <div class="editor-fields">
+            <label class="field-label" for="letter-greeting">GREETING</label><input id="letter-greeting" placeholder="Dear…" maxlength="100">
+            <label class="field-label" for="letter-body">YOUR LETTER</label><textarea id="letter-body" rows="8" maxlength="1800" placeholder="Take your time. Write what you want to say."></textarea>
+            <div class="editor-fields-two"><div><label class="field-label" for="letter-signoff">SIGN-OFF</label><input id="letter-signoff" placeholder="With love," maxlength="100"></div><div><label class="field-label" for="letter-name">YOUR NAME</label><input id="letter-name" placeholder="Your name" maxlength="100"></div></div>
+            <label class="field-label" for="letter-date">DATE</label><input id="letter-date" type="date">
+            <div class="letter-style-fields"><div><label class="field-label" for="letter-font">HANDWRITING</label><select id="letter-font"><option value="neat">Easygoing · Caveat</option><option value="everyday">Everyday · Patrick Hand</option><option value="cursive">Cursive · Homemade Apple</option><option value="hurried">Quick note · Reenie Beanie</option><option value="hindi">Hindi · Kalam</option></select></div><div><label class="field-label" for="letter-tone">PAPER</label><select id="letter-tone"><option value="warm">Warm white</option><option value="cream">Soft cream</option><option value="sage">Pale sage</option></select></div></div>
+            <label class="field-label" for="letter-photo">ADD A PHOTO (OPTIONAL)</label><input id="letter-photo" type="file" accept="image/*">
+            <button class="text-button" id="remove-letter-photo" type="button" hidden>Remove photo</button>
+            <p class="letter-status" id="letter-status" aria-live="polite">Nothing is generated for you. Your letter stays yours.</p>
+            <div class="letter-actions"><button class="button button-primary" id="download-letter" type="button" disabled>Download your letter <span>↓</span></button><button class="text-button" id="clear-letter" type="button">Start over</button></div>
+          </div>
+          <div class="editor-preview paper paper-tone-warm" id="letter-paper-preview">
+            <div class="paper-heading"><span>YOUR LETTER</span><span class="preview-date"></span></div>
+            <div class="letter-photo-preview" id="letter-photo-preview"></div>
+            <div class="letter-copy handwriting neat" id="letter-preview"><p class="preview-empty">Your words will appear here.</p></div>
+            <div class="paper-sign">with care</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="index.html">inkback<span>✳</span></a><p>Your words and photos stay on this device.</p><a href="index.html">Back home ↑</a></footer>
+</body>
+</html>
