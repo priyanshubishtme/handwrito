@@ -4,11 +4,12 @@ Inkback is a small, browser-only handwriting playground built with plain HTML, C
 
 ## Run it
 
-1. Open `index.html` in a modern browser, or serve this folder with any simple static file server.
-2. An internet connection is needed for the Google Fonts used by the page. The OCR tool loads Tesseract.js from jsDelivr only when you choose an image to read. The selected image is recognized in your browser; the OCR library and its language data are downloaded separately.
-3. Type in the handwriting studio, edit the sample letter, or create and download a template PNG.
+1. Open a terminal in this folder and run `python -m http.server 8000` (or use another static file server).
+2. Visit `http://localhost:8000` in a modern browser. A local server avoids browser restrictions on the OCR worker; press Ctrl+C in the terminal to stop it.
+3. An internet connection is needed for Google Fonts. The OCR tool loads Tesseract.js from jsDelivr only when you choose an image to read. The selected image is recognized in your browser; the OCR library and its language data are downloaded separately.
+4. Type in the handwriting studio, edit the sample letter, or create and download a template PNG.
 
-There is no npm install, build command, account, or API key.
+There is no npm install, build command, app server, account, or API key.
 
 ## Browser privacy
 
