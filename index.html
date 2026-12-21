@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EFE9DD">
+  <meta name="description" content="A little space to slow down, write by hand, and send something that feels like you.">
+  <title>Inkback — Write it like you mean it</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Homemade+Apple&family=Kalam:wght@300;400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Reenie+Beanie&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Reused hand-drawn illustrations for the handwriting studio. -->
+  <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="flower-drawing" viewBox="0 0 70 100"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M34 43c1 19 0 38-1 52m0-32C20 53 12 60 10 70c10 1 18-2 23-7m0 12c10-10 20-12 28-8-4 8-13 12-28 11"/><path d="M33 28c-9-9 0-16 3-8 3-8 12-1 3 8 15-2 13 11 2 10 10 9-2 15-6 5-5 12-15 4-6-4-13 0-12-13-2-11-3-14 6-18 6"/><circle cx="36" cy="32" r="2"/></g></symbol>
+    <symbol id="bird-drawing" viewBox="0 0 80 60"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 38c11-23 38-26 53-8l9 1-9 6c-4 11-20 16-34 8l-15 1 8-7c-4 1-8 1-12-1Z"/><path d="M32 36c6-8 13-10 20-9-4 5-7 10-8 16m9-10h.2"/><path d="m63 30 8 1"/></g></symbol>
+    <symbol id="tea-drawing" viewBox="0 0 76 72"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 31h43v22a12 12 0 0 1-12 12H25a12 12 0 0 1-12-12Zm43 5h5a9 9 0 0 1 0 18h-7M8 68h61M25 26c-8-8 8-10 1-19m15 19c-8-8 8-10 1-19"/></g></symbol>
+    <symbol id="sun-drawing" viewBox="0 0 72 72"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="36" cy="36" r="13"/><path d="M36 5v10m0 42v10M5 36h10m42 0h10M14 14l7 7m30 30 7 7m0-44-7 7m-30 30-7 7"/></g></symbol>
+    <symbol id="rain-drawing" viewBox="0 0 76 68"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 39a12 12 0 0 1 2-24 19 19 0 0 1 36 5 10 10 0 0 1 3 19H17Z"/><path d="m24 49-5 10m20-10-5 10m20-10-5 10"/></g></symbol>
+  </svg>
+
+  <nav class="nav" aria-label="Main navigation">
+    <a class="wordmark" href="#home" aria-label="Inkback home">Inkback<span>.</span></a>
+    <div class="nav-links"><a href="#why">Why write</a><a href="#playground">The studio</a><a href="#tools">Little tools</a></div>
+    <a class="nav-cta" href="#letter">WRITE A LETTER <svg><use href="#icon-arrow"/></svg></a>
+  </nav>
+  <svg class="floating-pen" viewBox="0 0 42 250" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7 29 31 26 189 21 229 16 189 13 31Z" fill="#EFE9DD" stroke-width="1.3"/><path d="m13 31 8 9 8-9M16 189h10m-5 0v40" stroke-width="1.2"/><path d="M17 15q4-8 8 0" stroke-width="1.2"/></g></svg>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-top wrap">
+        <p class="eyebrow">A SMALL INVITATION TO SLOW DOWN <span>✳</span> MADE FOR THE MARGINS</p>
+        <h1 id="hero-title">Write it like<br>you <em>mean it.</em></h1>
+        <p class="hero-lede">A place for the words you want to hold on to. Turn a thought into handwriting, a letter into a keepsake, and a little more time into something lovely.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#playground">Find your handwriting <svg><use href="#icon-arrow"/></svg></a><a class="text-link" href="#why">Take a look around <span>↓</span></a></div>
+        <div class="hero-facts"><span>YOUR WORDS, YOURS ALONE</span><span>MADE TO TAKE IT SLOW</span><span>NOTHING UPLOADED OR TYPED LEAVES YOUR BROWSER</span></div>
+      </div>
+      <div class="hero-word" aria-hidden="true">INKBACK</div>
+      <div class="hero-scribble" aria-hidden="true"><svg viewBox="0 0 320 90"><path d="M8 68 C18 60 23 46 31 42 C41 37 45 68 54 67 C66 66 71 26 81 22 C92 18 96 59 107 60 C118 61 123 35 133 34 C143 32 148 52 159 52 C170 52 179 26 189 29 C200 32 204 65 215 64 C227 63 230 43 241 43 C252 43 256 59 268 57 C280 55 286 36 296 38 C303 39 306 48 312 47"/></svg><span>one word at a time</span></div>
+    </section>
+
+    <section class="why section-pad" id="why">
+      <div class="wrap why-grid">
+        <div class="why-intro"><p class="eyebrow">A THOUGHT, IN THE MARGINS</p><h2>Some things feel<br>better <em>in ink.</em></h2><p class="body-copy">A handwritten note takes the long way round. That is the point. It's a small pause in a loud day, and a reminder that someone was worth your time.</p></div>
+        <div class="reasons">
+          <article class="reason"><span class="reason-number">01</span><div><h3>Memory has a <em>shape.</em></h3><p>Writing by hand gives a thought room to settle. The page keeps a little trace of the moment.</p></div><span class="reason-mark">✳</span></article>
+          <article class="reason"><span class="reason-number">02</span><div><h3>There is no <em>rush.</em></h3><p>A pen asks you to slow down, choose a word, and stay with it for one more line.</p></div><span class="reason-mark">~</span></article>
+          <article class="reason"><span class="reason-number">03</span><div><h3>It sounds like <em>you.</em></h3><p>The loops, the crossings-out, the uneven line. A note in your hand can only come from you.</p></div><span class="reason-mark">♡</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio section-pad" id="playground">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">01 / THE HANDWRITING STUDIO</p><h2>Type a little.<br>Watch it <em>unfold.</em></h2></div><p class="body-copy">Pick a hand, write a thought, and watch the page make room for it. The little imperfections are part of the charm.</p></div>
+        <div class="studio-layout">
+          <div class="studio-controls"><label class="field-label" for="studio-input">YOUR WORDS, RIGHT HERE</label><textarea id="studio-input" rows="5" maxlength="500">The best things take a little time. A quiet morning, a warm cup of tea, and a note from someone you love.</textarea><div class="style-label field-label">PICK A HAND</div><div class="style-picker" role="group" aria-label="Handwriting style"><button class="style-option active" data-style="neat" aria-pressed="true">Neat <span>Caveat</span></button><button class="style-option" data-style="cursive" aria-pressed="false">Cursive <span>Apple</span></button><button class="style-option" data-style="hurried" aria-pressed="false">Hurried <span>Reenie</span></button><button class="style-option" data-style="hindi" aria-pressed="false">Hindi <span>Kalam</span></button></div><p class="tiny-note">For Hindi, type in Devanagari. A small doodle may appear for flower, rain, tea, sun, or bird.</p><button class="text-button" id="studio-clear">Clear the page <span>↗</span></button></div>
+          <div class="paper studio-paper"><div class="paper-meta"><span>YOUR PAGE</span><span>JUST FOR NOW</span></div><div class="paper-content" id="studio-output" aria-live="polite"></div><div class="paper-doodle" id="studio-doodle" aria-hidden="true"></div><div class="paper-sign">— inkback</div></div>
+        </div>
+        <div class="drawn-word" aria-label="A hand-drawn hello"><span class="field-label">A LITTLE HELLO, DRAWN BY HAND</span><svg viewBox="0 0 320 90" role="img" aria-label="The word hello drawn in one continuous line"><path d="M8 71 C15 55 25 25 34 20 C43 15 33 50 29 66 C38 54 46 42 53 43 C62 44 49 64 55 67 C63 71 77 45 83 44 C90 42 84 61 88 66 C93 72 104 65 107 59 C116 48 129 45 137 51 C145 57 137 68 127 66 C116 64 122 52 132 48 C145 43 149 63 157 67 C165 70 173 55 181 45 C188 36 194 23 200 25 C206 27 194 61 191 68 C201 54 212 45 219 47 C227 48 216 64 222 67 C230 71 239 56 245 49 C251 42 260 39 266 43 C273 47 264 56 256 56 C248 56 251 48 259 45 C271 40 279 54 287 58 C295 62 302 52 311 44"/></svg><span>one continuous line · no font involved</span></div>
+      </div>
+    </section>
+
+    <section class="letter-section section-pad" id="letter">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">02 / SOMETHING TO SEND</p><h2>A letter, <em>from you.</em></h2></div><p class="body-copy">A finished little letter to start with. Then make a page of your own, with room for a photo and all the words you mean.</p></div>
+        <article class="letter-paper paper reveal-letter"><div class="letter-top"><span>FOR SOMEONE, SOMEWHERE</span><span>✳</span></div><div class="letter-copy handwriting neat" id="sample-letter"><p>Dear you,</p><p>I hope this finds you with a little time to spare and something warm in your hands.</p><p>I was thinking about the small things that make a day feel like yours. This is one of them: a note, written slowly, with you in mind.</p><p>Take good care. Write when you can.</p><p>Always,<br>someone who misses you</p></div><div class="letter-date">SENT WITH CARE · ON A QUIET AFTERNOON</div></article>
+        <div class="editor-heading"><div><p class="eyebrow">YOUR TURN</p><h3>Write your <em>own.</em></h3></div><button class="button button-outline" id="download-letter">Download this letter <span>↓</span></button></div>
+        <div class="letter-editor">
+          <div class="editor-fields"><label class="field-label" for="letter-greeting">GREETING</label><input id="letter-greeting" value="Dear you," maxlength="80"><label class="field-label" for="letter-body">THE THINGS YOU WANT TO SAY</label><textarea id="letter-body" rows="6" maxlength="1200">I hope this finds you with a little time to spare and something warm in your hands.
+
+I was thinking about the small things that make a day feel like yours. This is one of them: a note, written slowly, with you in mind.
+
+Take good care. Write when you can.</textarea><label class="field-label" for="letter-signoff">SIGN-OFF</label><input id="letter-signoff" value="Always," maxlength="100"><label class="field-label" for="letter-name">YOUR NAME</label><input id="letter-name" value="someone who misses you" maxlength="100"><label class="field-label" for="letter-date">DATE</label><input id="letter-date" type="date"><label class="field-label" for="letter-photo">ONE LITTLE PHOTO</label><input id="letter-photo" type="file" accept="image/*"><button class="text-button" id="remove-letter-photo" type="button" hidden>Remove photo</button></div>
+          <div class="paper editor-preview"><div class="paper-meta"><span>YOUR LETTER</span><span class="preview-date"></span></div><div class="letter-photo-preview" id="letter-photo-preview"></div><div class="letter-copy handwriting neat" id="letter-preview"></div><div class="paper-sign">made with care</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools-section section-pad" id="tools">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">03 / LITTLE TOOLS</p><h2>Keep it <em>close.</em></h2></div><p class="body-copy">An old note, a new page, a thought that deserves a frame. Make something worth keeping, right here in your browser.</p></div>
+        <div class="tools-grid">
+          <article class="tool-panel"><p class="eyebrow">A / A PAGE, FOUND</p><h3>Photo to <em>words.</em></h3><p class="tool-description">Choose a photo of text. We’ll try to read it, and leave the words here for you to edit. Works best on clear printed text; handwriting may be misread.</p><label class="upload-box" for="ocr-file"><span class="upload-mark">↑</span><span>Choose a photo of text</span><span class="tiny-note">JPG, PNG, WEBP · stays on this device</span></label><input id="ocr-file" type="file" accept="image/*" hidden><div class="ocr-status" id="ocr-status" aria-live="polite">Your photo is processed in this browser only.</div><label class="field-label" for="ocr-output">EDIT THE WORDS</label><textarea id="ocr-output" rows="6" placeholder="Your words will find their way here…"></textarea><button class="button button-dark" id="ocr-handwriting" type="button">Turn into handwriting <svg><use href="#icon-arrow"/></svg></button><div class="paper ocr-preview"><div class="paper-meta"><span>YOUR FOUND WORDS</span><span>✳</span></div><div class="handwriting neat" id="ocr-preview">Your words will find their way here…</div></div></article>
+          <article class="tool-panel template-panel"><p class="eyebrow">B / A PAGE, MADE</p><h3>A small thing to <em>share.</em></h3><p class="tool-description">Choose a shape, a format, and a few words. Download a PNG made with the handwriting styles, right here in your browser.</p><div class="template-types" role="group" aria-label="Template design"><button class="template-type active" data-template="quote" aria-pressed="true">Quote</button><button class="template-type" data-template="letter" aria-pressed="false">Letter</button><button class="template-type" data-template="photo" aria-pressed="false">Photo + caption</button><button class="template-type" data-template="announcement" aria-pressed="false">Announcement</button></div><label class="field-label" for="template-text">YOUR WORDS</label><textarea id="template-text" rows="3" maxlength="300">The quiet moments are the ones I keep.</textarea><label class="field-label" for="template-size">PAGE SHAPE</label><select id="template-size"><option value="square">1080 × 1080 · square</option><option value="portrait">1080 × 1350 · portrait</option><option value="story">1080 × 1920 · story</option></select><label class="field-label" for="template-font">PICK A HAND</label><select id="template-font"><option value="Caveat">Neat · Caveat</option><option value="Homemade Apple">Cursive · Homemade Apple</option><option value="Reenie Beanie">Hurried · Reenie Beanie</option><option value="Kalam">Hindi · Kalam</option></select><label class="field-label" for="template-photo">A PHOTO, IF YOU LIKE</label><input id="template-photo" type="file" accept="image/*"><div class="template-preview-wrap"><canvas id="template-canvas" aria-label="Preview of your downloadable design"></canvas></div><button class="button button-dark" id="download-template" type="button">Download your PNG <span>↓</span></button><p class="tiny-note">Your photo and words stay in your browser. Fonts are loaded before the PNG is drawn.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing"><div class="wrap close-content"><p class="eyebrow">BEFORE YOU GO</p><h2>Make room for<br><em>one more line.</em></h2><p>A note to someone. A thought for yourself. It can start small.</p><div class="hero-actions"><a class="button button-dark" href="#letter">Write a letter <svg><use href="#icon-arrow"/></svg></a><a class="button button-outline" href="#playground">Try the studio <span>↗</span></a></div></div><div class="footer-word" aria-hidden="true">INKBACK</div></section>
+  </main>
+  <footer class="footer"><a class="wordmark" href="#home">Inkback<span>.</span></a><p>MADE SLOWLY, ON YOUR DEVICE.</p><a href="#home">BACK TO THE TOP ↑</a></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
