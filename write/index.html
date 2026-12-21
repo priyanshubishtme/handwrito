@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5EEDC">
+<meta name="description" content="Write a note in your own chosen hand, on paper that feels like yours.">
+<title>Write a note — Inkback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Homemade+Apple&family=Kalam:wght@300;400;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="write.css">
+<script defer src="../script.js"></script>
+<script defer src="../backup.js"></script>
+<script defer src="write.js"></script>
+</head>
+<body>
+<header class="site-header">
+<nav class="nav wrap" aria-label="Main navigation">
+<a class="brand" href="../index.html" aria-label="Inkback home">Inkback<span>.</span></a>
+<div class="nav-links" id="nav-links">
+<a href="../index.html">Home</a><a href="./" aria-current="page">Write</a><a href="../journey/">Journey</a><a href="../workbooks/">Workbooks</a><a href="../templates/">Templates</a><a href="../scan/">Scan</a>
+</div>
+<a class="nav-cta" href="../letter.html">Write a letter <span aria-hidden="true">↗</span></a>
+<button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+</nav>
+</header>
+<main class="write-main">
+<section class="write-intro wrap" aria-labelledby="page-title">
+<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> THE INKBACK WRITE TOOL</p>
+<div class="intro-row"><div><h1 id="page-title">A note, in a hand<br><em>that feels like yours.</em></h1><p class="intro-copy">Put your words on a page. Choose the hand, the ink, and all the little details.</p></div><p class="local-note"><span aria-hidden="true">✳</span> Made on this device.<br>Nothing is uploaded.</p></div>
+</section>
+<section class="write-layout wrap" aria-label="Write and preview your note">
+<div class="write-controls">
+<div class="section-heading"><span class="step-number" aria-hidden="true">01</span><div><p class="field-label">START WITH YOUR WORDS</p><h2>What would you like to say?</h2></div></div>
+<label class="field-label" for="message-input">YOUR MESSAGE</label>
+<textarea id="message-input" rows="7" maxlength="8000" spellcheck="true" placeholder="A small hello, a thought you want to keep…" aria-describedby="message-help message-count"></textarea>
+<div class="message-meta"><span id="message-help">Your message stays in this browser tab.</span><span id="message-count" aria-live="polite">0 / 8000</span></div>
+<div class="starter-section"><p class="field-label">A PLACE TO BEGIN <span class="optional-label">(fills the message)</span></p><div class="starter-list" role="group" aria-label="Letter starters">
+<button type="button" class="starter-button" data-starter="Dear Maa,&#10;&#10;I was thinking about you today.">To a parent</button>
+<button type="button" class="starter-button" data-starter="Dear friend,&#10;&#10;I wanted to send a little hello.">To a friend</button>
+<button type="button" class="starter-button" data-starter="Dear teacher,&#10;&#10;Thank you for helping me grow.">To a teacher</button>
+<button type="button" class="starter-button" data-starter="Dear future me,&#10;&#10;Here is what I hope you remember.">To my future self</button>
+</div></div>
+<fieldset class="style-fieldset"><legend class="field-label">CHOOSE A HAND</legend><div class="style-list" role="group" aria-label="Handwriting style">
+<button class="style-choice is-selected" type="button" data-style="neat" aria-pressed="true"><span class="style-sample sample-neat" aria-hidden="true">Aa</span><span>Neat</span></button>
+<button class="style-choice" type="button" data-style="cursive" aria-pressed="false"><span class="style-sample sample-cursive" aria-hidden="true">Aa</span><span>Cursive</span></button>
+<button class="style-choice" type="button" data-style="quick" aria-pressed="false"><span class="style-sample sample-quick" aria-hidden="true">Aa</span><span>Quick</span></button>
+<button class="style-choice" type="button" data-style="hindi" aria-pressed="false"><span class="style-sample sample-hindi" lang="hi" aria-hidden="true">अग</span><span>Hindi</span></button>
+</div></fieldset>
+<div class="range-grid">
+<div class="range-control"><label class="field-label" for="size-input">LETTER SIZE <output id="size-output" for="size-input">28 px</output></label><input id="size-input" type="range" min="20" max="42" step="1" value="28"></div>
+<div class="range-control"><label class="field-label" for="letter-spacing-input">LETTER SPACING <output id="letter-spacing-output" for="letter-spacing-input">0.2 px</output></label><input id="letter-spacing-input" type="range" min="-0.5" max="2" step="0.1" value="0.2"></div>
+<div class="range-control"><label class="field-label" for="line-spacing-input">LINE SPACING <output id="line-spacing-output" for="line-spacing-input">1.4×</output></label><input id="line-spacing-input" type="range" min="1" max="2" step="0.1" value="1.4"></div>
+<div class="range-control"><label class="field-label" for="margin-input">PAGE MARGIN <output id="margin-output" for="margin-input">62 px</output></label><input id="margin-input" type="range" min="34" max="102" step="2" value="62"></div>
+</div>
+<div class="select-row">
+<div><label class="field-label" for="paper-input">PAPER</label><select id="paper-input"><option value="plain">Plain</option><option value="ruled" selected>Ruled</option><option value="grid">Grid</option><option value="four-line">Four-line</option><option value="vintage">Vintage</option></select></div>
+<div><label class="field-label" for="ink-input">INK COLOR</label><div class="ink-control"><input id="ink-input" type="color" value="#141210" aria-label="Choose ink color"><span id="ink-name">Ink black</span></div></div>
+</div>
+<div class="range-control variation-control"><label class="field-label" for="variation-input">NATURAL VARIATION <output id="variation-output" for="variation-input">35%</output></label><input id="variation-input" type="range" min="0" max="100" step="5" value="35"><p class="control-hint">A little tilt and lift, like a real hand on the page.</p></div>
+<fieldset class="doodle-fieldset"><legend class="field-label">ADD A LITTLE DOODLE <span class="optional-label">(drag onto the page or tap)</span></legend>
+<div class="doodle-shelf" role="group" aria-label="Draggable doodles">
+<button class="doodle-choice" type="button" draggable="true" data-doodle="flower" aria-label="Add a flower doodle"><span aria-hidden="true">✿</span><small>Flower</small></button>
+<button class="doodle-choice" type="button" draggable="true" data-doodle="tea" aria-label="Add a tea cup doodle"><span aria-hidden="true">♨</span><small>Tea</small></button>
+<button class="doodle-choice" type="button" draggable="true" data-doodle="rain" aria-label="Add a rain cloud doodle"><span aria-hidden="true">☁</span><small>Rain</small></button>
+<button class="doodle-choice" type="button" draggable="true" data-doodle="bird" aria-label="Add a bird doodle"><span aria-hidden="true">⌁</span><small>Bird</small></button>
+<button class="doodle-choice" type="button" draggable="true" data-doodle="heart" aria-label="Add a heart doodle"><span aria-hidden="true">♡</span><small>Heart</small></button>
+</div><p class="control-hint">Select a placed doodle, then use arrow keys to nudge it or Delete to remove it.</p>
+</fieldset>
+<div class="photo-section"><div class="photo-title"><div><p class="field-label">A PHOTO, IF YOU LIKE</p><p class="control-hint">One image, stored only in this tab.</p></div><button id="remove-photo" class="small-text-button" type="button" hidden>Remove photo</button></div>
+<label class="upload-label" for="photo-input"><span aria-hidden="true">＋</span><span>Choose a photo</span><small>JPG, PNG, or WEBP · up to 15 MB</small></label>
+<input id="photo-input" class="visually-hidden-input" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help"><span id="photo-help" class="sr-only">Choose one JPG, PNG, or WEBP image, up to 15 megabytes. The photo stays in this browser tab.</span>
+<label class="field-label caption-label" for="photo-caption">PHOTO CAPTION <span class="optional-label">(optional)</span></label><input id="photo-caption" type="text" maxlength="120" placeholder="A little memory…" disabled>
+</div>
+<p id="write-status" class="write-status" role="status" aria-live="polite">Your words and photo stay on this device.</p>
+<div class="action-stack">
+<button id="download-button" class="button button-primary" type="button" disabled>Download PNG <span aria-hidden="true">↓</span></button>
+<button id="print-button" class="button button-secondary" type="button">Print / Save as PDF <span aria-hidden="true">↗</span></button>
+<button id="template-button" class="button button-quiet" type="button" disabled>Use in a template <span aria-hidden="true">→</span></button>
+<button id="clear-button" class="clear-button" type="button">Clear this page</button>
+</div>
+<div id="template-fallback" class="template-fallback" hidden><label class="field-label" for="template-copy-text">Clipboard access is unavailable. Select and copy your words before opening the template maker.</label><textarea id="template-copy-text" rows="3" readonly aria-label="Words to copy into a template"></textarea><a href="../templates/#template-editor">Open the template maker <span aria-hidden="true">↗</span></a></div>
+</div>
+<section class="preview-panel" aria-labelledby="preview-title">
+<div class="preview-heading"><div><p class="field-label">02 / YOUR PAGE</p><h2 id="preview-title">A little room for it.</h2></div><div class="page-switcher" role="group" aria-label="Preview page navigation"><button id="previous-page" type="button" aria-label="Previous page" disabled>←</button><span id="page-count" aria-live="polite">Page 1 of 1</span><button id="next-page" type="button" aria-label="Next page" disabled>→</button></div></div>
+<div class="paper-stage"><div id="paper-stack" class="paper-stack" aria-label="Handwritten page preview"></div></div>
+<p class="preview-caption">Drag doodles around. Your note is never sent anywhere.</p>
+</section>
+</section>
+</main>
+<footer class="footer wrap write-footer"><a class="brand" href="../index.html">Inkback<span>.</span></a><p>Made slowly, right here on your device.</p><a href="../index.html">Back home ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5EEDC">
+  <meta name="description" content="Read printed or handwritten notes from a photo, then edit and keep the words or the image.">
+  <title>Scan a page — Inkback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="scan.css">
+  <script defer src="../script.js"></script>
+  <script defer src="../backup.js"></script>
+  <script defer src="scan.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="../index.html" aria-label="Inkback home">Inkback<span>.</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html" data-page="home">Home</a>
+        <a href="../write/" data-page="write">Write</a>
+        <a href="../journey/" data-page="journey">Journey</a>
+        <a href="../workbooks/" data-page="workbooks">Workbooks</a>
+        <a href="../templates/" data-page="templates">Templates</a>
+        <a href="./" data-page="scan" aria-current="page">Scan</a>
+      </div>
+      <a class="nav-cta" href="../write/">Start writing <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main class="feature-page scan-page">
+    <section class="scan-intro wrap" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> INKBACK SCAN · YOUR PAGE, IN WORDS</p>
+      <h1 id="page-title">A page in.<br><em>Words out.</em></h1>
+      <p class="intro-copy">Bring in a photo of a note, tidy up the page, and turn what it says into text you can edit and keep.</p>
+      <p class="handwriting-note"><span aria-hidden="true">✳</span> Printed text is usually easiest to read. Handwriting can be misread, so give the result a quick check.</p>
+    </section>
+
+    <section class="scanner wrap" aria-label="Photo scanner">
+      <div class="workspace-heading">
+        <div>
+          <p class="eyebrow">A SMALL, SIMPLE WORKFLOW</p>
+          <h2>Make this page <em>yours.</em></h2>
+        </div>
+        <span class="local-tag"><span aria-hidden="true">●</span> Stays on this device</span>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="photo-panel" aria-labelledby="photo-heading">
+          <div class="panel-heading">
+            <span class="step-number" aria-hidden="true">01</span>
+            <div><p class="panel-kicker">THE ORIGINAL</p><h3 id="photo-heading">Add a page</h3></div>
+          </div>
+          <input class="visually-hidden" id="image-upload" type="file" accept="image/*">
+          <input class="visually-hidden" id="camera-upload" type="file" accept="image/*" capture="environment">
+          <div class="drop-zone" id="drop-zone" tabindex="0" aria-label="Drop a photo here or choose a file">
+            <div class="empty-state" id="empty-state">
+              <div class="page-doodle" aria-hidden="true"><span></span><span></span><span></span><i>✳</i></div>
+              <p class="empty-title">A note, a page, a little scrap.</p>
+              <p class="empty-copy">Choose a photo from your device, or take one now.</p>
+              <div class="upload-actions">
+                <label class="button button-primary" for="image-upload">Choose a photo <span aria-hidden="true">↗</span></label>
+                <button class="button button-outline" id="camera-button" type="button">Use camera</button>
+              </div>
+              <p class="tiny-note">JPG, PNG, WebP and other browser-supported image files</p>
+            </div>
+            <div class="image-state" id="image-state" hidden>
+              <div class="image-toolbar">
+                <span id="image-name" class="image-name"></span>
+                <div class="rotate-actions" aria-label="Rotate photo">
+                  <button class="icon-button" id="rotate-left" type="button" aria-label="Rotate left 90 degrees" title="Rotate left">↶</button>
+                  <button class="icon-button" id="rotate-right" type="button" aria-label="Rotate right 90 degrees" title="Rotate right">↷</button>
+                </div>
+              </div>
+              <div class="image-stage">
+                <canvas id="preview-canvas" aria-label="Photo preview after current cleanup adjustments"></canvas>
+              </div>
+              <p class="preview-hint">Your cleanup changes affect the scan and cleaned-image download, not the original file.</p>
+              <button class="text-button replace-button" id="replace-image" type="button">Choose a different photo</button>
+            </div>
+          </div>
+          <p class="panel-footnote"><span aria-hidden="true">⌁</span> Your photo is processed here in your browser. It isn't sent to Inkback.</p>
+        </section>
+
+        <section class="tools-panel" aria-labelledby="tools-heading">
+          <div class="panel-heading">
+            <span class="step-number" aria-hidden="true">02</span>
+            <div><p class="panel-kicker">A LITTLE TIDYING</p><h3 id="tools-heading">Set up the scan</h3></div>
+          </div>
+
+          <div class="scan-settings">
+            <label class="field-label" for="language-select">Text language</label>
+            <select id="language-select" aria-describedby="language-help">
+              <option value="eng">English</option>
+              <option value="hin+eng">Hindi + English</option>
+            </select>
+            <p class="tiny-note" id="language-help">Hindi mode also looks for English words on the same page.</p>
+
+            <div class="range-control">
+              <label for="brightness">Brightness <output id="brightness-value" for="brightness">100%</output></label>
+              <input id="brightness" type="range" min="60" max="150" value="100">
+            </div>
+            <div class="range-control">
+              <label for="contrast">Contrast <output id="contrast-value" for="contrast">100%</output></label>
+              <input id="contrast" type="range" min="60" max="180" value="100">
+            </div>
+            <div class="mode-control">
+              <label class="field-label" for="scan-mode">Page finish</label>
+              <select id="scan-mode">
+                <option value="color">Keep color</option>
+                <option value="grayscale">Grayscale</option>
+                <option value="bw">Black &amp; white</option>
+              </select>
+            </div>
+
+            <details class="crop-details">
+              <summary>Crop page edges <span aria-hidden="true">＋</span></summary>
+              <p class="tiny-note">Trim a little from each edge to leave out a table or background.</p>
+              <div class="crop-grid">
+                <div class="range-control crop-control"><label for="crop-top">Top <output id="crop-top-value" for="crop-top">0%</output></label><input id="crop-top" type="range" min="0" max="18" value="0"></div>
+                <div class="range-control crop-control"><label for="crop-right">Right <output id="crop-right-value" for="crop-right">0%</output></label><input id="crop-right" type="range" min="0" max="18" value="0"></div>
+                <div class="range-control crop-control"><label for="crop-bottom">Bottom <output id="crop-bottom-value" for="crop-bottom">0%</output></label><input id="crop-bottom" type="range" min="0" max="18" value="0"></div>
+                <div class="range-control crop-control"><label for="crop-left">Left <output id="crop-left-value" for="crop-left">0%</output></label><input id="crop-left" type="range" min="0" max="18" value="0"></div>
+              </div>
+            </details>
+            <button class="text-button reset-button" id="reset-adjustments" type="button" disabled>Reset photo adjustments</button>
+          </div>
+
+          <div class="scan-callout">
+            <div class="callout-mark" aria-hidden="true">Aa</div>
+            <div><strong>Printed text is best.</strong><p>OCR is a helpful first pass, not a perfect reader. Please proofread names, numbers, and handwriting.</p></div>
+          </div>
+          <button class="button button-yellow scan-button" id="scan-button" type="button" disabled><span>Read this page</span><span aria-hidden="true">↗</span></button>
+          <div class="scan-status" id="scan-status" role="status" aria-live="polite">Add a photo to begin. Your page stays right here.</div>
+          <progress id="ocr-progress" max="1" value="0" aria-label="Text recognition progress" hidden></progress>
+          <p class="tiny-note privacy-detail">On first use, the OCR engine and language data are loaded from jsDelivr. The image itself is recognized locally in your browser.</p>
+        </section>
+      </div>
+
+      <section class="results-panel" aria-labelledby="results-heading">
+        <div class="results-heading-row">
+          <div class="panel-heading">
+            <span class="step-number" aria-hidden="true">03</span>
+            <div><p class="panel-kicker">THE WORDS</p><h3 id="results-heading">Read it, then make it yours</h3></div>
+          </div>
+          <span class="edit-note">Editable · nothing is saved automatically</span>
+        </div>
+        <label class="visually-hidden" for="extracted-text">Extracted text — edit or correct it here</label>
+        <textarea id="extracted-text" class="result-text" placeholder="Your words will appear here after a scan. You can edit or correct them anytime." spellcheck="true" lang="en" aria-describedby="result-help"></textarea>
+        <p id="result-help" class="tiny-note result-help">Check the text against your page, especially if it was handwritten.</p>
+        <div class="result-actions">
+          <div class="hero-actions">
+            <button class="button button-primary" id="copy-text" type="button" disabled>Copy text <span aria-hidden="true">⧉</span></button>
+            <button class="button button-outline" id="download-text" type="button" disabled>Download .txt <span aria-hidden="true">↓</span></button>
+          </div>
+          <button class="button button-yellow image-download" id="download-image" type="button" disabled>Keep as image after cleanup <span aria-hidden="true">↓</span></button>
+        </div>
+        <p class="image-download-note">This saves the actual page as an image, with your rotation, crop, and cleanup. It does not replace the handwriting with typed text.</p>
+        <div class="next-steps">
+          <p class="eyebrow">WHERE TO NEXT?</p>
+          <button type="button" id="scan-to-write" disabled>Turn into handwriting <span aria-hidden="true">↗</span></button>
+          <button type="button" id="scan-to-workbook" disabled>Make a workbook <span aria-hidden="true">↗</span></button>
+          <button type="button" id="scan-to-template" disabled>Use in a template <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="../index.html">Inkback<span>.</span></a><p>Your words and photos stay on this device.</p><a href="#page-title">Back to top ↑</a></footer>
+</body>
+</html>

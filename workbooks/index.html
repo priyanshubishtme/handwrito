@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4EEDC">
+  <meta name="description" content="Choose a handwriting workbook or make a printable A4 practice page of your own.">
+  <title>Handwriting workbooks — Inkback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Homemade+Apple&family=Kalam:wght@300;400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./workbooks.css">
+  <script defer src="../script.js"></script>
+  <script defer src="../backup.js"></script>
+  <script defer src="./workbooks.js"></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  </svg>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="../index.html" aria-label="Inkback home">Inkback<span>.</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../write/" data-page="write">Write</a>
+        <a href="../journey/" data-page="journey">Journey</a>
+        <a href="./" data-page="workbooks" aria-current="page">Workbooks</a>
+        <a href="../templates/" data-page="templates">Templates</a>
+        <a href="../scan/" data-page="scan">Scan</a>
+      </div>
+      <a class="nav-cta" href="../journey/">Start your journey <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="workbooks-hero section-space">
+      <div class="wrap">
+        <div class="feature-intro" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A LITTLE PRACTICE, ON PAPER</p>
+          <h1>Find your next<br><em>good line.</em></h1>
+          <p>Pick a gentle starting point, or make a practice page with your own words. Every sheet is ready to print at home.</p>
+          <a class="button button-primary" href="#workbook-library">Browse workbooks <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </div>
+        <aside class="hero-note" aria-label="Workbook details">
+          <span class="hero-note-number">A4</span>
+          <p>Made for a real page, with room to take your time.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="library-section section-space" id="workbook-library">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> THE WORKBOOK SHELF</p>
+            <h2>Choose a place to <em>begin.</em></h2>
+          </div>
+          <p class="section-intro">Browse by skill, or search for the letters and words you want to practice today.</p>
+        </div>
+
+        <div class="library-tools">
+          <label class="search-box" for="workbook-search">
+            <svg aria-hidden="true"><use href="#icon-search"/></svg>
+            <input id="workbook-search" type="search" placeholder="Search workbooks…" autocomplete="off" aria-describedby="library-count">
+          </label>
+          <div class="filter-list" role="group" aria-label="Filter workbooks by collection">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All workbooks</button>
+            <button class="filter-chip" type="button" data-filter="basics" aria-pressed="false">Basics</button>
+            <button class="filter-chip" type="button" data-filter="cursive" aria-pressed="false">Cursive</button>
+            <button class="filter-chip" type="button" data-filter="numbers" aria-pressed="false">Numbers</button>
+            <button class="filter-chip" type="button" data-filter="hindi" aria-pressed="false">Hindi</button>
+            <button class="filter-chip" type="button" data-filter="words" aria-pressed="false">Words</button>
+            <button class="filter-chip" type="button" data-filter="sentences" aria-pressed="false">Sentences</button>
+            <button class="filter-chip" type="button" data-filter="own" aria-pressed="false">My own text</button>
+          </div>
+          <p class="library-count" id="library-count" aria-live="polite">Showing all workbooks</p>
+        </div>
+
+        <div class="workbook-grid" id="workbook-grid" aria-live="polite"></div>
+        <div class="empty-library" id="empty-library" hidden>
+          <span class="empty-mark" aria-hidden="true">↗</span>
+          <h3 id="empty-title">No workbook found just yet.</h3>
+          <p id="empty-copy">Try a different search, or make a page with your own words.</p>
+          <a class="button button-outline" href="#workbook-maker">Make my own page <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="maker-section section-space" id="workbook-maker">
+      <div class="wrap">
+        <div class="section-heading maker-heading" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR CUSTOM WORKBOOK</p>
+            <h2>Make space for <em>your words.</em></h2>
+          </div>
+          <p class="section-intro">Type a word or sentence on each line. Your A4 practice sheet updates as you make it yours.</p>
+        </div>
+
+        <div class="maker-layout">
+          <form class="maker-controls" id="workbook-form" autocomplete="off">
+            <div class="maker-field">
+              <label class="field-label" for="practice-text">WHAT WOULD YOU LIKE TO PRACTICE?</label>
+              <textarea id="practice-text" rows="5" maxlength="700" aria-describedby="practice-hint practice-count">Small steps
+make strong habits.</textarea>
+              <div class="field-foot"><span id="practice-hint">One word, word group, or short sentence per line.</span><span id="practice-count" aria-live="polite">0 / 700</span></div>
+            </div>
+
+            <div class="form-pair">
+              <div class="maker-field">
+                <label class="field-label" for="handwriting-font">HANDWRITING FONT</label>
+                <select id="handwriting-font">
+                  <option value="Caveat">Caveat · easygoing</option>
+                  <option value="Patrick Hand">Patrick Hand · everyday</option>
+                  <option value="Dancing Script">Dancing Script · flowing</option>
+                  <option value="Homemade Apple">Homemade Apple · cursive</option>
+                  <option value="Kalam">Kalam · Hindi</option>
+                </select>
+              </div>
+              <div class="maker-field size-field">
+                <label class="field-label" for="letter-size">LETTER SIZE <output id="letter-size-value" for="letter-size">34 px</output></label>
+                <input id="letter-size" type="range" min="20" max="52" step="2" value="34">
+              </div>
+            </div>
+
+            <div class="form-pair">
+              <div class="maker-field">
+                <label class="field-label" for="line-style">LINE STYLE</label>
+                <select id="line-style">
+                  <option value="four-line">Four-line practice</option>
+                  <option value="ruled">Ruled</option>
+                  <option value="blank">Blank</option>
+                </select>
+              </div>
+              <div class="maker-field">
+                <label class="field-label" for="trace-style">TRACING STYLE</label>
+                <select id="trace-style">
+                  <option value="dark">Dark guide</option>
+                  <option value="light" selected>Light guide</option>
+                  <option value="dotted">Dotted guide</option>
+                  <option value="empty">No guide</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="maker-field repeats-field">
+              <label class="field-label" for="repeat-count">REPEATS PER LINE</label>
+              <select id="repeat-count">
+                <option value="1">1 line</option>
+                <option value="2">2 lines</option>
+                <option value="3" selected>3 lines</option>
+                <option value="4">4 lines</option>
+                <option value="5">5 lines</option>
+              </select>
+              <p class="control-help">Each prompt gets this many writing lines. The first is a guide when tracing is on.</p>
+            </div>
+
+            <fieldset class="learner-fields">
+              <legend class="field-label">A LITTLE SPACE FOR THE LEARNER</legend>
+              <div class="learner-toggle">
+                <label class="check-option" for="show-name"><input id="show-name" type="checkbox" checked><span>Show learner name</span></label>
+                <label class="check-option" for="show-date"><input id="show-date" type="checkbox" checked><span>Show date</span></label>
+              </div>
+              <div class="form-pair learner-inputs">
+                <div class="maker-field" id="name-field">
+                  <label class="field-label" for="learner-name">LEARNER NAME</label>
+                  <input id="learner-name" type="text" maxlength="40" placeholder="Your name">
+                </div>
+                <div class="maker-field" id="date-field">
+                  <label class="field-label" for="practice-date">DATE</label>
+                  <input id="practice-date" type="date">
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="maker-actions">
+              <button class="button button-primary" id="print-workbook" type="button">Print / Save as PDF <span aria-hidden="true">↗</span></button>
+              <button class="button button-outline" id="reset-workbook" type="button">Start fresh</button>
+            </div>
+            <p class="print-help">To save a PDF, choose <strong>Save as PDF</strong> (or “Print to PDF”) as the printer in your browser’s print dialog, then select <strong>Save</strong>. Paper size is A4.</p>
+            <p class="maker-status" id="maker-status" role="status" aria-live="polite">Your words stay on this device.</p>
+
+            <details class="backup-panel" id="backup-controls" data-backup-controls>
+              <summary>Workbook backup controls</summary>
+              <div class="backup-panel-inner">
+                <p>Keep a copy of your workbook settings or restore a backup on this device.</p>
+                <button class="button button-outline backup-action" id="backup-export" type="button" data-backup-export>Download a backup</button>
+                <label class="field-label backup-file-label" for="backup-import-file">RESTORE A BACKUP</label>
+                <input id="backup-import-file" type="file" accept="application/json,.json" data-backup-import>
+                <button class="button button-outline backup-action" id="backup-restore" type="button" data-backup-restore>Restore selected backup</button>
+              </div>
+            </details>
+          </form>
+
+          <div class="preview-column">
+            <div class="preview-topline"><div><p class="eyebrow">LIVE A4 PREVIEW</p><p class="preview-page-count" id="preview-page-count">1 page</p></div><span class="a4-stamp">A4 · PORTRAIT</span></div>
+            <div class="preview-pages" id="preview-pages" aria-label="Live A4 workbook preview"></div>
+            <p class="preview-caption">Preview is sized for A4 paper. Print is kept clean and ink-friendly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="../index.html">Inkback<span>.</span></a><p>Your words and practice pages stay in this browser.</p><a href="#workbook-library">Back to the shelf ↑</a></footer>
+</body>
+</html>

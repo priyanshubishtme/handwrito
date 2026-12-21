@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4EEDC">
+  <meta name="description" content="A gentle, self-paced handwriting journey with printable practice sheets and private progress tracking.">
+  <title>Journey — Inkback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./journey.css">
+</head>
+<body class="journey-page">
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Inkback home">inkback<span>.</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="../index.html" data-page="home">Home</a>
+        <a href="../write/" data-page="write">Write</a>
+        <a href="./" data-page="journey" aria-current="page">Journey</a>
+        <a href="../workbooks/" data-page="workbooks">Workbooks</a>
+        <a href="../templates/" data-page="templates">Templates</a>
+        <a href="../scan/" data-page="scan">Scan</a>
+      </nav>
+      <a class="nav-cta" href="../journey/">Start your journey <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="journey-hero wrap" aria-labelledby="journey-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR HANDWRITING, AT YOUR PACE</p>
+        <h1 id="journey-title">Small strokes.<br><em>Real progress.</em></h1>
+        <p class="hero-description">A calm, step-by-step path to handwriting that feels more like you. Practise for a few minutes, notice what changes, and pick up again whenever you’re ready.</p>
+        <a class="button button-primary" href="#the-journey">See your seven stops <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="daily-card" aria-labelledby="daily-title">
+        <div class="daily-card-top">
+          <span class="daily-spark" aria-hidden="true">✳</span>
+          <span id="today-date" class="daily-date"></span>
+        </div>
+        <p class="eyebrow">A GENTLE DAILY PROMPT</p>
+        <h2 id="daily-title">One line is enough.</h2>
+        <p id="daily-prompt" class="daily-prompt">Write one familiar sentence slowly. Let your hand settle before you worry about how it looks.</p>
+        <p id="daily-nudge" class="daily-nudge">There’s no catch-up to do. Your journey will be here when you return.</p>
+      </aside>
+    </section>
+
+    <section class="setup-section wrap" id="welcome-setup" aria-labelledby="setup-title" hidden>
+      <div class="setup-card">
+        <div class="setup-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A STARTING POINT, NOT A TEST</p>
+            <h2 id="setup-title" tabindex="-1">What would you like to work on?</h2>
+            <p>Choose a focus and a small daily goal. You can change these whenever you like.</p>
+          </div>
+          <span class="setup-doodle" aria-hidden="true">✎</span>
+        </div>
+        <form id="setup-form">
+          <fieldset class="choice-group">
+            <legend>My handwriting goal</legend>
+            <div class="goal-options">
+              <label class="choice-card">
+                <input type="radio" name="goal" value="neater" required>
+                <span class="choice-mark" aria-hidden="true"></span>
+                <span class="choice-title">Neater</span>
+                <span class="choice-detail">Clear, easy-to-read writing</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="goal" value="cursive">
+                <span class="choice-mark" aria-hidden="true"></span>
+                <span class="choice-title">Cursive</span>
+                <span class="choice-detail">A smoother connected hand</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="goal" value="faster">
+                <span class="choice-mark" aria-hidden="true"></span>
+                <span class="choice-title">Faster</span>
+                <span class="choice-detail">A comfortable everyday pace</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="goal" value="hindi">
+                <span class="choice-mark" aria-hidden="true"></span>
+                <span class="choice-title">Hindi</span>
+                <span class="choice-detail">More confidence in Hindi script</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="choice-group minutes-group">
+            <legend>My daily practice goal</legend>
+            <div class="minutes-options">
+              <label><input type="radio" name="minutes" value="5" required><span>5 minutes</span></label>
+              <label><input type="radio" name="minutes" value="10"><span>10 minutes</span></label>
+              <label><input type="radio" name="minutes" value="20"><span>20 minutes</span></label>
+            </div>
+          </fieldset>
+          <button class="button button-yellow" type="submit">Save my starting point <span aria-hidden="true">↗</span></button>
+          <p class="privacy-note"><span class="privacy-lock" aria-hidden="true">⌑</span> Your choices and progress stay in this browser.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="progress-section wrap" aria-label="Your journey progress">
+      <div class="progress-card">
+        <div class="progress-main">
+          <div class="progress-label-row">
+            <p class="eyebrow">YOUR JOURNEY</p>
+            <button class="text-button setup-edit" id="edit-goal" type="button">Change my goal</button>
+          </div>
+          <p class="progress-count"><strong id="progress-count">0</strong><span>of 7 stops explored</span></p>
+          <div class="progress-track" role="progressbar" aria-label="Journey stops completed" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progress-bar">
+            <span id="progress-fill"></span>
+          </div>
+          <p class="progress-goal" id="goal-summary">A few minutes of practice, at your pace.</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon" aria-hidden="true">✦</span>
+          <strong id="streak-count">0</strong>
+          <span>day streak</span>
+          <p id="streak-note">Begin whenever you’re ready.</p>
+        </div>
+      </div>
+      <p class="storage-note" id="storage-note" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="day-one-section wrap" aria-labelledby="day-one-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR DAY 1 SNAPSHOT</p>
+          <h2 id="day-one-title">Start with a line <em>of your own.</em></h2>
+        </div>
+        <p class="section-intro">A first page isn’t a before picture to judge. It’s a kind little record of where you began.</p>
+      </div>
+      <div class="day-one-grid">
+        <div class="sample-paper paper">
+          <div class="paper-heading">
+            <span>DAY 1 · A SENTENCE TO KEEP</span>
+            <span aria-hidden="true">✳</span>
+          </div>
+          <p class="sample-sentence" id="sample-sentence">A small step still moves me forward.</p>
+          <p class="sample-caption">Write it once in your natural hand. Your own favourite sentence works just as well.</p>
+          <span class="sample-sign" aria-hidden="true">begin anywhere</span>
+        </div>
+        <div class="day-one-upload upload-card">
+          <div class="upload-copy">
+            <span class="upload-icon" aria-hidden="true">↥</span>
+            <div>
+              <h3>Keep a Day 1 photo</h3>
+              <p>Take a picture of your page in good light, then choose it here. It stays on this device.</p>
+            </div>
+          </div>
+          <label class="button button-outline upload-button" for="day1-upload">Choose a Day 1 image</label>
+          <input class="visually-hidden" id="day1-upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" data-upload-kind="day1" aria-describedby="day1-upload-status media-note">
+          <p class="upload-status" id="day1-upload-status" role="status" aria-live="polite">No photo yet — that’s perfectly okay.</p>
+          <div class="image-frame day-one-preview" id="day1-preview-frame">
+            <div class="image-empty"><span aria-hidden="true">▧</span><span>Your Day 1 page will appear here</span></div>
+            <img id="day1-preview" alt="Your saved Day 1 handwriting page" hidden>
+          </div>
+          <button class="text-button remove-photo" id="remove-day1-photo" type="button" hidden>Remove Day 1 photo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section wrap" id="the-journey" aria-labelledby="map-title">
+      <div class="section-heading map-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> THE PATH IS YOURS</p>
+          <h2 id="map-title">Seven stops. <em>No rush.</em></h2>
+        </div>
+        <p class="section-intro">Pick any stop that feels useful today. There’s no lockstep order and no lost progress if life gets busy.</p>
+      </div>
+      <div class="map-board" role="group" aria-label="Choose one of seven handwriting lessons">
+        <svg class="map-trail map-trail-desktop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M8 74 C14 74 15 43 23 43 S31 68 37 68 S44 31 50 31 S58 58 64 58 S71 26 77 26 S85 46 92 46"></path>
+        </svg>
+        <svg class="map-trail map-trail-mobile" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 6 C50 11 26 12 26 19 S73 25 73 33 S35 39 35 47 S70 53 70 61 S26 67 26 75 S58 81 58 89 S50 94 50 96"></path>
+        </svg>
+        <button class="journey-stop" type="button" data-stop-id="1" aria-pressed="false" aria-label="Stop 1: Grip, posture and basic strokes">
+          <span class="stop-number">01</span><span class="stop-name">Grip, posture<br>+ basic strokes</span><span class="stop-complete" aria-hidden="true">✓</span>
+        </button>
+        <button class="journey-stop" type="button" data-stop-id="2" aria-pressed="false" aria-label="Stop 2: Lowercase grouped shapes">
+          <span class="stop-number">02</span><span class="stop-name">Lowercase<br>grouped shapes</span><span class="stop-complete" aria-hidden="true">✓</span>
+        </button>
+        <button class="journey-stop" type="button" data-stop-id="3" aria-pressed="false" aria-label="Stop 3: Capitals and numbers">
+          <span class="stop-number">03</span><span class="stop-name">Capitals<br>+ numbers</span><span class="stop-complete" aria-hidden="true">✓</span>
+        </button>
+        <button class="journey-stop" type="button" data-stop-id="4" aria-pressed="false" aria-label="Stop 4: Joins">
+          <span class="stop-number">04</span><span class="stop-name">Joins</span><span class="stop-complete" aria-hidden="true">✓</span>
+        </button>
+        <button class="journey-stop" type="button" data-stop-id="5" aria-pressed="false" aria-label="Stop 5: Words and spacing">
+          <span class="stop-number">05</span><span class="stop-name">Words<br>+ spacing</span><span class="stop-complete" aria-hidden="true">✓</span>
+        </button>
+        <button class="journey-stop" type="button" data-stop-id="6" aria-pressed="false" aria-label="Stop 6: Sentences and paragraphs">
+          <span class="stop-number">06</span><span class="stop-name">Sentences<br>+ paragraphs</span><span class="stop-complete" aria-hidden="true">✓</span>
+        </button>
+        <button class="journey-stop" type="button" data-stop-id="7" aria-pressed="false" aria-label="Stop 7: A real letter">
+          <span class="stop-number">07</span><span class="stop-name">A real letter</span><span class="stop-complete" aria-hidden="true">✓</span>
+        </button>
+      </div>
+      <p class="map-hint"><span aria-hidden="true">↖</span> Choose a stop to open its lesson. Revisit any stop whenever you like.</p>
+    </section>
+
+    <section class="lesson-section wrap" id="lesson" aria-labelledby="lesson-title">
+      <div class="lesson-shell">
+        <div class="lesson-topline">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR PRACTICE DESK</p>
+          <span class="lesson-step" id="lesson-step">STOP 01 / 07</span>
+        </div>
+        <div class="lesson-layout">
+          <div class="lesson-copy">
+            <h2 id="lesson-title">Grip, posture + basic strokes</h2>
+            <p class="lesson-overview" id="lesson-overview">Settle into a position that lets your hand move without strain. A relaxed grip and a few steady lines make a comfortable base for everything that follows.</p>
+            <p class="goal-tip" id="goal-tip"></p>
+            <div class="stroke-demo-card">
+              <div class="stroke-demo-heading">
+                <h3>Try one slow stroke</h3>
+                <button class="text-button" id="replay-stroke" type="button">Play again</button>
+              </div>
+              <p class="stroke-instruction" id="stroke-instruction">Move from your shoulder or forearm for a long, easy line.</p>
+              <svg class="stroke-demo" id="stroke-demo" viewBox="0 0 240 120" role="img" aria-label="An animated handwriting practice stroke">
+                <path id="stroke-demo-path" d="M24 83 C62 82 88 80 126 79 S184 78 216 76"></path>
+              </svg>
+            </div>
+            <div class="mistakes-block">
+              <h3>Common things to notice</h3>
+              <ul id="mistakes-list">
+                <li>Squeezing the pen until your fingers tire.</li>
+                <li>Leaning close or twisting your wrist to reach the line.</li>
+                <li>Rushing the first few strokes.</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="practice-side" aria-label="Practice and self-check">
+            <div class="self-check-card">
+              <p class="eyebrow">A KIND SELF-CHECK</p>
+              <h3>What do you notice?</h3>
+              <p>Tick anything that feels true today. This is your reflection, not automatic grading.</p>
+              <label class="check-row"><input type="checkbox" data-check="evenSize"><span class="fake-check" aria-hidden="true"></span><span>My letters feel an even size</span></label>
+              <label class="check-row"><input type="checkbox" data-check="slant"><span class="fake-check" aria-hidden="true"></span><span>My slant feels consistent</span></label>
+              <label class="check-row"><input type="checkbox" data-check="onLine"><span class="fake-check" aria-hidden="true"></span><span>My writing sits on the line</span></label>
+              <label class="check-row"><input type="checkbox" data-check="spacing"><span class="fake-check" aria-hidden="true"></span><span>My spacing feels comfortable</span></label>
+              <p class="self-check-note">No scores, camera analysis, or right answers — just your own observations.</p>
+            </div>
+            <div class="lesson-photo-card" id="lesson-photo-card">
+              <h3>Save a page from this stop</h3>
+              <p>Choose a photo of your practice to compare with your first page later.</p>
+              <label class="button button-outline upload-button" id="lesson-upload-label" for="lesson-photo-input-1">Choose a practice image</label>
+              <input class="visually-hidden" id="lesson-photo-input-1" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" data-upload-kind="lesson" data-stop-id="1" aria-describedby="lesson-photo-status media-note">
+              <p class="upload-status" id="lesson-photo-status" role="status" aria-live="polite">No photo saved for this stop.</p>
+            </div>
+            <button class="button button-primary practice-done" id="practice-done" type="button">I practised today <span aria-hidden="true">✓</span></button>
+            <p class="practice-feedback" id="practice-feedback" role="status" aria-live="polite"></p>
+          </aside>
+        </div>
+        <div class="print-row">
+          <div>
+            <h3>Your practice sheet</h3>
+            <p>Print this lesson’s focus and a few quiet lines to practise on.</p>
+          </div>
+          <button class="button button-yellow" id="print-sheet-button" type="button">Print this sheet <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="comparison-section wrap" aria-labelledby="comparison-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> NOTICE THE LITTLE THINGS</p>
+          <h2 id="comparison-title">Day 1, meet <em>today.</em></h2>
+        </div>
+        <p class="section-intro">Put your pages side by side when you feel like it. Growth can be quiet, and there’s no need to compare before you’re ready.</p>
+      </div>
+      <div class="comparison-grid">
+        <article class="comparison-card">
+          <div class="comparison-label"><span>DAY 1</span><span class="comparison-caption">Where you began</span></div>
+          <div class="image-frame comparison-frame">
+            <div class="image-empty"><span aria-hidden="true">▧</span><span>Add a Day 1 photo above to begin your comparison</span></div>
+            <img id="comparison-day1" alt="Your Day 1 handwriting page" hidden>
+          </div>
+        </article>
+        <article class="comparison-card today-comparison">
+          <div class="comparison-label"><span id="comparison-today-label">TODAY</span><span class="comparison-caption">Your latest saved page</span></div>
+          <div class="image-frame comparison-frame">
+            <div class="image-empty"><span aria-hidden="true">▧</span><span>Save a practice photo at any stop to see it here</span></div>
+            <img id="comparison-today" alt="Your latest handwriting practice page" hidden>
+          </div>
+        </article>
+      </div>
+      <p class="privacy-note comparison-privacy"><span class="privacy-lock" aria-hidden="true">⌑</span> Images are compressed in your browser and stored on this device when the optional backup store is available. They are never uploaded.</p>
+    </section>
+
+    <section class="print-only" id="print-sheet" aria-label="Printable handwriting practice sheet">
+      <p class="print-brand">INKBACK · YOUR JOURNEY</p>
+      <p class="print-stop" id="print-stop">STOP 01 / 07</p>
+      <h1 id="print-title">Grip, posture + basic strokes</h1>
+      <p id="print-overview">Settle into a position that lets your hand move without strain.</p>
+      <div class="print-focus"><strong>Today's focus</strong><span id="print-focus-text">A relaxed grip and a few steady lines.</span></div>
+      <p class="print-prompt">Go slowly. Leave room to breathe between each line.</p>
+      <div class="print-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="print-reflection">One thing I noticed: __________________________________________________________</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer journey-footer">
+    <p>Inkback · A little practice, a little progress.</p>
+    <a href="../write/">Ready to write? Start here ↗</a>
+  </footer>
+
+  <p class="visually-hidden" id="media-note">Images are processed in your browser. No image is sent over the network.</p>
+  <script src="../script.js"></script>
+  <script src="../backup.js"></script>
+  <script src="./journey.js"></script>
+</body>
+</html>

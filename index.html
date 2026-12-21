@@ -3,111 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F4EEDC">
-  <meta name="description" content="Type your words, see them in handwriting, write a letter, and practice at your own pace.">
-  <title>Inkback — Write like you used to</title>
+  <meta name="theme-color" content="#F5EEDC">
+  <meta name="description" content="Inkback helps you return to writing by hand with gentle practice, printable workbooks, handwriting pages, templates, and page scanning.">
+  <title>Inkback — Make room for your words</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@400;500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800;900&family=Gochi+Hand&family=Handlee&family=Homemade+Apple&family=Indie+Flower&family=Kalam:wght@300;400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Patrick+Hand&family=Reenie+Beanie&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700;800&family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Homemade+Apple&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Reenie+Beanie&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="landing.css">
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script defer src="script.js"></script>
+  <script defer src="backup.js"></script>
+  <script defer src="home.js"></script>
 </head>
 <body>
-  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  </svg>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
   <svg class="pen-route" id="pen-route" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="pen-trail" d="M760 230 C650 185 535 285 625 380 S865 425 790 515 C710 610 420 500 325 600 S390 805 555 740 C710 680 700 845 855 815"/></svg>
-  <div class="scroll-pen" id="scroll-pen" aria-hidden="true"><svg viewBox="0 0 180 40"><path d="M5 20 37 7h99l30 13-30 13H37L5 20Z" fill="#171512"/><path d="m5 20 32-7v14L5 20Z" fill="#F4B91F"/><path d="M48 20h68m-17-9v18m18-18v18" fill="none" stroke="#D9A111" stroke-width="3"/><path d="m136 7 30 13-30 13" fill="none" stroke="#080706" stroke-width="2"/></svg></div>
-
+  <div class="scroll-pen" id="scroll-pen" aria-hidden="true"><svg viewBox="0 0 180 40"><path d="M5 20 37 7h99l30 13-30 13H37L5 20Z" fill="#141210"/><path d="m5 20 32-7v14L5 20Z" fill="#F2B826"/><path d="M48 20h68m-17-9v18m18-18v18" fill="none" stroke="#D9A111" stroke-width="3"/><path d="m136 7 30 13-30 13" fill="none" stroke="#080706" stroke-width="2"/></svg></div>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="index.html" aria-label="Inkback home">Inkback<span>.</span></a>
       <div class="nav-links" id="nav-links">
-        <a href="studio.html" data-page="write">Write</a>
-        <a href="ocr.html" data-page="scan">Scan</a>
-        <a href="templates.html" data-page="templates">Templates</a>
+        <a href="index.html" data-page="home" aria-current="page">Home</a>
+        <a href="write/" data-page="write">Write</a>
+        <a href="journey/" data-page="journey">Journey</a>
+        <a href="workbooks/" data-page="workbooks">Workbooks</a>
+        <a href="templates/" data-page="templates">Templates</a>
+        <a href="scan/" data-page="scan">Scan</a>
       </div>
-      <a class="nav-cta" href="letter.html">Start writing <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a class="nav-cta" href="journey/">Start your journey <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </nav>
   </header>
-
   <main id="home">
-    <section class="hero home-hero section-shell" id="home-hero">
+    <section class="home-hero section-shell" id="home-hero" aria-labelledby="hero-title">
       <div class="hero-layout wrap">
         <div class="hero-copy" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-dot"></span> MAKE A LITTLE ROOM FOR YOUR WORDS</p>
-          <h1 id="hero-title">WRITE<br>LIKE YOU<br>USED TO.</h1>
-          <p class="hero-lede">Type your words and watch them turn into real-looking handwriting, ready to send or keep.</p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A SMALL PLACE TO BEGIN AGAIN</p>
+          <h1 id="hero-title">Come back to<br><em>your own hand.</em></h1>
+          <p class="hero-lede">A gentle corner of the internet for making room to write, one real page at a time.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="letter.html">Write a letter</a>
-            <a class="button button-yellow" href="ocr.html">Scan a photo <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="button button-primary" href="journey/">Start your journey <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="button button-outline" href="write/">Open the writing table</a>
           </div>
-          <ul class="hero-promises" aria-label="About Inkback"><li>No account needed</li><li>Your words stay on this device</li></ul>
-          <a class="hero-scroll" href="#why"><span>SCROLL A LITTLE</span><span class="hero-scroll-arrow" aria-hidden="true">↓</span></a>
+          <ul class="hero-promises" aria-label="About Inkback"><li>Free to use</li><li>No account needed</li><li>Your work stays on this device</li></ul>
+          <a class="hero-scroll" href="#try-it"><span>TAKE A LOOK AROUND</span><span class="hero-scroll-arrow" aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-art" aria-label="A handwritten letter on a golden writing mat" data-reveal>
+        <div class="hero-art" aria-label="A handwritten note on warm paper" data-reveal>
           <div class="hero-art-yellow" aria-hidden="true"></div>
           <article class="hero-note">
-            <p class="hero-note-greeting">Dear friend,</p>
-            <p class="hero-note-message">Remember passing<br>notes in class?<br>I kept every one.</p>
+            <p class="hero-note-greeting">Dear today,</p>
+            <p class="hero-note-message">I have a little<br>time for you.</p>
             <svg class="hero-script" viewBox="0 0 500 70" aria-hidden="true"><path d="M8 48 C100 35 178 25 265 34 S405 49 492 22"/></svg>
-            <p class="hero-note-sign">Write back soon.</p>
+            <p class="hero-note-sign">That is enough.</p>
           </article>
-          <svg class="hero-art-pen" viewBox="0 0 180 660" aria-hidden="true">
-            <path d="M90 20C112 20 128 38 128 68v322c0 27-10 48-38 65-28-17-38-38-38-65V68c0-30 16-48 38-48Z" fill="#171512" stroke="#080706" stroke-width="4"/>
-            <path d="M90 25v422" fill="none" stroke="#49443A" stroke-width="5"/>
-            <path d="M53 115h74v25H53z" fill="#F4B91F"/>
-            <path d="M53 378h74v18H53z" fill="#D9A111"/>
-            <path d="M52 432h76l-38 187Z" fill="#D6A62A" stroke="#171512" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M90 438v147" stroke="#171512" stroke-width="3"/>
-            <circle cx="90" cy="477" r="6" fill="#171512"/>
-            <path d="M86 619h8l-4 18Z" fill="#171512"/>
-          </svg>
-          <p class="hero-art-caption">A note worth keeping.</p>
+          <svg class="hero-art-pen" viewBox="0 0 180 660" aria-hidden="true"><path d="M90 20C112 20 128 38 128 68v322c0 27-10 48-38 65-28-17-38-38-38-65V68c0-30 16-48 38-48Z" fill="#141210" stroke="#080706" stroke-width="4"/><path d="M90 25v422" fill="none" stroke="#49443A" stroke-width="5"/><path d="M53 115h74v25H53z" fill="#F2B826"/><path d="M53 378h74v18H53z" fill="#D9A111"/><path d="M52 432h76l-38 187Z" fill="#D6A62A" stroke="#141210" stroke-width="4" stroke-linejoin="round"/><path d="M90 438v147" stroke="#141210" stroke-width="3"/><circle cx="90" cy="477" r="6" fill="#141210"/></svg>
+          <p class="hero-art-caption">The best part happens on paper.</p>
         </div>
       </div>
       <div class="hero-signature" id="hero-signature" aria-hidden="true"><span>I</span><span>N</span><span>K</span><span>B</span><span>A</span><span>C</span><span>K</span></div>
     </section>
-
+    <section class="home-demo section-space" id="try-it" aria-labelledby="demo-title">
+      <div class="wrap demo-layout">
+        <div class="demo-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A LITTLE LIVE PREVIEW</p>
+          <h2 id="demo-title">Type a thought.<br><em>See it find the page.</em></h2>
+          <p>Try a few words and see them in a handwriting-style typeface. It is a preview, not a substitute for your own hand.</p>
+          <label class="field-label" for="home-demo-input">YOUR WORDS</label>
+          <textarea id="home-demo-input" rows="3" maxlength="180" placeholder="A small hello, a thought to keep…">A quiet word can stay.</textarea>
+          <div class="demo-controls"><label for="home-demo-style" class="field-label">CHOOSE A STYLE</label><select id="home-demo-style"><option value="Caveat">Easygoing</option><option value="Dancing Script">Flowing</option><option value="Patrick Hand">Everyday</option><option value="Kalam">Hindi / Devanagari</option></select></div>
+          <p id="home-demo-status" class="demo-status" aria-live="polite">A small preview. The real writing happens on paper.</p>
+        </div>
+        <div class="demo-page-wrap" data-reveal>
+          <article class="demo-page" aria-label="Live handwriting preview">
+            <p class="demo-page-label"><span>INKBACK · YOUR WORDS</span><span>01</span></p>
+            <p id="home-demo-output" class="demo-page-copy" aria-live="polite">A quiet word can stay.</p>
+            <svg class="demo-page-doodle" viewBox="0 0 80 50" aria-hidden="true"><path d="M4 39c17-21 35-30 69-27M10 44c21-8 38-9 62-4"/></svg>
+            <p class="demo-page-sign">made slowly</p>
+          </article>
+          <span class="demo-sticker" aria-hidden="true">TRY<br>A LINE</span>
+        </div>
+      </div>
+    </section>
     <section class="why section-shell section-space" id="why">
       <div class="wrap">
         <div class="section-intro" data-reveal>
-          <div><p class="eyebrow">WHY WRITE BY HAND?</p><h2>Some things feel better<br><em>in your own words.</em></h2></div>
-          <p class="section-lede">A handwritten note does not need a big occasion. It only needs a thought you want to give a little time.</p>
+          <div><p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> WHY WRITE BY HAND?</p><h2>Some things feel better<br><em>in your own words.</em></h2></div>
+          <p class="section-lede">There is no perfect way to begin. Pick up a pen, find a comfortable pace, and let the page hold what matters to you.</p>
         </div>
         <div class="reason-list">
-          <article class="reason" data-reveal><span class="reason-index">01</span><h3>A thought gets room to <em>land.</em></h3><p>Writing by hand asks you to pause, choose a word, and let it stay a little longer.</p><span class="reason-mark" aria-hidden="true">—</span></article>
-          <article class="reason" data-reveal><span class="reason-index">02</span><h3>Your hand makes it <em>yours.</em></h3><p>The loops, the slant, the way you sign. Small details make an ordinary message personal.</p><span class="reason-mark" aria-hidden="true">♡</span></article>
-          <article class="reason" data-reveal><span class="reason-index">03</span><h3>A page can keep a <em>moment.</em></h3><p>Fold it into a book, leave it on a desk, or send it to someone who comes to mind.</p><span class="reason-mark" aria-hidden="true">✳</span></article>
+          <article class="reason" data-reveal><span class="reason-index">01</span><h3>Make a little <em>space.</em></h3><p>Writing by hand gives a thought somewhere to land, one word and one line at a time.</p><span class="reason-mark" aria-hidden="true">—</span></article>
+          <article class="reason" data-reveal><span class="reason-index">02</span><h3>Let your hand make it <em>yours.</em></h3><p>Your loops, your rhythm, your signature. A note can feel personal because it came from you.</p><span class="reason-mark" aria-hidden="true">♡</span></article>
+          <article class="reason" data-reveal><span class="reason-index">03</span><h3>Keep a thought <em>close.</em></h3><p>Fold the page into a book, leave it for someone, or save it for a day you want to remember.</p><span class="reason-mark" aria-hidden="true">✳</span></article>
         </div>
       </div>
     </section>
-
-    <section class="ways section-shell section-space" id="ways">
+    <section class="tools-section section-space" id="tools" aria-labelledby="tools-title">
       <div class="wrap">
-        <div class="section-intro" data-reveal><div><p class="eyebrow">A PLACE TO BEGIN</p><h2>Choose what feels<br><em>right for today.</em></h2></div><p class="section-lede">Start with a sentence, a letter, or a small practice. Each page is here when you need it.</p></div>
-        <div class="entry-list">
-          <a class="entry-card" href="studio.html" data-reveal><span class="entry-number">01</span><span class="entry-mark" aria-hidden="true">Aa</span><span class="entry-copy"><span class="entry-kicker">THE HANDWRITING STUDIO</span><span class="entry-title">See your words <em>in another hand.</em></span><span class="entry-description">Try a few writing styles on a ruled page, then save the one you like.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a>
-          <a class="entry-card" href="letter.html" data-reveal><span class="entry-number">02</span><span class="entry-mark entry-mark-script" aria-hidden="true">Dear you,</span><span class="entry-copy"><span class="entry-kicker">A LETTER, FROM YOU</span><span class="entry-title">Make space for <em>what you mean.</em></span><span class="entry-description">Write your own note, add a photo, and shape the paper around it.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a>
-          <a class="entry-card" href="practice.html" data-reveal><span class="entry-number">03</span><span class="entry-mark" aria-hidden="true">✎</span><span class="entry-copy"><span class="entry-kicker">THE HANDWRITING WORKSHOP</span><span class="entry-title">Practice one small thing <em>at a time.</em></span><span class="entry-description">Follow a short lesson, make a worksheet, and keep track of your own practice.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a>
+        <div class="section-intro" data-reveal>
+          <div><p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> FIVE WAYS TO BEGIN</p><h2 id="tools-title">Choose what feels<br><em>right for today.</em></h2></div>
+          <p class="section-lede">Explore a tool, take what you need, and bring it back to a real page whenever you are ready.</p>
         </div>
-        <a class="ways-tools-link" href="tools.html">Or browse the photo reader and post maker <span aria-hidden="true">→</span></a>
+        <div class="tool-grid">
+          <a class="tool-card tool-card-write" href="write/" data-reveal><span class="tool-index">01 / WRITE</span><span class="tool-icon" aria-hidden="true">Aa</span><h3>Put your words<br>on a page.</h3><p>Choose a handwriting style, paper, ink, and little details for a note of your own.</p><span class="tool-link">Open Write <span aria-hidden="true">↗</span></span></a>
+          <a class="tool-card tool-card-journey" href="journey/" data-reveal><span class="tool-index">02 / JOURNEY</span><span class="tool-icon tool-icon-script" aria-hidden="true">✎</span><h3>Practice at<br>your own pace.</h3><p>Follow seven friendly stops and keep track of the writing you do on paper.</p><span class="tool-link">Start a journey <span aria-hidden="true">↗</span></span></a>
+          <a class="tool-card tool-card-workbooks" href="workbooks/" data-reveal><span class="tool-index">03 / WORKBOOKS</span><span class="tool-icon" aria-hidden="true">▤</span><h3>Make room<br>to practice.</h3><p>Pick a printable workbook or build an A4 sheet from your own words.</p><span class="tool-link">Find a workbook <span aria-hidden="true">↗</span></span></a>
+          <a class="tool-card tool-card-templates" href="templates/" data-reveal><span class="tool-index">04 / TEMPLATES</span><span class="tool-icon" aria-hidden="true">✳</span><h3>Shape a thought<br>into a design.</h3><p>Start with a card, quote, study note, or post and make it feel like yours.</p><span class="tool-link">Browse templates <span aria-hidden="true">↗</span></span></a>
+          <a class="tool-card tool-card-scan" href="scan/" data-reveal><span class="tool-index">05 / SCAN</span><span class="tool-icon tool-icon-scan" aria-hidden="true">▧</span><h3>Bring a page<br>into the present.</h3><p>Read printed text from a photo, edit the words, or keep the cleaned image.</p><span class="tool-link">Open Scan <span aria-hidden="true">↗</span></span></a>
+        </div>
       </div>
     </section>
-
+    <section class="template-fan-section section-space" aria-labelledby="fan-title">
+      <div class="wrap template-fan-layout">
+        <div class="fan-copy" data-reveal><p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A FEW PAGES TO START WITH</p><h2 id="fan-title">A thought can take<br><em>many shapes.</em></h2><p>Make a little card, a note to someone, a study page, or a post to share. The words are still yours.</p><a class="button button-primary" href="templates/">Find your template <span aria-hidden="true">↗</span></a></div>
+        <div class="template-fan" aria-label="A fan of template previews" data-reveal>
+          <a class="fan-card fan-card-one" href="templates/#template-gallery"><span>LETTERS &amp; CARDS</span><strong>Thinking<br><em>of you.</em></strong><small>INKBACK · WITH CARE</small></a>
+          <a class="fan-card fan-card-two" href="templates/#template-gallery"><span>STUDY NOTES</span><strong>One thing<br>at a time.</strong><small>NOTES FOR TODAY</small></a>
+          <a class="fan-card fan-card-three" href="templates/#template-gallery"><span>A THOUGHT TO KEEP</span><strong>Take the<br><em>slow way</em><br>home.</strong><small>MADE SLOWLY</small></a>
+        </div>
+      </div>
+    </section>
     <section class="home-close section-shell" data-reveal>
       <div class="wrap home-close-inner">
-        <p class="eyebrow">WHEN YOU'RE READY</p>
-        <h2>No perfect words needed.<br><em>Just a place to begin.</em></h2>
-        <div class="hero-actions"><a class="button button-primary" href="studio.html">Open the handwriting studio <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="button button-yellow" href="practice.html">Try a workshop lesson</a></div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> WHEN YOU ARE READY</p>
+        <h2>No perfect words needed.<br><em>Just a page, and you.</em></h2>
+        <div class="hero-actions"><a class="button button-primary" href="journey/">Start your journey <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="button button-yellow" href="workbooks/">Print a practice page</a></div>
       </div>
     </section>
   </main>
-  <footer class="footer wrap"><a class="brand" href="index.html">Inkback<span>.</span></a><p>Your words and photos stay on this device.</p><a href="#home">Back to top ↑</a></footer>
+  <footer class="footer wrap home-footer"><a class="brand" href="index.html">Inkback<span>.</span></a><p>Free, browser-based tools for getting back to the page.</p><nav aria-label="Footer navigation"><a href="journey/">Journey</a><a href="write/">Write</a><a href="scan/">Scan</a></nav><a href="#home">Back to top ↑</a></footer>
 </body>
 </html>
