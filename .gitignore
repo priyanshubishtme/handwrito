@@ -1,0 +1,31 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and workspace settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local configuration and secrets (the current static site needs none)
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated build/test output
+node_modules/
+dist/
+build/
+coverage/
+.nyc_output/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Inkback backups can contain private writing, notes, and photos
+inkback-backup-*.json
