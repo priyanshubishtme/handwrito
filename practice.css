@@ -8,7 +8,7 @@
 .course-switcher { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
 .course-option { display: grid; grid-template-columns: 33px 1fr; align-items: start; gap: 11px; min-height: 88px; padding: 18px 13px; border: 0; border-right: 1px solid var(--line); background: transparent; text-align: left; transition: background .2s, color .2s; }
 .course-option:last-child { border-right: 0; }
-.course-option:hover, .course-option.is-active { color: var(--accent); background: var(--paper); }
+.course-option:hover, .course-option.is-active { color: var(--accent-dark); background: var(--paper); }
 .course-option-number { color: var(--muted); font-size: 10px; letter-spacing: .1em; }
 .course-option strong, .course-option small { display: block; }
 .course-option strong { font: 400 22px/1.2 var(--serif); }
@@ -37,7 +37,7 @@
 .tips-heading h2 { max-width: 620px; }
 .tips-list { border-top: 1px solid var(--line); }
 .tip-row { display: grid; grid-template-columns: 55px minmax(0, 1fr); gap: 17px; padding: 19px 0; border-bottom: 1px solid var(--line); }
-.tip-number { padding-top: 4px; color: var(--accent); font-size: 10px; }
+.tip-number { padding-top: 4px; color: var(--accent-dark); font-size: 10px; }
 .tip-row h3 { margin: 0 0 4px; font-size: 21px; }
 .tip-row p { max-width: 690px; margin: 0; color: var(--ink-soft); font-size: 11px; line-height: 1.8; }
 .research-note { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px 12px; margin-top: 26px; padding: 18px 0; border-block: 1px solid var(--line); }
@@ -45,7 +45,7 @@
 .research-note p { max-width: 850px; margin: 0; color: var(--ink-soft); font-size: 10px; line-height: 1.8; }
 .research-note p strong { color: var(--ink); }
 .research-note div { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-.research-note a { color: var(--accent); font-size: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.research-note a { color: var(--accent-dark); font-size: 10px; text-decoration: underline; text-underline-offset: 3px; }
 .worksheet-builder { padding-top: 65px; border-top: 1px solid var(--line); }
 .worksheet-builder-heading { margin-bottom: 32px; }
 .practice-workspace { display: grid; grid-template-columns: minmax(265px, .78fr) minmax(0, 1.22fr); align-items: start; gap: clamp(28px, 5vw, 58px); }

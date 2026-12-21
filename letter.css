@@ -6,21 +6,21 @@
 .letter-count { align-self: flex-end; margin: 5px 0 2px; font-size: 10px; }
 .editor-fields-two, .letter-style-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .editor-preview { min-height: 570px; padding: 22px 25px; background-color: var(--paper); transition: background-color .2s; }
-.paper-tone-cream { background-color: #F4EFE5; }
-.paper-tone-sage { background-color: #EDF1E9; }
+.paper-tone-cream { background-color: #F4EEDC; }
+.paper-tone-sage { background-color: #F4B91F; }
 .editor-preview.paper-lines-plain { background-image: none; }
 .editor-preview.paper-lines-grid { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M0 21.5H22M21.5 0V22' stroke='%232C4A8F' stroke-opacity='.11'/%3E%3C/svg%3E"); }
 .letter-align-center .letter-copy { text-align: center; }
 .paper-tone-picker { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .paper-tone-picker .field-label { flex: 0 0 100%; margin: 15px 0 2px; }
 .paper-tone-picker label { position: relative; display: grid; flex: 1; justify-items: center; gap: 5px; min-width: 55px; padding: 7px 4px; border: 1px solid var(--line); color: var(--ink-soft); font-size: 9px; cursor: pointer; }
-.paper-tone-picker label:has(input:checked) { border-color: var(--accent); color: var(--accent); }
-.paper-tone-picker label:focus-within { outline: 2px solid rgba(44,74,143,.4); outline-offset: 2px; }
+.paper-tone-picker label:has(input:checked) { border-color: var(--accent-dark); color: var(--accent-dark); }
+.paper-tone-picker label:focus-within { outline: 2px solid rgb(244 185 31 / 70%); outline-offset: 2px; }
 .paper-tone-picker input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .tone-swatch { width: 19px; height: 19px; border: 1px solid var(--line); }
-.tone-warm { background: #FAF8F2; }
-.tone-cream { background: #F4EFE5; }
-.tone-sage { background: #EDF1E9; }
+.tone-warm { background: #FFFEF8; }
+.tone-cream { background: #F4EEDC; }
+.tone-sage { background: #F4B91F; }
 .letter-page-options { margin-top: 2px; }
 .letter-copy { max-width: 510px; min-height: 390px; margin: 18px auto 0; color: var(--ink); font: 31px/1.4 var(--hand); white-space: pre-wrap; overflow-wrap: anywhere; }
 .letter-copy.everyday { font: 29px/1.5 var(--everyday); }

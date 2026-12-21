@@ -13,10 +13,13 @@ const photoInput = document.querySelector('#template-photo');
 const removePhotoButton = document.querySelector('#remove-template-photo');
 const status = document.querySelector('#template-status');
 const downloadButton = document.querySelector('#download-template');
+const presetButtons = [...document.querySelectorAll('.template-preset')];
+const handChoices = [...document.querySelectorAll('.template-hand-choice')];
+const showcaseText = document.querySelector('#template-showcase-text');
 
 const dimensions = { square: [1080, 1080], portrait: [1080, 1350], story: [1080, 1920] };
 const headings = { quote: 'A THOUGHT TO KEEP', letter: 'A LETTER, FROM YOU', photo: 'A DAY TO REMEMBER', announcement: 'A LITTLE ANNOUNCEMENT' };
-const paperTones = { warm: '#FAF8F2', cream: '#F4EFE5', sage: '#EDF1E9' };
+const paperTones = { quote: '#FFFEF8', letter: '#F4B91F', photo: '#171512', announcement: '#FFFEF8' };
 const supportedTypes = ['image/jpeg', 'image/png', 'image/webp'];
 let photo = null;
 let photoUrl = '';
@@ -73,14 +76,21 @@ async function waitForFont(font, text) {
   await document.fonts.ready;
   if (!faces.length) throw new Error(`The ${font} font did not load. Check your connection, then try again.`);
 }
-function drawFrame(width, height) {
-  context.fillStyle = paperTones.warm;
+function drawFrame(width, height, type) {
+  context.fillStyle = paperTones[type] || paperTones.quote;
   context.fillRect(0, 0, width, height);
-  context.strokeStyle = 'rgba(20,28,43,.2)';
+  context.strokeStyle = type === 'photo' ? 'rgba(255,254,248,.42)' : 'rgba(23,21,18,.2)';
   context.lineWidth = 2;
-  context.strokeRect(38, 38, width - 76, height - 76);
+  context.beginPath();
+  context.moveTo(38, 38);
+  context.lineTo(width - 90, 38);
+  context.lineTo(width - 38, 90);
+  context.lineTo(width - 38, height - 38);
+  context.lineTo(38, height - 38);
+  context.closePath();
+  context.stroke();
 }
-function drawTemplatePhoto(width, height) {
+function drawTemplatePhoto(width, height, type) {
   const x = width * .14;
   const y = height * .21;
   const photoWidth = width * .72;
@@ -91,14 +101,14 @@ function drawTemplatePhoto(width, height) {
     const cropHeight = photoHeight / scale;
     context.drawImage(photo, (photo.width - cropWidth) / 2, (photo.height - cropHeight) / 2, cropWidth, cropHeight, x, y, photoWidth, photoHeight);
   } else {
-    context.fillStyle = '#E5DED0';
+    context.fillStyle = type === 'photo' ? '#34312B' : '#EFE7D2';
     context.fillRect(x, y, photoWidth, photoHeight);
-    context.fillStyle = '#767E8C';
-    context.font = '22px "Courier Prime"';
+    context.fillStyle = type === 'photo' ? '#F4B91F' : '#47433B';
+    context.font = '22px "DM Sans"';
     context.textAlign = 'center';
     context.fillText('YOUR PHOTO GOES HERE', width / 2, y + photoHeight / 2);
   }
-  context.strokeStyle = 'rgba(20,28,43,.2)';
+  context.strokeStyle = type === 'photo' ? 'rgba(255,254,248,.35)' : 'rgba(23,21,18,.2)';
   context.lineWidth = 2;
   context.strokeRect(x, y, photoWidth, photoHeight);
 }
@@ -112,18 +122,20 @@ async function drawTemplate() {
   const scale = Number(scaleInput.value) / 100;
   const [width, height] = dimensions[sizeInput.value] || dimensions.square;
   status.textContent = 'Preparing your preview…';
-  await Promise.all([waitForFont(font, words), waitForFont('Courier Prime', headings[type])]);
+  await Promise.all([waitForFont(font, words), waitForFont('DM Sans', headings[type])]);
   if (version !== renderNumber) return false;
 
   canvas.width = width;
   canvas.height = height;
-  drawFrame(width, height);
+  drawFrame(width, height, type);
+  const onDark = type === 'photo';
+  const foreground = onDark ? '#FFFEF8' : '#171512';
   context.textAlign = 'center';
   context.textBaseline = 'middle';
-  context.fillStyle = '#4A5364';
-  context.font = '22px "Courier Prime"';
+  context.fillStyle = foreground;
+  context.font = '22px "DM Sans"';
   context.fillText(headings[type], width / 2, height * .12, width * .75);
-  context.strokeStyle = '#2C4A8F';
+  context.strokeStyle = '#F4B91F';
   context.lineWidth = 2;
   context.beginPath();
   context.moveTo(width * .43, height * .17);
@@ -135,21 +147,21 @@ async function drawTemplate() {
   let fontSize = Math.round(width * .085 * scale);
   let availableHeight = height * .4;
   if (type === 'photo') {
-    drawTemplatePhoto(width, height);
+    drawTemplatePhoto(width, height, type);
     textCenter = height * .72;
     maxWidth = width * .68;
     fontSize = Math.round(width * .07 * scale);
     availableHeight = height * .18;
   } else if (type === 'letter') {
     context.textAlign = 'left';
-    context.fillStyle = '#2C4A8F';
+    context.fillStyle = '#203B7A';
     context.font = `48px "${font}"`;
     context.fillText('Dear you,', width * .16, height * .26);
     textCenter = height * .5;
     maxWidth = width * .66;
   } else if (type === 'announcement') {
-    context.fillStyle = '#2C4A8F';
-    context.font = '22px "Courier Prime"';
+    context.fillStyle = foreground;
+    context.font = '22px "DM Sans"';
     context.textAlign = 'center';
     context.fillText('PLEASE MAKE A NOTE', width / 2, height * .3);
     textCenter = height * .54;
@@ -173,12 +185,12 @@ async function drawTemplate() {
     while (finalLine && context.measureText(`${finalLine}…`).width > maxWidth) finalLine = finalLine.slice(0, -1);
     lines[maxLines - 1] = `${finalLine}…`;
   }
-  context.fillStyle = '#141C2B';
+  context.fillStyle = foreground;
   context.font = `${fontSize}px "${font}"`;
   const firstY = textCenter - ((lines.length - 1) * lineHeight) / 2;
   lines.forEach((line, index) => context.fillText(line, anchor, firstY + index * lineHeight, maxWidth));
-  context.fillStyle = '#767E8C';
-  context.font = '18px "Courier Prime"';
+  context.fillStyle = foreground;
+  context.font = '18px "DM Sans"';
   context.textAlign = 'center';
   context.fillText('INKBACK · MADE SLOWLY', width / 2, height * .92);
   status.textContent = `${width} × ${height} preview · ready to download`;
@@ -192,6 +204,37 @@ function scheduleDraw() {
 [typeInput, textInput, sizeInput, fontInput, alignInput].forEach(input => input.addEventListener(input === textInput ? 'input' : 'change', scheduleDraw));
 scaleInput.addEventListener('input', () => { updateScaleLabel(); scheduleDraw(); });
 fontInput.addEventListener('change', updateFontSample);
+
+function syncPresetSelection(type) {
+  presetButtons.forEach(button => {
+    const active = button.dataset.templateType === type;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+function syncHandSelection(font) {
+  handChoices.forEach(button => {
+    const active = button.dataset.font === font;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  showcaseText.style.fontFamily = `"${font}", cursive`;
+}
+presetButtons.forEach(button => button.addEventListener('click', () => {
+  typeInput.value = button.dataset.templateType;
+  syncPresetSelection(typeInput.value);
+  typeInput.dispatchEvent(new Event('change', { bubbles: true }));
+  document.querySelector('#template-workspace').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}));
+typeInput.addEventListener('change', () => syncPresetSelection(typeInput.value));
+handChoices.forEach(button => button.addEventListener('click', () => {
+  fontInput.value = button.dataset.font;
+  syncHandSelection(fontInput.value);
+  fontInput.dispatchEvent(new Event('change', { bubbles: true }));
+}));
+fontInput.addEventListener('change', () => syncHandSelection(fontInput.value));
+syncPresetSelection(typeInput.value);
+syncHandSelection(fontInput.value);
 
 photoInput.addEventListener('change', event => {
   const file = event.target.files[0];
@@ -253,7 +296,7 @@ downloadButton.addEventListener('click', async () => {
   try {
     window.clearTimeout(renderTimer);
     const font = fontInput.value;
-    await Promise.all([waitForFont(font, textInput.value), waitForFont('Courier Prime', headings[typeInput.value])]);
+    await Promise.all([waitForFont(font, textInput.value), waitForFont('DM Sans', headings[typeInput.value])]);
     await drawTemplate();
     const link = document.createElement('a');
     link.download = `inkback-${typeInput.value}-${sizeInput.value}.png`;

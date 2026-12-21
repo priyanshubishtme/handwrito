@@ -23,7 +23,7 @@ const fontFamilies = {
   architects: 'Architects Daughter', gochi: 'Gochi Hand', handlee: 'Handlee', hurried: 'Reenie Beanie',
   shadows: 'Shadows Into Light', cursive: 'Homemade Apple', hindi: 'Kalam'
 };
-const paperTones = { warm: '#FAF8F2', cream: '#F4EFE5', sage: '#EDF1E9' };
+const paperTones = { warm: '#FFFEF8', cream: '#F4EEDC', sage: '#F4B91F' };
 const maxPhotoSize = 15 * 1024 * 1024;
 let letterImage = null;
 let photoUrl = '';
@@ -199,7 +199,7 @@ function makeLetterCanvas() {
   context.fillStyle = paperTones[selectedTone()] || paperTones.warm;
   context.fillRect(0, 0, canvas.width, canvas.height);
   if (rulingInput.value !== 'plain') {
-    context.strokeStyle = 'rgba(44,74,143,.16)';
+    context.strokeStyle = 'rgba(32,59,122,.18)';
     context.lineWidth = 1;
     if (rulingInput.value === 'grid') {
       for (let x = 50; x < canvas.width; x += 42) {
@@ -214,8 +214,8 @@ function makeLetterCanvas() {
       }
     }
   }
-  context.fillStyle = '#767E8C';
-  context.font = '22px "Courier Prime"';
+  context.fillStyle = '#777164';
+  context.font = '22px "DM Sans"';
   context.fillText('A LETTER, FROM YOU', 88, 90);
   context.textAlign = 'right';
   context.fillText(formatDate(dateInput.value), 992, 90);
@@ -241,7 +241,7 @@ function makeLetterCanvas() {
     if (lines.length * fontSize * 1.4 < canvas.height - startY - 120) break;
     fontSize -= 2;
   }
-  context.fillStyle = '#141C2B';
+  context.fillStyle = '#171512';
   context.font = `${fontSize}px "${font}"`;
   const alignment = alignmentInput.value;
   context.textAlign = alignment;
@@ -256,8 +256,8 @@ function makeLetterCanvas() {
     context.drawImage(letterImage, 88, Math.max(startY, photoY), photoSize.width, photoSize.height);
   }
   context.textAlign = 'left';
-  context.fillStyle = '#767E8C';
-  context.font = '18px "Courier Prime"';
+  context.fillStyle = '#777164';
+  context.font = '18px "DM Sans"';
   context.fillText('MADE SLOWLY WITH INKBACK', 88, canvas.height - 60);
   return canvas;
 }
@@ -270,7 +270,7 @@ downloadButton.addEventListener('click', async () => {
   try {
     const font = fontFamilies[fontInput.value] || fontFamilies.neat;
     await waitForFont(font, `${greeting.value} ${body.value} ${signoff.value} ${sender.value}`);
-    await waitForFont('Courier Prime', formatDate(dateInput.value));
+    await waitForFont('DM Sans', formatDate(dateInput.value));
     const link = document.createElement('a');
     link.download = 'inkback-letter.png';
     link.href = makeLetterCanvas().toDataURL('image/png');

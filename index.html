@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#EFE9DD">
-  <meta name="description" content="A quiet place to find your handwriting, write a letter, and practice at your own pace.">
-  <title>Inkback — A slower way to say what you mean</title>
+  <meta name="theme-color" content="#F4EEDC">
+  <meta name="description" content="Type your words, see them in handwriting, write a letter, and practice at your own pace.">
+  <title>Inkback — Write like you used to</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@400;500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Gochi+Hand&family=Handlee&family=Homemade+Apple&family=Indie+Flower&family=Kalam:wght@300;400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Patrick+Hand&family=Reenie+Beanie&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@400;500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800;900&family=Gochi+Hand&family=Handlee&family=Homemade+Apple&family=Indie+Flower&family=Kalam:wght@300;400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Patrick+Hand&family=Reenie+Beanie&family=Shadows+Into+Light&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="landing.css">
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -19,52 +19,56 @@
 <body>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-flower" viewBox="0 0 80 100"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 46c0 19-2 34-1 48m0-32c-13-13-26-8-28 2 10 5 20 4 28-2m0 16c12-12 23-12 29-5-6 9-17 12-29 5"/><path d="M37 36c-15 1-18-12-7-15-5-12 8-18 12-6 8-11 19-3 13 7 13 5 7 19-5 15 0 14-14 15-17 2-11 7-22-3-9-10Z"/><circle cx="40" cy="34" r="2"/></g></symbol>
   </svg>
   <svg class="pen-route" id="pen-route" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="pen-trail" d="M760 230 C650 185 535 285 625 380 S865 425 790 515 C710 610 420 500 325 600 S390 805 555 740 C710 680 700 845 855 815"/></svg>
-  <div class="scroll-pen" id="scroll-pen" aria-hidden="true"><svg viewBox="0 0 164 36"><path d="M12 18 40 6h91l21 12-21 12H40L12 18Z"/><path d="m12 18 28-4v8l-28-4Z"/><path d="M50 18h72m-16-8v16m16-16v16"/><path d="m132 6 20 12-20 12"/></svg></div>
+  <div class="scroll-pen" id="scroll-pen" aria-hidden="true"><svg viewBox="0 0 180 40"><path d="M5 20 37 7h99l30 13-30 13H37L5 20Z" fill="#171512"/><path d="m5 20 32-7v14L5 20Z" fill="#F4B91F"/><path d="M48 20h68m-17-9v18m18-18v18" fill="none" stroke="#D9A111" stroke-width="3"/><path d="m136 7 30 13-30 13" fill="none" stroke="#080706" stroke-width="2"/></svg></div>
 
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="index.html" aria-label="Inkback home">Inkback<span>.</span></a>
       <div class="nav-links" id="nav-links">
-        <a href="#why" data-page="home">Why write</a>
-        <a href="studio.html" data-page="studio">Studio</a>
-        <a href="letter.html" data-page="letter">Letters</a>
-        <a href="tools.html" data-page="tools">Tools</a>
+        <a href="studio.html" data-page="write">Write</a>
+        <a href="ocr.html" data-page="scan">Scan</a>
+        <a href="templates.html" data-page="templates">Templates</a>
       </div>
-      <a class="nav-cta" href="studio.html">Find your hand <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a class="nav-cta" href="letter.html">Start writing <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </nav>
   </header>
 
   <main id="home">
     <section class="hero home-hero section-shell" id="home-hero">
-      <div class="hero-topline wrap"><p class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE SPACE TO SLOW DOWN</p><span class="hero-edition">A PLACE FOR YOUR WORDS <span>—</span> 01</span></div>
       <div class="hero-layout wrap">
         <div class="hero-copy" data-reveal>
-          <h1 id="hero-title">A slower way<br>to say what <em>you mean.</em></h1>
-          <p class="hero-lede">Some words ask for more than a quick tap. Find a hand that feels like yours, write a letter, or take a little time to practice.</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> MAKE A LITTLE ROOM FOR YOUR WORDS</p>
+          <h1 id="hero-title">WRITE<br>LIKE YOU<br>USED TO.</h1>
+          <p class="hero-lede">Type your words and watch them turn into real-looking handwriting, ready to send or keep.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="studio.html">Find your handwriting <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
-            <a class="button button-quiet" href="letter.html">Write a letter</a>
+            <a class="button button-primary" href="letter.html">Write a letter</a>
+            <a class="button button-yellow" href="ocr.html">Scan a photo <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           </div>
-          <ul class="hero-promises" aria-label="About Inkback"><li>Made for your words</li><li>No account needed</li><li>Private in this browser</li></ul>
+          <ul class="hero-promises" aria-label="About Inkback"><li>No account needed</li><li>Your words stay on this device</li></ul>
           <a class="hero-scroll" href="#why"><span>SCROLL A LITTLE</span><span class="hero-scroll-arrow" aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-art" aria-label="A handwritten note on a sheet of paper" data-reveal>
-          <div class="paper-shadow paper-shadow-back" aria-hidden="true"></div>
-          <div class="paper-shadow paper-shadow-front" aria-hidden="true"></div>
+        <div class="hero-art" aria-label="A handwritten letter on a golden writing mat" data-reveal>
+          <div class="hero-art-yellow" aria-hidden="true"></div>
           <article class="hero-note">
-            <div class="note-top"><span>A NOTE, UNHURRIED</span><span>NO. 01</span></div>
-            <p class="hero-note-greeting">Dear you,</p>
-            <p class="hero-note-message">I hope the day<br>leaves room for<br>something lovely.</p>
-            <svg class="hero-flower" aria-hidden="true"><use href="#icon-flower"/></svg>
-            <svg class="hero-script" viewBox="0 0 320 90" role="img" aria-label="Hello, drawn in one continuous line"><path d="M8 71 C15 55 25 25 34 20 C43 15 33 50 29 66 C38 54 46 42 53 43 C62 44 49 64 55 67 C63 71 77 45 83 44 C90 42 84 61 88 66 C93 72 104 65 107 59 C116 48 129 45 137 51 C145 57 137 68 127 66 C116 64 122 52 132 48 C145 43 149 63 157 67 C165 70 173 55 181 45 C188 36 194 23 200 25 C206 27 194 61 191 68 C201 54 212 45 219 47 C227 48 216 64 222 67 C230 71 239 56 245 49 C251 42 260 39 266 43 C273 47 264 56 256 56 C248 56 251 48 259 45 C271 40 279 54 287 58 C295 62 302 52 311 44"/></svg>
-            <p class="hero-note-sign">— with care</p>
+            <p class="hero-note-greeting">Dear friend,</p>
+            <p class="hero-note-message">Remember passing<br>notes in class?<br>I kept every one.</p>
+            <svg class="hero-script" viewBox="0 0 500 70" aria-hidden="true"><path d="M8 48 C100 35 178 25 265 34 S405 49 492 22"/></svg>
+            <p class="hero-note-sign">Write back soon.</p>
           </article>
-          <div class="hero-sticker" aria-hidden="true">A NOTE<br>TO KEEP</div>
-          <p class="hero-art-caption">A thought, in your own hand.</p>
+          <svg class="hero-art-pen" viewBox="0 0 180 660" aria-hidden="true">
+            <path d="M90 20C112 20 128 38 128 68v322c0 27-10 48-38 65-28-17-38-38-38-65V68c0-30 16-48 38-48Z" fill="#171512" stroke="#080706" stroke-width="4"/>
+            <path d="M90 25v422" fill="none" stroke="#49443A" stroke-width="5"/>
+            <path d="M53 115h74v25H53z" fill="#F4B91F"/>
+            <path d="M53 378h74v18H53z" fill="#D9A111"/>
+            <path d="M52 432h76l-38 187Z" fill="#D6A62A" stroke="#171512" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M90 438v147" stroke="#171512" stroke-width="3"/>
+            <circle cx="90" cy="477" r="6" fill="#171512"/>
+            <path d="M86 619h8l-4 18Z" fill="#171512"/>
+          </svg>
+          <p class="hero-art-caption">A note worth keeping.</p>
         </div>
       </div>
       <div class="hero-signature" id="hero-signature" aria-hidden="true"><span>I</span><span>N</span><span>K</span><span>B</span><span>A</span><span>C</span><span>K</span></div>
@@ -100,11 +104,10 @@
       <div class="wrap home-close-inner">
         <p class="eyebrow">WHEN YOU'RE READY</p>
         <h2>No perfect words needed.<br><em>Just a place to begin.</em></h2>
-        <div class="hero-actions"><a class="button button-primary" href="studio.html">Open the handwriting studio <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="button button-quiet" href="practice.html">Try a workshop lesson</a></div>
+        <div class="hero-actions"><a class="button button-primary" href="studio.html">Open the handwriting studio <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="button button-yellow" href="practice.html">Try a workshop lesson</a></div>
       </div>
     </section>
   </main>
-
   <footer class="footer wrap"><a class="brand" href="index.html">Inkback<span>.</span></a><p>Your words and photos stay on this device.</p><a href="#home">Back to top ↑</a></footer>
 </body>
 </html>

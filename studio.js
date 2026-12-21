@@ -138,7 +138,7 @@ function drawCanvasDoodle(context, text) {
   context.save();
   context.translate(840, 1375);
   context.scale(scale, scale);
-  context.strokeStyle = '#2C4A8F';
+  context.strokeStyle = '#203B7A';
   context.lineWidth = 1.8;
   context.lineCap = 'round';
   context.lineJoin = 'round';
@@ -155,15 +155,15 @@ function makeStudioCanvas() {
   canvas.width = 1080;
   canvas.height = 1920;
   const context = canvas.getContext('2d');
-  context.fillStyle = '#FAF8F2';
+  context.fillStyle = '#FFFEF8';
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.strokeStyle = 'rgba(44,74,143,.15)';
+  context.strokeStyle = 'rgba(32,59,122,.18)';
   context.lineWidth = 1;
   for (let y = 174; y < canvas.height; y += 76) {
     context.beginPath(); context.moveTo(0, y); context.lineTo(canvas.width, y); context.stroke();
   }
-  context.fillStyle = '#767E8C';
-  context.font = '20px "Courier Prime"';
+  context.fillStyle = '#777164';
+  context.font = '20px "DM Sans"';
   context.fillText('A PAGE OF YOUR OWN', 80, 88);
   context.textAlign = 'right';
   context.fillText('INKBACK', 1000, 88);
@@ -172,7 +172,7 @@ function makeStudioCanvas() {
   const font = fontFamilies[selectedStyle] || fontFamilies.neat;
   const fontSize = { cursive: 31, everyday: 45, hurried: 52, hindi: 43, architects: 42, shadows: 43 }[selectedStyle] || 48;
   context.font = `${fontSize}px "${font}"`;
-  context.fillStyle = '#141C2B';
+  context.fillStyle = '#171512';
   context.textBaseline = 'alphabetic';
   const lines = wrapCanvasText(context, studioInput.value, 920);
   let y = 240;
@@ -192,7 +192,7 @@ function makeStudioCanvas() {
     y += lineHeight;
   });
   drawCanvasDoodle(context, studioInput.value);
-  context.fillStyle = '#2C4A8F';
+  context.fillStyle = '#203B7A';
   context.font = '24px "Caveat"';
   context.textAlign = 'right';
   context.fillText('— inkback', 1000, 1830);
@@ -208,7 +208,7 @@ downloadButton.addEventListener('click', async () => {
   try {
     const font = fontFamilies[selectedStyle] || fontFamilies.neat;
     const faces = await document.fonts.load(`48px "${font}"`, studioInput.value);
-    await Promise.all([document.fonts.ready, document.fonts.load('20px "Courier Prime"', 'A PAGE OF YOUR OWN')]);
+    await Promise.all([document.fonts.ready, document.fonts.load('20px "DM Sans"', 'A PAGE OF YOUR OWN')]);
     if (!faces.length) throw new Error(`The ${font} font did not load. Check your internet connection and try again.`);
     const link = document.createElement('a');
     link.download = 'inkback-handwriting.png';

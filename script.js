@@ -5,7 +5,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 document.documentElement.classList.add('js-ready');
 
 const currentPage = location.pathname.split('/').pop() || 'index.html';
-const pageNames = { 'index.html': 'home', 'studio.html': 'studio', 'letter.html': 'letter', 'practice.html': 'tools', 'tools.html': 'tools', 'ocr.html': 'tools', 'templates.html': 'tools' };
+const pageNames = { 'studio.html': 'write', 'ocr.html': 'scan', 'templates.html': 'templates' };
 $$('.nav-links a[data-page]').forEach(link => {
   if (link.dataset.page === pageNames[currentPage]) link.setAttribute('aria-current', 'page');
 });
@@ -28,7 +28,7 @@ if (nav && menuToggle) {
 
 function setupReveals() {
   const reveals = $$('[data-reveal]');
-  const paths = $$('.hero-script path, .drawn-word path');
+  const paths = $$('.hero-script path, .drawn-word path, .template-script-card path');
   if (reducedMotion) {
     reveals.forEach(element => element.classList.add('is-visible'));
     paths.forEach(path => { path.style.strokeDashoffset = '0'; });
@@ -53,7 +53,7 @@ function setupReveals() {
       gsap.to(path, {
         strokeDashoffset: 0,
         duration: 2,
-        delay: path.closest('.hero-note') ? .3 : 0,
+        delay: path.closest('.hero-note, .template-script-card') ? .3 : 0,
         ease: 'none',
         scrollTrigger: { trigger: path, start: 'top 82%', once: true }
       });
@@ -131,7 +131,7 @@ function setupLandingMotion() {
     const angle = Math.atan2(dy, dx) * 180 / Math.PI;
     const x = (point.x / 1000) * window.innerWidth;
     const y = (point.y / 1000) * window.innerHeight;
-    const fade = progress > .88 ? Math.max(0, 1 - (progress - .88) / .12) : 1;
+    const fade = progress < .012 ? 0 : progress > .88 ? Math.max(0, 1 - (progress - .88) / .12) : 1;
     const scale = .88 + .15 * Math.sin(progress * Math.PI);
     // The nib is at the left end of the SVG pen; anchor it to the drawn route.
     pen.style.opacity = String(fade);
