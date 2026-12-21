@@ -16,7 +16,7 @@
 .scan-page { overflow: clip; }
 .scan-intro { padding-top: clamp(62px, 8vw, 108px); padding-bottom: clamp(52px, 7vw, 90px); }
 .scan-intro .eyebrow { color: var(--scan-blue); }
-.scan-intro h1 { max-width: 820px; margin: 21px 0 18px; font-size: clamp(58px, 8vw, 104px); line-height: .88; letter-spacing: -.075em; }
+.scan-intro h1 { max-width: 820px; margin: 21px 0 18px; font-size: clamp(58px, 8vw, 104px); line-height: .88; letter-spacing: -.035em; }
 .scan-intro h1 em { color: var(--scan-blue); font-style: normal; }
 .intro-copy { max-width: 600px; margin: 28px 0 14px; color: var(--ink-soft); font-size: clamp(17px, 2vw, 20px); line-height: 1.6; }
 .handwriting-note { display: flex; align-items: flex-start; gap: 9px; max-width: 640px; margin: 0; color: var(--ink-soft); font-size: 16px; }

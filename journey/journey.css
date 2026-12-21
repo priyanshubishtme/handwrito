@@ -29,7 +29,7 @@
   padding-bottom: clamp(55px, 7vw, 88px);
 }
 .journey-hero .hero-copy { max-width: 700px; }
-.journey-hero h1 { margin: 19px 0 21px; font-size: clamp(58px, 8vw, 98px); font-weight: 800; line-height: .91; letter-spacing: -.075em; }
+.journey-hero h1 { margin: 19px 0 21px; font-size: clamp(58px, 8vw, 98px); font-weight: 800; line-height: .91; letter-spacing: -.035em; }
 .journey-hero h1 em { color: var(--journey-navy); font-style: normal; }
 .hero-description { max-width: 625px; margin: 0 0 28px; color: var(--ink-soft); font-size: 19px; line-height: 1.65; }
 .journey-hero .button { min-height: 58px; }
