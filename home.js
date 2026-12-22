@@ -43,16 +43,31 @@ async function showComparison() {
   try {
     const record = JSON.parse(localStorage.getItem('inkback.journey.v1'));
     const first = 'inkback:journey:v1:photo:day1';
-    if (!record?.latestPhotoKey || record.latestPhotoKey === first) return;
-    const images = await Promise.all([first, record.latestPhotoKey].map(key => window.InkbackMedia.load(key)));
-    if (!images.every(Boolean)) return;
-    section.querySelectorAll('img').forEach((img, index) => {
-      img.src = URL.createObjectURL(images[index]);
-      img.onload = () => URL.revokeObjectURL(img.src);
+    const latest = record?.latestPhotoKey && record.latestPhotoKey !== first
+      ? record.latestPhotoKey : '';
+    const keys = [first, latest];
+    const images = await Promise.all(keys.map(key => key ? window.InkbackMedia.load(key) : null));
+    section.querySelectorAll('figure').forEach((figure, index) => {
+      const img = figure.querySelector('img');
+      const prompt = figure.querySelector('.photo-prompt');
+      if (img.dataset.objectUrl) URL.revokeObjectURL(img.dataset.objectUrl);
+      if (images[index]) {
+        const objectUrl = URL.createObjectURL(images[index]);
+        img.src = objectUrl;
+        img.dataset.objectUrl = objectUrl;
+        img.hidden = false;
+        prompt.hidden = true;
+      } else {
+        img.removeAttribute('src');
+        img.hidden = true;
+        prompt.hidden = false;
+      }
     });
-    section.hidden = false;
   } catch {
-    section.hidden = true;
+    section.querySelectorAll('.photo-prompt').forEach(prompt => {
+      prompt.textContent = 'Practice photos are unavailable in this browser.';
+    });
   }
 }
 addEventListener('pageshow', showComparison);
+addEventListener('storage', showComparison);

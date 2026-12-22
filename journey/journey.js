@@ -343,16 +343,6 @@
     }
   }
 
-  async function refreshComparison() {
-    const first = await loadPhoto(photoKey('day1'));
-    const latestKey = sessionLatestPhotoKey || state.latestPhotoKey || '';
-    const latest = latestKey ? await loadPhoto(latestKey) : null;
-    showPhoto('comparison-day1', first, 'Your Day 1 handwriting page');
-    showPhoto('comparison-today', latest, latest ? `Your latest handwriting practice page, ${photoLabel(latestKey)}` : 'Your latest handwriting practice page');
-    const latestDate = sessionLatestPhotoDate || state.latestPhotoDate;
-    $('#comparison-today-label').textContent = latestDate === todayKey() ? 'TODAY' : 'LATEST';
-  }
-
   function currentStreak() {
     const dates = new Set(state.practiceDates);
     const today = todayKey();
@@ -865,7 +855,6 @@
           ? `Saved on this device · ${prettySize(blob.size)} (from ${file.name}).`
           : `Compressed to ${prettySize(blob.size)} for this visit. Photo storage is unavailable.`;
       }
-      await refreshComparison();
       if (kind === 'lesson' && key === photoKey('lesson', selectedDay)) addLessonRemoveButton();
       const currentLessonKey = photoKey('lesson', selectedDay);
       if (kind === 'lesson' && key === currentLessonKey) {
@@ -902,7 +891,6 @@
           $('#lesson-photo-status').textContent = 'Photo removed.';
         }
       }
-      await refreshComparison();
     } catch (error) {
       const status = kind === 'day1' ? $('#day1-upload-status') : $('#lesson-photo-status');
       status.textContent = 'The photo could not be removed just now. Please try again.';
@@ -985,7 +973,6 @@
     renderStorageNote();
     mediaReady.then(async () => {
       await refreshDayOnePhoto();
-      await refreshComparison();
       const lesson = lessons.find(item => item.id === selectedDay) || lessons[0];
       const blob = await loadPhoto(photoKey('lesson', lesson.id));
       if (blob) addLessonRemoveButton();

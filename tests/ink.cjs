@@ -209,13 +209,11 @@ withSite(async page => {
   await settle(page);
   checkWriting(await inspect(page), 'resized');
   const before = await inspect(page);
-  await page.evaluate(() => {
-    document.querySelector('#home-comparison').hidden = false;
-  });
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
   await settle(page);
   const after = await inspect(page);
-  assert.ok(after.length > before.length);
-  checkWriting(after, 'photo comparison');
+  assert.ok(Math.abs(after.length - before.length) < 1);
+  checkWriting(after, 'home comparison');
 
   await scroll(page, 1);
   await page.locator('.site-end a').last().click();

@@ -5,7 +5,7 @@ window.InkbackPlan = (() => {
     lesson: ['.lesson-section'],
     'the-journey': ['.map-section'],
     progress: ['.journey-hero', '.progress-section'],
-    photos: ['.day-one-section', '.comparison-section']
+    photos: ['.day-one-section']
   };
   const hands = {
     cursive: ['Cursive', 'Dancing Script'],

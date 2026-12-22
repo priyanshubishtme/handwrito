@@ -48,7 +48,7 @@
     footer.innerHTML = `<div class="wrap">
       <a class="brand" href="${root}">Inkback<span>.</span></a>
       <div>
-        <a href="${root}backup/">Export or import your practice →</a>
+        <a class="backup-link" href="${root}backup/">Export &amp; import your practice <span aria-hidden="true">↗</span></a>
         <p>${notes[pageKey] || 'Export a copy before clearing site data or changing devices.'}</p>
       </div>
       <a href="#${document.body.id}">Back to top ↑</a>
