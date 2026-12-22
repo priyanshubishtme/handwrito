@@ -274,21 +274,21 @@
               </svg>
             </details>
           </div>
+          <section class="round" aria-labelledby="round-label">
+            <p class="eyebrow" id="round-label"></p>
+            <div class="time-controls">
+              <span id="clock" role="timer">01:00</span>
+              <button class="button button-yellow" type="button" id="timer-toggle">Start</button>
+              <button class="text-button" id="timer-reset" type="button">Reset</button>
+            </div>
+            <p role="status" id="timer-status"></p>
+            <div id="speed-record" hidden>
+              <label for="word-count">Readable words in one minute</label>
+              <input id="word-count" type="number" min="0" max="300" step="1" placeholder="Count">
+              <p id="pace-tip" role="status"></p>
+            </div>
+          </section>
           <aside class="practice-side" aria-label="Practice and self-check">
-            <section class="round" aria-labelledby="round-label">
-              <p class="eyebrow" id="round-label"></p>
-              <div class="time-controls">
-                <span id="clock" role="timer">01:00</span>
-                <button class="button button-yellow" type="button" id="timer-toggle">Start</button>
-                <button class="text-button" id="timer-reset" type="button">Reset</button>
-              </div>
-              <p role="status" id="timer-status"></p>
-              <div id="speed-record" hidden>
-                <label for="word-count">Readable words in one minute</label>
-                <input id="word-count" type="number" min="0" max="300" step="1" placeholder="Count">
-                <p id="pace-tip" role="status"></p>
-              </div>
-            </section>
             <div class="self-check-card">
               <h3>Compare &amp; rewrite</h3>
               <p id="copy-cue"></p>
