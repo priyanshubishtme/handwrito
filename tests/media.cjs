@@ -66,7 +66,9 @@ withSite(async page => {
   await page.click('#scan-to-write');
   await page.waitForURL('**/write/');
   assert.equal(await page.inputValue('#message-input'), words);
+  await page.click('[aria-controls=design]');
   await page.click('[data-style=cursive]');
+  await page.click('[aria-controls=extras]');
   await page.click('[data-doodle=flower]');
   await page.waitForSelector('.placed-doodle');
   await page.setInputFiles('#photo-input', photo);
@@ -99,5 +101,11 @@ withSite(async page => {
   await page.goto('journey/#lesson');
   assert.equal(await page.inputValue('#practice-note'), words);
   await page.waitForSelector('[data-remove-lesson-photo]');
+  await page.click('#views a[href="#photos"]');
+  await page.setInputFiles('#day1-upload', photo);
+  await page.waitForSelector('#remove-day1-photo');
+  await page.goto('index.html');
+  await page.waitForSelector('#home-comparison');
+  assert.equal(await page.locator('#home-comparison img').count(), 2);
   console.log('Scan, Write, photos and backup round trip passed.');
 });

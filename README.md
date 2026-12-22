@@ -29,14 +29,15 @@ Run the server from the repository root so feature folders and shared files reso
 | **Home** | Begin with the 30-day Journey, browse printable workbooks, or make a personal workbook. The animated pen effect is limited to Home. |
 | **Write** | Arrange text on handwriting-style paper, adjust the page, add a doodle or photo, and print or download the result. |
 | **Journey** | Follow 30 short practice sessions across seven handwriting skills. Keep dated progress, notes, self-checks, and optional practice photos. |
-| **Workbooks** | Browse printable practice for letters, cursive, numbers, Hindi, words, and sentences, or make a multi-page workbook from your own text. |
-| **Scan** | Clean up a photographed page, optionally run English or Hindi OCR, edit the extracted text, or keep the cleaned page as an image. |
+| **Workbooks** | Browse printable practice for letters, cursive, numbers, words, and sentences, or make a multi-page workbook from your own text. |
+| **Scan** | Clean up a photographed page, optionally run English OCR, edit the extracted text, or keep the cleaned page as an image. |
+| **Backup** | Transfer selected records or photos between browsers. |
 
-The shared navigation links to all five pages. The layout adapts to mobile screens, and the Home animation respects reduced motion. The former Templates editor has been removed; its old URLs redirect to Workbooks.
+The shared navigation links to all six pages. The layout adapts to mobile screens, and the Home animation respects reduced motion. The former Templates editor has been removed; its old URLs redirect to Workbooks.
 
 ## Practise a line
 
-Pick a goal in Journey. Copy the model on paper, read the day’s cue and rewrite it. **Make a tracing sheet** opens the same example in Workbooks. The Hindi goal uses Devanagari examples. Mark a lesson complete to unlock a shortcut to the next unfinished day. You can revisit any day from the map.
+Pick a goal in Journey. Copy the model on paper, read the day’s cue and rewrite it. **Make a tracing sheet** opens the same example in Workbooks. Choose cursive, semi-cursive or BCR print independently of speed or neatness. An optional photo of multiple lines suggests workbook spacing based on the visible ink bands. Mark a lesson complete to unlock a shortcut to the next unfinished day. You can revisit any day from the map.
 
 Workbooks previews incoming text from Journey, Home and Scan without replacing your saved sheet. Editing the preview saves it in place of the previous workbook. Reload before editing to return to the saved sheet.
 
@@ -93,10 +94,10 @@ The four active tool folders (`write/`, `journey/`, `workbooks/`, and `scan/`) e
 
 Inkback stores supported progress, settings, and saved records in the current browser's `localStorage`. Compressed Journey practice photos are stored in IndexedDB. Browser storage is specific to a site address and browser profile: data on `localhost` does not automatically appear on GitHub Pages or another device.
 
-Use **Your data & backup** near the bottom of a page to:
+Open **Backup** in the main navigation and choose the categories to transfer.
 
-- **Export backup**: download a JSON file containing supported Inkback localStorage records and saved Journey photos.
-- **Import a backup**: select an Inkback JSON backup and confirm the restore. Matching Inkback records and photo IDs are replaced.
+- **Download backup**: download a JSON file containing supported Inkback localStorage records and saved Journey photos.
+- **Import selected data**: choose a file or paste its JSON and confirm the restore. Matching Inkback records and photo IDs are replaced.
 
 Export a backup before clearing browser data or moving to another site/device. Backup files are **not encrypted** and may contain private notes and photos; keep them somewhere private. Clearing browser data without a backup can permanently remove local progress.
 
@@ -127,6 +128,8 @@ node tests/navigation.cjs
 node tests/practice.cjs
 node tests/journey.cjs
 node tests/media.cjs
+node tests/backup.cjs
+node tests/tools.cjs
 ```
 
 Set `ALL_PRINTS=1` to check every workbook PDF and `TEST_OCR=1` to include the network-dependent OCR test. Use `BROWSER_CHANNEL=msedge` to run against installed Edge. Tests start an ephemeral loopback server under the same URL prefix as GitHub Pages and use isolated browser storage.

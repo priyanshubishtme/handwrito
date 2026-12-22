@@ -131,3 +131,22 @@ input[type="range"] { display: block; width: 100%; min-height: 24px; height: 24p
   .crop-grid { column-gap: 12px; }
   .result-text { padding: 15px; font-size: 15px; }
 }
+
+.scan-page .scan-intro { padding-block: 24px; }
+.scan-page .scan-intro h1 { font-size: clamp(36px, 4vw, 58px); }
+.scan-page .workspace-grid { gap: 20px; border: 0; }
+.scan-page .photo-panel, .scan-page .tools-panel {
+  padding: clamp(16px, 2vw, 28px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.scan-page .drop-zone { border-radius: 14px; background: var(--bg); }
+.scan-page .scan-button { margin-top: 12px; }
+.scan-page .results-panel { margin-top: 24px; }
+.scan-page .panel-heading { margin-bottom: 18px; }
+@media (max-width: 700px) {
+  .scan-page .drop-zone { min-height: 260px; }
+  .scan-page .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+  .scan-page .image-toolbar { flex-wrap: wrap; }
+  .scan-page .upload-actions { gap: 8px; }
+}

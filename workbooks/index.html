@@ -86,6 +86,14 @@
           <p class="library-count" id="library-count" aria-live="polite">Showing all workbooks</p>
         </div>
 
+        <div class="combine">
+          <div id="combine-drop">
+            <strong>Build a collection</strong>
+            <span id="combine-count">Drag a book here or tap + on a cover.</span>
+          </div>
+          <button class="button button-primary" id="combine-open" disabled>Customize collection</button>
+          <button class="text-button" id="combine-clear" hidden>Clear</button>
+        </div>
         <div class="workbook-grid" id="workbook-grid" aria-live="polite"></div>
         <div class="empty-library" id="empty-library" hidden>
           <span class="empty-mark" aria-hidden="true">↗</span>
@@ -103,6 +111,11 @@
             <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR CUSTOM WORKBOOK</p>
             <h2>Customize your sheet</h2>
           </div>
+            <div class="maker-actions">
+              <button class="button button-primary" id="print-workbook" type="button">Download PDF / Print <span aria-hidden="true">↗</span></button>
+              <button class="button button-outline" id="download-sheet" type="button">Download editable copy</button>
+              <button class="button button-outline" id="reset-workbook"  type="button">Start fresh</button>
+            </div>
         </div>
 
         <div class="maker-layout">
@@ -111,9 +124,12 @@
               <label class="field-label" for="practice-text">YOUR PRACTICE TEXT · UP TO 700 CHARACTERS</label>
               <textarea id="practice-text" rows="5" maxlength="700" aria-describedby="practice-hint practice-count">Small steps
 make strong habits.</textarea>
-              <div class="field-foot"><span id="practice-hint">Use any letters, name, words, sentences, or a paragraph. New lines make separate prompts.</span><span id="practice-count" aria-live="polite">0 / 700</span></div>
+              <div class="field-foot"><span id="practice-hint">Drop text or an editable sheet here.</span><span id="practice-count" aria-live="polite">0 / 700</span></div>
             </div>
 
+            <label for="sheet-file" class="field-label">Open a text file or editable sheet</label>
+            <input type="file" id="sheet-file" accept=".txt,.json">
+            <p id="sheet-status" role="status"></p>
             <div class="form-pair">
               <div class="maker-field">
                 <label class="field-label" for="handwriting-font">HANDWRITING FONT</label>
@@ -188,10 +204,6 @@ make strong habits.</textarea>
               </div>
             </fieldset>
 
-            <div class="maker-actions">
-              <button class="button button-primary" id="print-workbook" type="button">Download PDF / Print <span aria-hidden="true">↗</span></button>
-              <button class="button button-outline" id="reset-workbook" type="button">Start fresh</button>
-            </div>
             <p class="print-help">To save a PDF, choose <strong>Save as PDF</strong> (or “Print to PDF”) as the printer in your browser’s print dialog, then select <strong>Save</strong>. Paper size is A4.</p>
             <p class="maker-status" id="maker-status" role="status" aria-live="polite"></p>
             <p class="maker-save-note" id="personal-save-status" role="status" aria-live="polite"></p>

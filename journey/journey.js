@@ -834,17 +834,21 @@
       const blob = await compressImage(file);
       const key = photoKey(kind, dayId);
       sessionPhotos.set(key, blob);
-      sessionLatestPhotoKey = key;
-      sessionLatestPhotoDate = todayKey();
+      if (kind === 'lesson') {
+        sessionLatestPhotoKey = key;
+        sessionLatestPhotoDate = todayKey();
+      }
       const storeAvailable = await mediaReady;
       let saved = false;
       if (storeAvailable) {
         try {
           await window.InkbackMedia.save(key, blob);
           saved = true;
-          state.latestPhotoKey = key;
-          state.latestPhotoDate = todayKey();
-          saveState();
+          if (kind === 'lesson') {
+            state.latestPhotoKey = key;
+            state.latestPhotoDate = todayKey();
+            saveState();
+          }
         } catch (error) {
           mediaMode = 'unavailable';
           renderStorageNote();

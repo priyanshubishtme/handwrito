@@ -36,7 +36,6 @@
 .sample-neat { font-family: 'Caveat', cursive; }
 .sample-cursive { font: 17px/1.2 'Homemade Apple', cursive; }
 .sample-quick { font: 29px/.9 'Reenie Beanie', cursive; }
-.sample-hindi { font: 22px/.95 'Kalam', cursive; }
 .range-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 18px; margin-top: 22px; }
 .range-control { min-width: 0; }
 .range-control .field-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
@@ -185,4 +184,51 @@ input[type="range"] { width: 100%; height: 23px; margin: 2px 0 0; accent-color: 
   .paper-sheet:last-child { break-after: auto; page-break-after: auto; }
   .paper-writing { overflow: hidden; }
   .placed-doodle { border-color: transparent !important; background: transparent !important; }
+}
+
+@media screen {
+  .write-main .write-intro {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 8;
+    background: var(--bg);
+    padding-block: 15px;
+  }
+  .write-main .intro-row { align-items: center; }
+  .write-main .intro-row h1 { margin: 0; font-size: clamp(32px, 4vw, 54px); }
+  .action-stack { display: flex; align-items: center; margin: 0; }
+  .action-stack .button { gap: 8px; width: auto; font-size: 14px; }
+  .action-stack .clear-button { width: auto; padding: 10px; margin: 0; }
+  .write-controls { padding: clamp(15px, 2vw, 26px); }
+  .editor-tabs {
+    display: flex;
+    gap: 5px;
+    padding: 5px;
+    border-radius: 12px;
+    background: var(--bg-deep);
+    margin-bottom: 22px;
+  }
+  .editor-tabs button {
+    flex: 1;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    min-height: 44px;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 4px;
+  }
+  .editor-tabs [aria-pressed=true] { background: var(--accent-dark); color: white; }
+  .editor-part .style-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .editor-part .photo-section { margin-top: 0; border: 0; padding-top: 0; }
+  .write-status:empty { display: none; }
+  .upload-label.is-over { background: #ffeab5; }
+}
+@media screen and (max-width: 740px) {
+  .write-main .intro-row { display: grid; gap: 12px; }
+  .write-main .write-intro { position: static; }
+  .action-stack .button { padding-inline: 10px; font-size: 13px; }
+  .action-stack .clear-button { padding-inline: 3px; }
+  .action-stack .button span { display: none; }
+  .editor-tabs button { font-size: 13px; }
 }

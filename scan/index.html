@@ -42,18 +42,11 @@
     <section class="scan-intro wrap" aria-labelledby="page-title">
       <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Image cleanup &amp; OCR</p>
       <h1 id="page-title">Scan a <em>page</em></h1>
-      <p class="intro-copy">Straighten a photo, adjust the contrast and extract English text.</p>
+      <p class="intro-copy">Rotate, crop and clean up a photo, then extract English text.</p>
       <p class="handwriting-note"><span aria-hidden="true">✳</span> Check the extracted text carefully, especially for handwriting.</p>
     </section>
 
     <section class="scanner wrap" aria-label="Photo scanner">
-      <div class="workspace-heading">
-        <div>
-          <p class="eyebrow">Image editor</p>
-          <h2>Prepare your page</h2>
-        </div>
-      </div>
-
       <div class="workspace-grid">
         <section class="photo-panel" aria-labelledby="photo-heading">
           <div class="panel-heading">
@@ -65,8 +58,8 @@
           <div class="drop-zone" id="drop-zone" tabindex="0" aria-label="Drop a photo here or choose a file">
             <div class="empty-state" id="empty-state">
               <div class="page-doodle" aria-hidden="true"><span></span><span></span><span></span><i>✳</i></div>
-              <p class="empty-title">A note, a page, a little scrap.</p>
-              <p class="empty-copy">Choose a photo from your device, or take one now.</p>
+              <p class="empty-title">Drop a page here</p>
+              <p class="empty-copy">Or choose a file or use your camera.</p>
               <div class="upload-actions">
                 <label class="button button-primary" for="image-upload">Choose a photo <span aria-hidden="true">↗</span></label>
                 <button class="button button-outline" id="camera-button" type="button">Use camera</button>
@@ -93,7 +86,7 @@
         <section class="tools-panel" aria-labelledby="tools-heading">
           <div class="panel-heading">
             <span class="step-number" aria-hidden="true">02</span>
-            <div><p class="panel-kicker">A LITTLE TIDYING</p><h3 id="tools-heading">Set up the scan</h3></div>
+            <div><p class="panel-kicker">ADJUSTMENTS</p><h3 id="tools-heading">Set up the scan</h3></div>
           </div>
 
           <div class="scan-settings">
@@ -129,12 +122,9 @@
             <button class="text-button reset-button" id="reset-adjustments" type="button" disabled>Reset photo adjustments</button>
           </div>
 
-          <div class="scan-callout">
-            <div class="callout-mark" aria-hidden="true">Aa</div>
-            <div><strong>Printed text is best.</strong><p>OCR is a helpful first pass, not a perfect reader. Please proofread names, numbers, and handwriting.</p></div>
-          </div>
+
           <button class="button button-yellow scan-button" id="scan-button" type="button" disabled><span>Read this page</span><span aria-hidden="true">↗</span></button>
-          <div class="scan-status" id="scan-status" role="status" aria-live="polite">Add a photo to begin. Your page stays right here.</div>
+          <div class="scan-status" id="scan-status" role="status" aria-live="polite">Add a photo to begin.</div>
           <progress id="ocr-progress" max="1" value="0" aria-label="Text recognition progress" hidden></progress>
         </section>
       </div>

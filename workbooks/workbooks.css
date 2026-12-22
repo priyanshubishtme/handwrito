@@ -66,7 +66,6 @@ body { font-size: 17px; }
 }
 [data-category="cursive"] { background: #bacffa; }
 [data-category="numbers"] { background: #a3d4ba; }
-[data-category="hindi"] { background: #ffd1c0; }
 [data-category="words"] { background: #d5c9f7; }
 [data-category="sentences"] { background: #afdbec; }
 [data-category="mixed"] { background: #bfe2dc; }
@@ -273,4 +272,52 @@ body { font-size: 17px; }
   .practice-line::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .trace-light .trace-target { color: #c7c1b1 !important; }
   .trace-dotted .trace-target { background-image: radial-gradient(circle, #777164 1px, transparent 1.35px) !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+.combine {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 4;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--bg-deep);
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+#combine-drop {
+  flex: 1;
+  padding: 9px 15px;
+  border: 1px dashed #918870;
+  border-radius: 10px;
+}
+#combine-count { margin-left: 14px; font-size: 14px; }
+#combine-open { min-height: 44px; font-size: 14px; }
+#combine-clear { margin: 0 10px; }
+#combine-drop.dragging, #practice-text.dragging { background: #ffe9a7; }
+.add-book {
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  width: 40px;
+  height: 40px;
+  background: var(--paper);
+  color: var(--accent-dark);
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-size: 23px;
+  line-height: 1;
+}
+.add-book:hover { background: var(--accent); }
+#sheet-file { max-width: 100%; font-size: 14px; }
+#sheet-status { font-size: 14px; color: var(--accent-dark); }
+.maker-heading .maker-actions { margin-top: 0; }
+.maker-heading .maker-actions button { font-size: 14px; }
+@media (max-width: 760px) {
+  .combine { gap: 6px; flex-wrap: wrap; }
+  #combine-drop { flex-basis: 100%; font-size: 13px; padding: 5px; }
+  #combine-count { display: block; margin: 0; font-size: 12px; }
+  #combine-open { flex: 1; padding-inline: 8px; }
+  .maker-actions .button { width: 100%; }
 }

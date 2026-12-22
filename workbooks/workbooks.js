@@ -88,9 +88,9 @@ let selectedFilter = 'all';
 let workbookTitle = 'My own practice';
 let previewVersion = 0;
 
-function readPersonalWorkbook() {
+function readPersonalWorkbook(raw) {
   try {
-    const saved = JSON.parse(localStorage.getItem(personalWorkbookKey) || 'null');
+    const saved = JSON.parse(raw ?? localStorage.getItem(personalWorkbookKey) ?? 'null');
     if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return null;
     return {
       title: typeof saved.title === 'string' ? saved.title.slice(0, 60) : 'My own practice',
@@ -111,8 +111,8 @@ function readPersonalWorkbook() {
   }
 }
 
-function savePersonalWorkbook() {
-  const saved = {
+function currentSheet() {
+  return {
     title: workbookTitle,
     text: textControl.value.slice(0, 700),
     font: fontControl.value,
@@ -126,8 +126,11 @@ function savePersonalWorkbook() {
     showName: showNameControl.checked,
     showDate: showDateControl.checked
   };
+}
+
+function savePersonalWorkbook() {
   try {
-    localStorage.setItem(personalWorkbookKey, JSON.stringify(saved));
+    localStorage.setItem(personalWorkbookKey, JSON.stringify(currentSheet()));
   } catch (error) {
     personalSaveStatus.textContent = 'This browser could not save the workbook. Export or print it before leaving this page.';
   }
@@ -176,6 +179,16 @@ function makeThumbnail(workbook) {
 function makeCard(workbook) {
   const card = element('article', 'workbook-card');
   card.append(makeThumbnail(workbook));
+  card.draggable = true;
+  card.addEventListener('dragstart', event => {
+    event.dataTransfer.setData('application/x-inkback', workbook.id);
+    event.dataTransfer.effectAllowed = 'copy';
+  });
+  const add = element('button', 'add-book', '+');
+  add.type = 'button';
+  add.setAttribute('aria-label', 'Add ' + workbook.title + ' to collection');
+  add.addEventListener('click', () => addBook(workbook));
+  card.append(add);
   const copy = element('div', 'card-copy');
   copy.append(element('p', 'card-category', categoryNames[workbook.category]));
   copy.append(element('h3', '', workbook.title));
@@ -194,6 +207,118 @@ function makeCard(workbook) {
   card.append(copy);
   return card;
 }
+
+const collection = [];
+const drop = $('#combine-drop');
+const counter = $('#combine-count');
+
+function collectionText() {
+  return collection.map(book => book.text).join('\n');
+}
+
+function updateCollection() {
+  const length = collectionText().length;
+  $('#combine-open').disabled = !length;
+  $('#combine-clear').hidden = !length;
+  counter.textContent = length
+    ? collection.length + ' selected · ' + length + ' / 700 characters'
+    : 'Drag a book here or tap + on a cover.';
+  drop.title = collection.map(book => book.title).join(', ');
+}
+
+function addBook(book) {
+  if (!book) return;
+  if (collection.includes(book)) {
+    counter.textContent = 'Already added · ' + book.title;
+    return;
+  }
+  collection.push(book);
+  if (collectionText().length > textControl.maxLength) {
+    collection.pop();
+    counter.textContent = 'Too long to combine. Open this book separately.';
+    return;
+  }
+  updateCollection();
+}
+
+$('#combine-clear').addEventListener('click', () => {
+  collection.length = 0;
+  updateCollection();
+});
+
+$('#combine-open').addEventListener('click', () => {
+  if (!collection.length) return;
+  loadWorkbook({ ...collection[0], title: 'My collection', text: collectionText() });
+});
+
+function acceptDrop(target, callback) {
+  target.addEventListener('dragover', event => {
+    event.preventDefault();
+    target.classList.add('dragging');
+  });
+  target.addEventListener('dragleave', () => target.classList.remove('dragging'));
+  target.addEventListener('drop', event => {
+    event.preventDefault();
+    target.classList.remove('dragging');
+    callback(event.dataTransfer);
+  });
+}
+
+acceptDrop(drop, data => {
+  const id = data.getData('application/x-inkback');
+  addBook(workbooks.find(book => book.id === id));
+});
+
+const sheetStatus = $('#sheet-status');
+function openText(words) {
+  if (!words.trim() || words.length > textControl.maxLength) {
+    sheetStatus.textContent = 'Use 1 to 700 characters. Your sheet has not changed.';
+    return;
+  }
+  textControl.value = words;
+  textControl.dispatchEvent(new Event('input', { bubbles: true }));
+  sheetStatus.textContent = 'Text imported.';
+}
+
+async function openFile(file) {
+  if (!file) return;
+  try {
+    if (file.size > 64000) throw new Error();
+    const raw = await file.text();
+    if (/\.txt$/i.test(file.name)) return openText(raw);
+    const data = JSON.parse(raw);
+    if (data.format !== 'inkback-sheet' || typeof data.text !== 'string' || data.text.length > 700) {
+      throw new Error();
+    }
+    applyPersonalWorkbook(readPersonalWorkbook(raw));
+    updatePreview();
+    savePersonalWorkbook();
+    sheetStatus.textContent = 'Workbook opened.';
+  } catch {
+    sheetStatus.textContent = 'Choose an Inkback editable sheet or a short .txt file.';
+  }
+}
+
+$('#sheet-file').addEventListener('change', event => {
+  openFile(event.target.files[0]);
+  event.target.value = '';
+});
+acceptDrop(textControl, data => {
+  if (data.files.length) return openFile(data.files[0]);
+  const book = workbooks.find(item => item.id === data.getData('application/x-inkback'));
+  if (book) loadWorkbook(book);
+  else openText(data.getData('text/plain'));
+});
+
+$('#download-sheet').addEventListener('click', () => {
+  const content = JSON.stringify({ format: 'inkback-sheet', ...currentSheet() });
+  const url = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'inkback-sheet.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
 
 function focusCustomMaker() {
   $('#workbook-maker').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });

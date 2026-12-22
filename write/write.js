@@ -669,7 +669,35 @@ $('#print-button').addEventListener('click', () => {
   setStatus(`Opening print preview for ${state.pages.length} ${state.pages.length === 1 ? 'page' : 'pages'}. Choose Save as PDF in your print dialog.`);
   window.print();
 });
+function showEditor(id) {
+  for (const button of $$('.editor-tabs button')) {
+    const target = button.getAttribute('aria-controls');
+    document.getElementById(target).hidden = id !== target;
+    button.setAttribute('aria-pressed', String(id === target));
+  }
+}
+
+for (const tab of $$('.editor-tabs button')) {
+  tab.addEventListener('click', () => showEditor(tab.getAttribute('aria-controls')));
+}
+
+const photoTarget = $('.upload-label');
+photoTarget.addEventListener('dragover', event => {
+  event.preventDefault();
+  photoTarget.classList.add('is-over');
+});
+photoTarget.addEventListener('dragleave', () => photoTarget.classList.remove('is-over'));
+photoTarget.addEventListener('drop', event => {
+  event.preventDefault();
+  photoTarget.classList.remove('is-over');
+  if (!event.dataTransfer.files.length) return;
+  const input = $('#photo-input');
+  input.files = event.dataTransfer.files;
+  input.dispatchEvent(new Event('change'));
+});
+
 $('#clear-button').addEventListener('click', () => {
+  showEditor('words');
   messageInput.value = '';
   $('#size-input').value = '28';
   $('#letter-spacing-input').value = '0.2';

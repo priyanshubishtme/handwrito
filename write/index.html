@@ -38,20 +38,35 @@
   </header>
 <main class="write-main">
 <section class="write-intro wrap" aria-labelledby="page-title">
-<div class="intro-row"><div><h1 id="page-title">Write a <em>letter</em></h1><p class="intro-copy">Choose your paper, ink and handwriting style. Add a photo or doodle, then print your letter or save an image.</p></div></div>
+<div class="intro-row">
+<h1 id="page-title">Write a <em>letter</em></h1>
+<div class="action-stack">
+<button id="download-button" class="button button-primary" type="button" disabled>Download PNG <span aria-hidden="true">↓</span></button>
+<button id="print-button" class="button button-secondary" type="button">Print / PDF <span aria-hidden="true">↗</span></button>
+<button id="clear-button" class="clear-button" type="button">Clear</button>
+</div>
+</div>
 </section>
 <section class="write-layout wrap" aria-label="Write and preview your note">
 <div class="write-controls">
+<div class="editor-tabs" role="group" aria-label="Letter controls">
+  <button type="button" aria-controls="words" aria-pressed="true">Message</button>
+  <button type="button" aria-controls="design" aria-pressed="false">Design</button>
+  <button type="button" aria-controls="extras" aria-pressed="false">Photo &amp; art</button>
+</div>
+<div id="words" class="editor-part">
 <div class="section-heading"><span class="step-number" aria-hidden="true">01</span><div><p class="field-label">START WITH YOUR WORDS</p><h2>What would you like to say?</h2></div></div>
 <label class="field-label" for="message-input">YOUR MESSAGE</label>
 <textarea id="message-input" rows="7" maxlength="8000" spellcheck="true" placeholder="A small hello, a thought you want to keep…" aria-describedby="message-help message-count"></textarea>
-<div class="message-meta"><span id="message-help">Your message stays in this browser tab.</span><span id="message-count" aria-live="polite">0 / 8000</span></div>
+<div class="message-meta"><span id="message-help"></span><span id="message-count" aria-live="polite">0 / 8000</span></div>
 <div class="starter-section"><p class="field-label">A PLACE TO BEGIN <span class="optional-label">(fills the message)</span></p><div class="starter-list" role="group" aria-label="Letter starters">
 <button type="button" class="starter-button" data-starter="Dear Maa,&#10;&#10;I was thinking about you today.">To a parent</button>
 <button type="button" class="starter-button" data-starter="Dear friend,&#10;&#10;I wanted to send a little hello.">To a friend</button>
 <button type="button" class="starter-button" data-starter="Dear teacher,&#10;&#10;Thank you for helping me grow.">To a teacher</button>
 <button type="button" class="starter-button" data-starter="Dear future me,&#10;&#10;Here is what I hope you remember.">To my future self</button>
 </div></div>
+</div>
+<div id="design" class="editor-part" hidden>
 <fieldset class="style-fieldset"><legend class="field-label">CHOOSE A HAND</legend><div class="style-list" role="group" aria-label="Handwriting style">
 <button class="style-choice is-selected" type="button" data-style="neat" aria-pressed="true"><span class="style-sample sample-neat" aria-hidden="true">Aa</span><span>Neat</span></button>
 <button class="style-choice" type="button" data-style="cursive" aria-pressed="false"><span class="style-sample sample-cursive" aria-hidden="true">Aa</span><span>Cursive</span></button>
@@ -68,6 +83,13 @@
 <div><label class="field-label" for="ink-input">INK COLOR</label><div class="ink-control"><input id="ink-input" type="color" value="#141210" aria-label="Choose ink color"><span id="ink-name">Ink black</span></div></div>
 </div>
 <div class="range-control variation-control"><label class="field-label" for="variation-input">NATURAL VARIATION <output id="variation-output" for="variation-input">35%</output></label><input id="variation-input" type="range" min="0" max="100" step="5" value="35"><p class="control-hint">A little tilt and lift, like a real hand on the page.</p></div>
+</div>
+<div id="extras" class="editor-part" hidden>
+<div class="photo-section"><div class="photo-title"><div><p class="field-label">A PHOTO, IF YOU LIKE</p><p class="control-hint"></p></div><button id="remove-photo" class="small-text-button" type="button" hidden>Remove photo</button></div>
+<label class="upload-label" for="photo-input"><span aria-hidden="true">＋</span><span>Choose a photo</span><small>JPG, PNG, or WEBP · up to 15 MB</small></label>
+<input id="photo-input" class="visually-hidden-input" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help"><span id="photo-help" class="sr-only">Choose one JPG, PNG, or WEBP image, up to 15 megabytes. The photo stays in this browser tab.</span>
+<label class="field-label caption-label" for="photo-caption">PHOTO CAPTION <span class="optional-label">(optional)</span></label><input id="photo-caption" type="text" maxlength="120" placeholder="A little memory…" disabled>
+</div>
 <fieldset class="doodle-fieldset"><legend class="field-label">ADD A LITTLE DOODLE <span class="optional-label">(drag onto the page or tap)</span></legend>
 <div class="doodle-shelf" role="group" aria-label="Draggable doodles">
 <button class="doodle-choice" type="button" draggable="true" data-doodle="flower" aria-label="Add a flower doodle"><span aria-hidden="true">✿</span><small>Flower</small></button>
@@ -77,22 +99,13 @@
 <button class="doodle-choice" type="button" draggable="true" data-doodle="heart" aria-label="Add a heart doodle"><span aria-hidden="true">♡</span><small>Heart</small></button>
 </div><p class="control-hint">Select a placed doodle, then use arrow keys to nudge it or Delete to remove it.</p>
 </fieldset>
-<div class="photo-section"><div class="photo-title"><div><p class="field-label">A PHOTO, IF YOU LIKE</p><p class="control-hint">One image, stored only in this tab.</p></div><button id="remove-photo" class="small-text-button" type="button" hidden>Remove photo</button></div>
-<label class="upload-label" for="photo-input"><span aria-hidden="true">＋</span><span>Choose a photo</span><small>JPG, PNG, or WEBP · up to 15 MB</small></label>
-<input id="photo-input" class="visually-hidden-input" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help"><span id="photo-help" class="sr-only">Choose one JPG, PNG, or WEBP image, up to 15 megabytes. The photo stays in this browser tab.</span>
-<label class="field-label caption-label" for="photo-caption">PHOTO CAPTION <span class="optional-label">(optional)</span></label><input id="photo-caption" type="text" maxlength="120" placeholder="A little memory…" disabled>
 </div>
-<p id="write-status" class="write-status" role="status" aria-live="polite">Your words and photo stay on this device.</p>
-<div class="action-stack">
-<button id="download-button" class="button button-primary" type="button" disabled>Download PNG <span aria-hidden="true">↓</span></button>
-<button id="print-button" class="button button-secondary" type="button">Download PDF / Print <span aria-hidden="true">↗</span></button>
-<button id="clear-button" class="clear-button" type="button">Clear this page</button>
-</div>
+<p id="write-status" class="write-status" role="status" aria-live="polite"></p>
 </div>
 <section class="preview-panel" aria-labelledby="preview-title">
-<div class="preview-heading"><div><p class="field-label">02 / YOUR PAGE</p><h2 id="preview-title">Letter preview</h2></div><div class="page-switcher" role="group" aria-label="Preview page navigation"><button id="previous-page" type="button" aria-label="Previous page" disabled>←</button><span id="page-count" aria-live="polite">Page 1 of 1</span><button id="next-page" type="button" aria-label="Next page" disabled>→</button></div></div>
+<div class="preview-heading"><div><p class="field-label">YOUR PAGE</p><h2 id="preview-title">Letter preview</h2></div><div class="page-switcher" role="group" aria-label="Preview page navigation"><button id="previous-page" type="button" aria-label="Previous page" disabled>←</button><span id="page-count" aria-live="polite">Page 1 of 1</span><button id="next-page" type="button" aria-label="Next page" disabled>→</button></div></div>
 <div class="paper-stage"><div id="paper-stack" class="paper-stack" aria-label="Handwritten page preview"></div></div>
-<p class="preview-caption">Drag doodles around. Your note is never sent anywhere.</p>
+<p class="preview-caption">Drag doodles around. </p>
 </section>
 </section>
 </main>

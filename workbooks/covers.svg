@@ -19,11 +19,6 @@
       <circle cx="62" cy="67" r="7"/>
     </g>
   </symbol>
-  <symbol id="hindi" viewBox="0 0 100 100">
-    <path d="M50 81Q9 78 6 43q26 1 44 38 17-35 44-38-8 38-44 38Z" fill="#7db995"/>
-    <path d="M50 77Q16 65 22 23q12 1 28 21 16-22 28-21 6 42-28 54Z" fill="#f48674"/>
-    <path d="M50 77Q22 50 50 10q28 40 0 67Z" fill="#fff4e2"/>
-  </symbol>
   <symbol id="words" viewBox="0 0 100 100">
     <path d="M8 18h84v50H51L28 85V68H8Z" fill="#fff8ed"/>
     <path d="M24 34h51M24 48h28"/>

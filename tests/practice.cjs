@@ -53,7 +53,7 @@ withSite(async page => {
   await page.fill('#workbook-search', 'Cursive joins');
   const cards = page.locator('.workbook-card');
   assert.equal(await cards.count(), 1);
-  await cards.first().locator('button').click();
+  await cards.first().locator('.card-load').click();
   assert.equal(await page.inputValue('#handwriting-font'), 'Dancing Script');
   await page.fill('#practice-text', 'My own words');
   await page.reload();
@@ -63,7 +63,7 @@ withSite(async page => {
   assert.ok(count >= 46);
   for (let i = 0; i < count; i++) {
     const card = cards.nth(i);
-    await card.locator('button').evaluate(button => button.click());
+    await card.locator('.card-load').evaluate(button => button.click());
     await page.evaluate(() => document.fonts.ready);
     const sheets = await page.locator('.workbook-page').count();
     assert.ok(sheets > 0);
