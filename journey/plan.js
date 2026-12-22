@@ -5,7 +5,7 @@ window.InkbackPlan = (() => {
     lesson: ['.lesson-section'],
     'the-journey': ['.map-section'],
     progress: ['.journey-hero', '.progress-section'],
-    photos: ['.day-one-section']
+    photos: ['.day-one-section', '.photos-practice-section']
   };
   const hands = {
     cursive: ['Cursive', 'Dancing Script'],
@@ -17,9 +17,11 @@ window.InkbackPlan = (() => {
     roomy: { size: 40, repeats: 3 },
     compact: { size: 26, repeats: 5 }
   };
+  let setupLocked = false;
 
   function show(id, update = true) {
     if (!Object.hasOwn(views, id)) id = 'lesson';
+    if (id === 'welcome-setup' && setupLocked) id = 'lesson';
     for (const [key, selectors] of Object.entries(views)) {
       for (const selector of selectors) document.querySelector(selector).hidden = key !== id;
     }
@@ -98,5 +100,19 @@ window.InkbackPlan = (() => {
     }
   });
 
-  return { hands, scales, start, show };
+  function lockSetup(locked) {
+    setupLocked = Boolean(locked);
+    const tab = document.querySelector('#setup-tab');
+    const form = document.querySelector('#setup-form');
+    if (tab) {
+      tab.setAttribute('aria-disabled', String(setupLocked));
+      tab.querySelector('.setup-lock').textContent = setupLocked ? '· locked' : '· first visit';
+    }
+    if (form) {
+      form.querySelectorAll('input, select, button').forEach(control => { control.disabled = setupLocked; });
+      form.setAttribute('aria-disabled', String(setupLocked));
+    }
+  }
+
+  return { hands, scales, start, show, lockSetup };
 })();

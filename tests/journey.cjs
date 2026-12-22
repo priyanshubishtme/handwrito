@@ -2,7 +2,12 @@ const assert = require('node:assert/strict');
 const { withSite } = require('./site.cjs');
 
 async function chooseGoal(page, goal) {
-  if (await page.isHidden('#setup-form')) await page.click('#views a[href="#welcome-setup"]');
+  if (await page.isHidden('#setup-form')) {
+    await page.click('#views a[href="#progress"]');
+    page.once('dialog', dialog => dialog.accept());
+    await page.click('#edit-goal');
+    assert.equal(await page.textContent('#progress-count'), '0');
+  }
   await page.locator('label').filter({ has: page.locator('input[value="' + goal + '"]') }).click();
   await page.locator('label').filter({ has: page.locator('input[value="10"]') }).click();
   await page.click('#setup-form button[type=submit]');
@@ -58,6 +63,9 @@ withSite(async page => {
   assert.equal(await page.inputValue('#practice-scale'), 'roomy');
   await page.selectOption('#practice-scale', 'normal');
   await chooseGoal(page, 'semi');
+  assert.equal(await page.getAttribute('#setup-tab', 'aria-disabled'), 'true');
+  await page.locator('#setup-tab').evaluate(tab => tab.click());
+  assert.ok(await page.isHidden('#setup-form'));
   await page.reload();
   assert.equal(await page.getAttribute('#copy-example', 'data-font'), 'Caveat');
   const stop = day => page.locator('.journey-stop[data-day-id="' + day + '"]');

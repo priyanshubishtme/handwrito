@@ -477,6 +477,82 @@
   .print-brand { margin-bottom: 16px; }
 }
 
+/* Guided journey refinements */
+#views a[aria-disabled="true"] { opacity: .68; }
+#views a[aria-disabled="true"] .setup-lock { font-size: 11px; font-weight: 500; }
+.photos-practice-section { padding-bottom: 34px; }
+.photos-practice-section .lesson-photo-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 22px;
+  padding: clamp(17px, 2.5vw, 26px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.photos-practice-section .lesson-photo-card h3 { margin: 0; font-size: clamp(19px, 2vw, 24px); }
+.photos-practice-section .lesson-photo-card > p:not(.upload-status) { margin: 0; color: var(--ink-soft); line-height: 1.5; }
+.photos-practice-section .lesson-photo-card .upload-button { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.photos-practice-section .lesson-photo-card .upload-status { margin: 0; }
+.practice-photo-preview { grid-column: 1 / -1; min-height: 170px; max-height: 360px; }
+.practice-photo-preview .image-empty { display: grid; }
+.practice-photo-preview .image-empty[hidden] { display: none; }
+.practice-photo-preview img { width: 100%; max-height: 360px; object-fit: contain; }
+.practice-photo-preview img[hidden] { display: none; }
+.photos-practice-section .remove-photo { grid-column: 1 / -1; justify-self: start; }
+.theme-heading { align-items: flex-start; }
+.theme-heading > div { min-width: 0; }
+.theme-overview { max-width: 58ch; margin: 7px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
+.theme-count { min-width: 82px; text-align: center; }
+.theme-days { grid-template-columns: 1fr; gap: 7px; }
+.journey-stop {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 5px 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+.day-number { grid-column: 1; grid-row: 1; }
+.day-name { grid-column: 2; grid-row: 1; }
+.day-status { grid-column: 3; grid-row: 1; text-align: right; }
+.day-focus { grid-column: 2 / 4; grid-row: 2; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.journey-stop[aria-pressed="true"] .day-focus { color: rgb(255 254 248 / 78%); }
+.lesson-layout { grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); align-items: start; gap: clamp(20px, 3vw, 42px); }
+.copy-task { margin: 18px 0; }
+.copy-task ol { margin-bottom: 14px; }
+.practice-side { gap: 12px; }
+.self-check-card { padding: clamp(16px, 2vw, 22px); }
+.self-check-card h3 { margin: 0 0 7px; font-size: 23px; }
+.self-check-card > p:not(.eyebrow):not(.self-check-note) { margin: 0 0 13px; line-height: 1.5; }
+.notice-list { margin: 0 0 15px; padding: 13px 15px 13px 30px; background: var(--bg); color: var(--ink-soft); line-height: 1.45; }
+.notice-list li + li { margin-top: 6px; }
+.self-check-label { padding-top: 13px; border-top: 1px solid var(--line); }
+.check-row { padding-block: 6px; }
+.practice-extra { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.practice-extra summary { display: inline-block; cursor: pointer; color: var(--accent-dark); font-weight: 700; }
+.practice-extra > .text-button { float: right; }
+.practice-extra .stroke-instruction { margin: 10px 0; }
+.practice-extra .stroke-demo { width: min(100%, 290px); max-height: 100px; }
+.print-row { margin-top: 20px; padding: 18px 20px; border-radius: 12px; }
+.print-row h3 { margin-bottom: 4px; }
+.print-row p { margin: 0; line-height: 1.45; }
+.print-row .button { flex: 0 0 auto; }
+@media (max-width: 700px) {
+  .lesson-layout { grid-template-columns: minmax(0, 1fr); }
+  .photos-practice-section .lesson-photo-card { grid-template-columns: 1fr; gap: 10px; }
+  .photos-practice-section .lesson-photo-card .upload-button { grid-column: 1; grid-row: auto; justify-self: start; }
+  .journey-stop { grid-template-columns: 62px minmax(0, 1fr); gap: 5px 9px; }
+  .day-status { grid-column: 2; grid-row: 2; text-align: left; font-size: 12px; }
+  .day-focus { grid-column: 1 / -1; grid-row: 3; }
+  .day-name { font-size: 15px; }
+  .theme-overview { font-size: 13px; }
+  .print-row { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .print-row .button { width: 100%; }
+}
+
 @media screen {
   .journey-bar {
     display: flex;

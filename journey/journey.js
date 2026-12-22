@@ -412,6 +412,7 @@
     }
     const selectedMinutes = $(`input[name="minutes"][value="${state.minutes}"]`);
     if (selectedMinutes) selectedMinutes.checked = true;
+    plan.lockSetup(state.setupComplete);
   }
 
   function renderJourneyMap() {
@@ -423,12 +424,17 @@
         group.dataset.themeId = String(theme.id);
         const heading = document.createElement('div');
         heading.className = 'theme-heading';
+        const headingCopy = document.createElement('div');
         const title = document.createElement('h3');
         title.textContent = theme.name;
+        const description = document.createElement('p');
+        description.className = 'theme-overview';
+        description.textContent = theme.overview;
+        headingCopy.append(title, description);
         const count = document.createElement('span');
         count.className = 'theme-count';
         count.dataset.themeCount = String(theme.id);
-        heading.append(title, count);
+        heading.append(headingCopy, count);
         const days = document.createElement('div');
         days.className = 'theme-days';
         lessons.filter(lesson => lesson.themeId === theme.id).forEach(lesson => {
@@ -443,9 +449,12 @@
           const name = document.createElement('span');
           name.className = 'day-name';
           name.textContent = lesson.title;
+          const focus = document.createElement('span');
+          focus.className = 'day-focus';
+          focus.textContent = lesson.focus;
           const status = document.createElement('span');
           status.className = 'day-status';
-          button.append(number, name, status);
+          button.append(number, status, name, focus);
           days.append(button);
         });
         group.append(heading, days);
@@ -655,11 +664,12 @@
     const key = photoKey('lesson', lesson.id);
     const inputId = `lesson-photo-input-${lesson.id}`;
     $('#lesson-photo-card').innerHTML = `
-      <h3>Save a page from Day ${lesson.id}</h3>
-      <p>Choose a photo of this practice to compare with your first page later.</p>
+      <h3>Day ${lesson.id} · ${lesson.title}</h3>
+      <p>Keep a page from this session. Your photo stays on this device.</p>
       <label class="button button-outline upload-button" for="${inputId}">Choose a practice image</label>
       <input class="visually-hidden" id="${inputId}" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" data-upload-kind="lesson" data-day-id="${lesson.id}" aria-describedby="lesson-photo-status media-note">
       <p class="upload-status" id="lesson-photo-status" role="status" aria-live="polite">No photo saved for this day.</p>
+      <div class="image-frame practice-photo-preview"><div class="image-empty"><span aria-hidden="true">▧</span><span>No page saved yet</span></div><img id="practice-photo-preview-image" alt="Saved practice page for Day ${lesson.id}" hidden></div>
     `;
     selectedImageLoad += 1;
     const requestId = selectedImageLoad;
@@ -668,7 +678,11 @@
       $('#lesson-photo-status').textContent = blob
         ? (mediaMode === 'ready' ? 'A compressed photo is saved on this device.' : 'A compressed photo is available for this visit.')
         : 'No photo saved for this day.';
-      if (blob) addLessonRemoveButton();
+      if (blob) {
+        showPhoto('practice-photo-preview-image', blob, `Saved practice page for Day ${lesson.id}`);
+        $('.practice-photo-preview .image-empty').hidden = true;
+        addLessonRemoveButton();
+      }
     });
     $('#print-stop').textContent = `DAY ${String(lesson.id).padStart(2, '0')} / 30`;
     $('#print-title').textContent = lesson.title;
@@ -681,6 +695,7 @@
     const form = $('#setup-form');
     form.addEventListener('submit', event => {
       event.preventDefault();
+      if (state.setupComplete) return;
       const data = new FormData(form);
       const goal = data.get('goal');
       const minutes = Number(data.get('minutes'));
@@ -696,6 +711,22 @@
       renderDailyPrompt();
     });
     $('#edit-goal').addEventListener('click', () => {
+      if (!window.confirm('Start a new path with a different handwriting style or goal? Your 30-day progress, notes and self-checks will reset. Saved photos will stay in Photos.')) return;
+      state.completedDays = [];
+      state.practiceDates = [];
+      state.streak = 0;
+      state.lastPracticeDate = null;
+      state.notes = {};
+      state.checks = {};
+      state.goal = 'neater';
+      state.hand = 'print';
+      state.minutes = 10;
+      state.scale = 'normal';
+      state.setupComplete = false;
+      selectedDay = 1;
+      saveState();
+      renderProgress();
+      renderProfile();
       plan.show('welcome-setup');
       $('#setup-title').focus({ preventScroll: true });
       $('#welcome-setup').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -858,6 +889,8 @@
       if (kind === 'lesson' && key === photoKey('lesson', selectedDay)) addLessonRemoveButton();
       const currentLessonKey = photoKey('lesson', selectedDay);
       if (kind === 'lesson' && key === currentLessonKey) {
+        showPhoto('practice-photo-preview-image', blob, `Saved practice page for Day ${selectedDay}`);
+        $('.practice-photo-preview .image-empty').hidden = true;
         const lessonStatus = $('#lesson-photo-status');
         if (lessonStatus) lessonStatus.textContent = status.textContent;
       }
@@ -888,6 +921,8 @@
         if (selectedDay === dayId) {
           selectedImageLoad += 1;
           $('[data-remove-lesson-photo]')?.remove();
+          showPhoto('practice-photo-preview-image', null, `Saved practice page for Day ${dayId}`);
+          $('.practice-photo-preview .image-empty').hidden = false;
           $('#lesson-photo-status').textContent = 'Photo removed.';
         }
       }
