@@ -82,7 +82,9 @@ withSite(async page => {
   await page.fill('#practice-note', words);
   await page.click('#views a[href="#the-journey"]');
   await page.click('.journey-stop[data-day-id="2"]');
+  assert.ok(await page.isHidden('.photos-practice-section'));
   await page.click('#views a[href="#photos"]');
+  assert.ok(await page.isVisible('.photos-practice-section'));
   await page.setInputFiles('[data-upload-kind=lesson]', photo);
   await page.waitForSelector('[data-remove-lesson-photo]');
   await page.goto('backup/');

@@ -935,18 +935,6 @@
 
   function bindInteractions() {
     setupSelectionForm();
-    $('.nav-cta').addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (state.completedDays.length === totalDays) {
-        plan.show('the-journey');
-      } else if (!state.setupComplete && !state.completedDays.length) {
-        plan.show('welcome-setup');
-        $('#setup-title').focus({ preventScroll: true });
-      } else {
-        selectLesson(nextPracticeDay().id);
-      }
-    });
     $('.map-board').addEventListener('click', handleDaySelection);
     document.addEventListener('change', event => {
       if (event.target.matches('[data-check]')) handleSelfCheck(event);

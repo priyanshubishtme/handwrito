@@ -36,8 +36,10 @@ async function checkLesson(page, day, lang) {
 
 withSite(async page => {
   await page.goto('workbooks/');
+  assert.equal(await page.locator('.nav-cta').count(), 1);
   await page.fill('#practice-text', 'Keep my workbook');
   await page.goto('journey/');
+  assert.equal(await page.locator('.nav-cta').count(), 0);
   assert.ok(await page.isVisible('#setup-form'));
   assert.ok(await page.isHidden('#lesson'));
   await page.click('.adapt summary');
@@ -106,6 +108,6 @@ withSite(async page => {
   assert.match(await page.textContent('#continue-lesson'), /Review/);
   await page.reload();
   assert.equal(await page.locator('.journey-stop.is-complete').count(), 30);
-  assert.match(await page.textContent('.nav-cta'), /Review/);
+  assert.equal(await page.locator('.nav-cta').count(), 0);
   console.log('All 30 days, semi-cursive examples, tracing handoff and completion passed.');
 });
