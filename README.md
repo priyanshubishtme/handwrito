@@ -40,6 +40,14 @@ Pick a goal in Journey. Copy the model on paper, read the day’s cue and rewrit
 
 Workbooks previews incoming text from Journey, Home and Scan without replacing your saved sheet. Editing the preview saves it in place of the previous workbook. Reload before editing to return to the saved sheet.
 
+### Customize a tracing sheet
+
+- **Rows per prompt** sets the number of writing rows for each line of text.
+- **Guided rows** repeats the example across every row by default. Select **First row only** to practise independently below it.
+- **Tracing style** offers light, dark and dotted examples. Pick **No guide** for handwriting lines without tracing text.
+
+Short prompts repeat as many times as fit between the margins. Long prompts wrap before printing. Both Journey and Workbooks use the same font measurements in `tracing.js`.
+
 ## How the project fits together
 
 Inkback is a static site. A host serves the files; the browser runs the tools and stores the user's local data. There is no Inkback application server or account service.

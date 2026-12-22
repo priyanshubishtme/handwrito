@@ -77,6 +77,7 @@ const textControl = $('#practice-text');
 const sizeControl = $('#letter-size');
 const lineControl = $('#line-style');
 const traceControl = $('#trace-style');
+const guideRows = $('#guide-rows');
 const repeatControl = $('#repeat-count');
 const nameControl = $('#learner-name');
 const dateControl = $('#practice-date');
@@ -106,6 +107,7 @@ function readPersonalWorkbook() {
       size: Math.max(20, Math.min(52, Number(saved.size) || 34)),
       lineStyle: ['four-line', 'ruled', 'blank'].includes(saved.lineStyle) ? saved.lineStyle : 'four-line',
       traceStyle: ['dark', 'light', 'dotted', 'empty'].includes(saved.traceStyle) ? saved.traceStyle : 'light',
+      guideRows: saved.guideRows === 'first' ? 'first' : 'all',
       repeats: [1, 2, 3, 4, 5].includes(Number(saved.repeats)) ? String(saved.repeats) : '3',
       name: typeof saved.name === 'string' ? saved.name.slice(0, 40) : '',
       date: typeof saved.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(saved.date) ? saved.date : '',
@@ -125,6 +127,7 @@ function savePersonalWorkbook() {
     size: Number(sizeControl.value),
     lineStyle: lineControl.value,
     traceStyle: traceControl.value,
+    guideRows: guideRows.value,
     repeats: Number(repeatControl.value),
     name: nameControl.value.slice(0, 40),
     date: dateControl.value,
@@ -147,6 +150,7 @@ function applyPersonalWorkbook(saved) {
   sizeControl.value = String(saved.size);
   lineControl.value = saved.lineStyle;
   traceControl.value = saved.traceStyle;
+  guideRows.value = saved.guideRows;
   repeatControl.value = saved.repeats;
   nameControl.value = saved.name;
   dateControl.value = saved.date;
@@ -162,19 +166,20 @@ function element(tag, className, text) {
   return node;
 }
 
-// Build thumbnails with text nodes so even unusual search/preset text is safe to display.
 function makeThumbnail(workbook) {
-  const image = element('div', 'workbook-thumbnail');
-  image.setAttribute('role', 'img');
-  image.setAttribute('aria-label', `A4 page thumbnail for ${workbook.title}`);
-  const page = element('div', 'thumbnail-page');
-  page.append(element('span', 'thumbnail-title'));
-  page.append(element('span', 'thumbnail-prompt', workbook.text.split('\n')[0]));
-  const lines = element('div', 'thumbnail-lines');
-  for (let index = 0; index < 4; index += 1) lines.append(element('span'));
-  page.append(lines);
-  image.append(page);
-  return image;
+  const category = workbook.category || 'own';
+  const cover = element('div', 'workbook-thumbnail');
+  cover.dataset.category = category;
+  cover.setAttribute('aria-hidden', 'true');
+  const ns = 'http://www.w3.org/2000/svg';
+  const picture = document.createElementNS(ns, 'svg');
+  const illustration = document.createElementNS(ns, 'use');
+  illustration.setAttribute('href', './covers.svg#' + category);
+  picture.append(illustration);
+  const sample = element('span', 'cover-sample', workbook.text.split('\n')[0]);
+  sample.style.fontFamily = '"' + (workbook.font || 'Caveat') + '", cursive';
+  cover.append(picture, sample);
+  return cover;
 }
 
 function makeCard(workbook) {
@@ -289,6 +294,7 @@ function loadWorkbook(workbook) {
   sizeControl.value = String(workbook.size);
   lineControl.value = workbook.category === 'basics' || workbook.category === 'numbers' || workbook.category === 'hindi' ? 'four-line' : 'ruled';
   traceControl.value = workbook.category === 'basics' || workbook.category === 'hindi' ? 'light' : 'dotted';
+  guideRows.value = 'all';
   repeatControl.value = workbook.category === 'basics' ? '4' : '3';
   showNameControl.checked = true;
   showDateControl.checked = true;
@@ -310,46 +316,24 @@ function updateLearnerFields() {
   $('#date-field').hidden = !showDateControl.checked;
 }
 
+function getLayout() {
+  return window.InkbackTracing.layout(fontControl.value, Number(sizeControl.value));
+}
+
 function getPrompts() {
-  const size = Number(sizeControl.value);
-  const maxChars = Math.max(26, Math.floor(1160 / size));
-  const prompts = [];
-  textControl.value.split(/\r?\n/).forEach(rawLine => {
-    const words = rawLine.trim().split(/\s+/).filter(Boolean);
-    if (!words.length) return;
-    let part = '';
-    words.forEach(word => {
-      // Break extra-long individual words too, so the preview can stay inside its page.
-      const chunks = [];
-      for (let start = 0; start < word.length; start += maxChars) chunks.push(word.slice(start, start + maxChars));
-      chunks.forEach((chunk, index) => {
-        const candidate = part ? `${part} ${chunk}` : chunk;
-        if (part && candidate.length > maxChars) {
-          prompts.push(part);
-          part = chunk;
-        } else {
-          part = candidate;
-        }
-        if (index < chunks.length - 1) { prompts.push(part); part = ''; }
-      });
-    });
-    if (part) prompts.push(part);
-  });
-  return prompts;
+  return getLayout().wrap(textControl.value);
 }
 
 function groupPrompts(prompts) {
   const size = Number(sizeControl.value);
   const repeats = Number(repeatControl.value);
-  const charsPerLine = Math.max(15, 170 / (size * 0.2646 * 0.53));
   const lineHeightMm = Math.max(9, size * 0.2646 * 1.3);
-  const maxPageContent = 209;
+  const maxPageContent = 210;
   const groups = [];
   let group = [];
   let usedHeight = 0;
   prompts.forEach(prompt => {
-    const wrappedRows = Math.max(1, Math.ceil(prompt.length / charsPerLine));
-    const activityHeight = 9 + (repeats - 1 + wrappedRows) * lineHeightMm + 4;
+    const activityHeight = 12 + repeats * lineHeightMm;
     if (group.length && usedHeight + activityHeight > maxPageContent) {
       groups.push(group);
       group = [];
@@ -406,6 +390,7 @@ function buildPage(prompts, pageNumber, totalPages) {
 
   const activityList = element('div', `page-activities line-${lineControl.value} trace-${traceControl.value}`);
   const repeats = Number(repeatControl.value);
+  const layout = getLayout();
   prompts.forEach((prompt, index) => {
     const activity = element('section', 'activity-block');
     const label = element('p', 'activity-label');
@@ -415,7 +400,9 @@ function buildPage(prompts, pageNumber, totalPages) {
     const lanes = element('div', 'practice-lanes');
     for (let line = 0; line < repeats; line += 1) {
       const practiceLine = element('div', 'practice-line');
-      if (line === 0 && traceControl.value !== 'empty') practiceLine.append(element('span', 'trace-target', prompt));
+      if (traceControl.value !== 'empty' && (line === 0 || guideRows.value === 'all')) {
+        layout.fill(practiceLine, prompt);
+      }
       lanes.append(practiceLine);
     }
     activity.append(lanes);
@@ -425,7 +412,22 @@ function buildPage(prompts, pageNumber, totalPages) {
   return page;
 }
 
+// Scale the entire sheet for small screens, preserving printed line breaks.
+function scalePreview() {
+  const scale = Math.min(1, previewPages.clientWidth / (210 * 96 / 25.4));
+  previewPages.style.setProperty('--sheet-scale', scale);
+}
+new ResizeObserver(scalePreview).observe(previewPages);
+scalePreview();
+
+function appendSheet(sheet) {
+  const frame = element('div', 'sheet-frame');
+  frame.append(sheet);
+  previewPages.append(frame);
+}
+
 function updatePreview() {
+  guideRows.disabled = traceControl.value === 'empty' || repeatControl.value === '1';
   const version = ++previewVersion;
   const prompts = getPrompts();
   $('#letter-size-value').value = `${sizeControl.value} px`;
@@ -436,14 +438,24 @@ function updatePreview() {
   if (!prompts.length) {
     workbookTitle = 'My own practice';
     const page = element('article', 'workbook-page');
+    const artwork = element('img', 'empty-art');
+    artwork.src = './books.svg';
+    artwork.alt = '';
+    page.append(artwork);
     page.append(element('div', 'empty-preview-note', 'Add a word or a short sentence to see your A4 practice page.'));
-    previewPages.append(page);
+    appendSheet(page);
     pageCountLabel.textContent = 'Waiting for your words';
     makerStatus.textContent = 'Your preview is ready when you are. Add a word or sentence above.';
     return;
   }
+  const face = sizeControl.value + 'px "' + fontControl.value + '"';
+  if (document.fonts && !document.fonts.check(face, textControl.value)) {
+    document.fonts.load(face, textControl.value).then(() => {
+      if (previewVersion === version && document.fonts.check(face, textControl.value)) updatePreview();
+    }).catch(() => { makerStatus.textContent = 'Using a fallback font. Reload to retry.'; });
+  }
   const pages = groupPrompts(prompts);
-  pages.forEach((group, index) => previewPages.append(buildPage(group, index + 1, pages.length)));
+  pages.forEach((group, index) => appendSheet(buildPage(group, index + 1, pages.length)));
   pageCountLabel.textContent = `${pages.length} ${pages.length === 1 ? 'page' : 'pages'} · ${prompts.length} practice ${prompts.length === 1 ? 'prompt' : 'prompts'}`;
   if (version === previewVersion) makerStatus.textContent = `${prompts.length} practice ${prompts.length === 1 ? 'prompt' : 'prompts'} arranged across ${pages.length} A4 ${pages.length === 1 ? 'page' : 'pages'}.`;
 }
@@ -458,11 +470,7 @@ function updateTitleForOwnText() {
   else updatePreview();
   savePersonalWorkbook();
 }));
-[fontControl, sizeControl, lineControl, traceControl, repeatControl].forEach(input => input.addEventListener('input', () => {
-  updatePreview();
-  savePersonalWorkbook();
-}));
-[fontControl, lineControl, traceControl, repeatControl].forEach(input => input.addEventListener('change', () => {
+[fontControl, sizeControl, lineControl, traceControl, repeatControl, guideRows].forEach(input => input.addEventListener('input', () => {
   updatePreview();
   savePersonalWorkbook();
 }));
@@ -517,6 +525,7 @@ $('#reset-workbook').addEventListener('click', () => {
   sizeControl.value = '34';
   lineControl.value = 'four-line';
   traceControl.value = 'light';
+  guideRows.value = 'all';
   repeatControl.value = '3';
   showNameControl.checked = true;
   showDateControl.checked = true;
@@ -543,6 +552,7 @@ if (incoming) {
   workbookTitle = incoming.source === 'home' ? 'My own practice' : 'A page from Scan';
   if (incoming.source === 'journey' && Number.isInteger(incoming.day)) {
     workbookTitle = 'Day ' + incoming.day + ' practice';
+    guideRows.value = 'all';
     traceControl.value = 'light';
     repeatControl.value = '4';
     lineControl.value = 'ruled';

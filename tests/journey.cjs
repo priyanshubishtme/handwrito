@@ -13,6 +13,7 @@ async function checkLesson(page, day, lang) {
   const example = page.locator('#copy-example');
   const text = await example.innerText();
   assert.ok(text.length > 0);
+  assert.equal(await page.locator('.print-lines > span:has(.trace-target)').count(), 6);
   assert.equal(await example.getAttribute('lang'), lang);
   assert.equal(await example.textContent(), await page.textContent('#print-example'));
   assert.equal(await page.textContent('#copy-cue'), await page.textContent('#print-cue'));
@@ -47,7 +48,8 @@ withSite(async page => {
   assert.equal(await page.inputValue('#handwriting-font'), 'Kalam');
   assert.equal(await page.inputValue('#repeat-count'), '4');
   assert.equal(await page.locator('.practice-line').count(), 4);
-  assert.equal(await page.locator('.trace-target').textContent(), model);
+  assert.equal(await page.locator('.trace-target').first().textContent(), model);
+  assert.equal(await page.locator('.practice-line:has(.trace-target)').count(), 4);
   await page.reload();
   assert.equal(await page.inputValue('#practice-text'), 'Keep my workbook');
 

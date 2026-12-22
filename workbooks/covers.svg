@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="basics" viewBox="0 0 100 100">
+    <path d="M48 32C9 8 6 66 30 85q10 8 20 3 23 10 34-22 12-48-36-34Z" fill="#f47c55"/>
+    <path d="M49 35Q51 19 38 9M49 29Q51 5 78 10 73 29 49 29Z" fill="#77b891"/>
+    <path d="M26 43q-6 7-4 16" stroke="white" stroke-width="5"/>
+  </symbol>
+  <symbol id="cursive" viewBox="0 0 100 100">
+    <path d="M21 79Q16 9 90 8q-2 22-10 32l-14 3 9 4q-9 29-54 32Z" fill="#fff8ed"/>
+    <path d="M9 92q26-36 66-69M37 59l2-19m8 9 11-1"/>
+  </symbol>
+  <symbol id="numbers" viewBox="0 0 100 100">
+    <path d="M20 83V16h60v67M9 84h82M20 33h60M20 50h60M20 67h60"/>
+    <g fill="#fffaf2">
+      <circle cx="30" cy="33" r="7"/>
+      <circle cx="70" cy="50" r="7"/>
+      <circle cx="54" cy="50" r="7"/>
+      <circle cx="30" cy="67" r="7"/>
+      <circle cx="46" cy="67" r="7"/>
+      <circle cx="62" cy="67" r="7"/>
+    </g>
+  </symbol>
+  <symbol id="hindi" viewBox="0 0 100 100">
+    <path d="M50 81Q9 78 6 43q26 1 44 38 17-35 44-38-8 38-44 38Z" fill="#7db995"/>
+    <path d="M50 77Q16 65 22 23q12 1 28 21 16-22 28-21 6 42-28 54Z" fill="#f48674"/>
+    <path d="M50 77Q22 50 50 10q28 40 0 67Z" fill="#fff4e2"/>
+  </symbol>
+  <symbol id="words" viewBox="0 0 100 100">
+    <path d="M8 18h84v50H51L28 85V68H8Z" fill="#fff8ed"/>
+    <path d="M24 34h51M24 48h28"/>
+  </symbol>
+  <symbol id="sentences" viewBox="0 0 100 100">
+    <path d="M9 24h82v55H9Z" fill="#fff8ed"/>
+    <path d="M10 77l35-32h10l35 32M9 24l41 34 41-34" fill="#ffd37d"/>
+    <circle cx="50" cy="55" r="9" fill="#ee8264"/>
+  </symbol>
+  <symbol id="mixed" viewBox="0 0 100 100">
+    <path d="M44 12 10 35l29 36 31-38Z" fill="#ffe286"/>
+    <path d="m44 12-5 59m-29-36 60-2M39 71q11 28 44 8"/>
+    <path d="m53 74 17 17V75L53 91Z" fill="#ed7752"/>
+  </symbol>
+  <symbol id="own" viewBox="0 0 100 100">
+    <path d="M13 85l6-24 51-51 19 19-51 51Z" fill="#fff9ec"/>
+    <path d="M19 61l19 19 51-51-19-19Z" fill="#ffc535"/>
+    <path d="M61 19l19 19M29 70l41-41M13 85l11-3-8-8Z"/>
+  </symbol>
+</svg>

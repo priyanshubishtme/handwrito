@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./workbooks.css">
   <script defer src="../script.js"></script>
   <script defer src="../backup.js"></script>
+  <script defer src="../tracing.js"></script>
   <script defer src="./workbooks.js"></script>
   <link rel="stylesheet" href="../tools-layout.css" media="screen">
 </head>
@@ -46,16 +47,13 @@
         <div class="feature-intro" data-reveal>
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Printable worksheets</p>
           <h1>Practice <em>workbooks</em></h1>
-          <p class="intro-copy">Choose a workbook or make your own. Trace the first line, then repeat it in your own hand.</p>
+          <p class="intro-copy">Choose a workbook or make your own. Trace full rows or leave space to write on your own.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#workbook-library">Browse workbooks <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
             <a class="button button-outline" href="#workbook-maker">Make my own page <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           </div>
         </div>
-        <aside class="hero-note" aria-label="Workbook details">
-          <span class="hero-note-number" id="workbook-total">50+</span>
-          <p>ready-to-print practice workbooks, plus a custom page for any words you choose.</p>
-        </aside>
+        <img class="books-art" src="books.svg" alt="" width="400" height="245">
       </div>
     </section>
 
@@ -64,9 +62,9 @@
         <div class="section-heading" data-reveal>
           <div>
             <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> THE WORKBOOK SHELF</p>
-            <h2>Choose a place to <em>begin.</em></h2>
+            <h2><span id="workbook-total">54</span> workbooks</h2>
           </div>
-          <p class="section-intro">Browse by skill, or search for letters, words, and topics. Each card opens in the A4 maker, where you can personalize, print, or save as PDF. <a class="library-custom-link" href="#workbook-maker">Want your own text? Make a custom page <span aria-hidden="true">↗</span></a></p>
+          <p class="section-intro"><a class="library-custom-link" href="#workbook-maker">Want your own text? Make a custom page <span aria-hidden="true">↗</span></a></p>
         </div>
 
         <div class="library-tools">
@@ -103,9 +101,8 @@
         <div class="section-heading maker-heading" data-reveal>
           <div>
             <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR CUSTOM WORKBOOK</p>
-            <h2>Make space for <em>your words.</em></h2>
+            <h2>Customize your sheet</h2>
           </div>
-          <p class="section-intro">Practice anything: a name, letters, words, sentences, or a paragraph. Your text becomes a personal A4 workbook that you can print or save as a PDF.</p>
         </div>
 
         <div class="maker-layout">
@@ -154,8 +151,16 @@ make strong habits.</textarea>
               </div>
             </div>
 
-            <div class="maker-field repeats-field">
-              <label class="field-label" for="repeat-count">REPEATS PER LINE</label>
+            <div class="form-pair repeats-field">
+              <div>
+                <label class="field-label" for="guide-rows">GUIDED ROWS</label>
+                <select id="guide-rows">
+                  <option value="all">Every row</option>
+                  <option value="first">First row only</option>
+                </select>
+              </div>
+              <div>
+              <label class="field-label" for="repeat-count">ROWS PER PROMPT</label>
               <select id="repeat-count">
                 <option value="1">1 line</option>
                 <option value="2">2 lines</option>
@@ -163,7 +168,7 @@ make strong habits.</textarea>
                 <option value="4">4 lines</option>
                 <option value="5">5 lines</option>
               </select>
-              <p class="control-help">Each prompt gets this many writing lines. The first is a guide when tracing is on.</p>
+              </div>
             </div>
 
             <fieldset class="learner-fields">

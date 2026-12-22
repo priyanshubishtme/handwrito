@@ -8,6 +8,35 @@ async function checkPrint(page, count) {
   assert.equal(sheets?.length, count, page.url() + ' expected ' + count + ' pages');
 }
 
+async function checkRows(page, label) {
+  const errors = await page.evaluate(() => {
+    const problems = [];
+    for (const sheet of document.querySelectorAll('.workbook-page')) {
+      const box = sheet.getBoundingClientRect();
+      for (const row of sheet.querySelectorAll('.practice-line')) {
+        const bounds = row.getBoundingClientRect();
+        const samples = row.querySelectorAll('.trace-target');
+        if (!samples.length) {
+          problems.push('missing guide');
+          continue;
+        }
+        if (bounds.bottom > box.bottom) problems.push('clipped page');
+        let previous = bounds.left;
+        for (const sample of samples) {
+          const rect = sample.getBoundingClientRect();
+          if (rect.left < previous || rect.right > bounds.right) problems.push(sample.textContent);
+          previous = rect.right;
+        }
+        if (samples.length > 1 && previous < bounds.right - bounds.width * .04) {
+          problems.push('unused right edge');
+        }
+      }
+    }
+    return problems;
+  });
+  assert.deepEqual(errors, [], 'Row bounds for ' + label + ': ' + errors.slice(0, 3));
+}
+
 withSite(async page => {
   await page.goto('index.html');
   await page.fill('#home-demo-input', '  ');
@@ -35,14 +64,41 @@ withSite(async page => {
   for (let i = 0; i < count; i++) {
     const card = cards.nth(i);
     await card.locator('button').evaluate(button => button.click());
+    await page.evaluate(() => document.fonts.ready);
     const sheets = await page.locator('.workbook-page').count();
     assert.ok(sheets > 0);
     assert.ok(await page.locator('.activity-block').count());
+    await checkRows(page, i);
     if (process.env.ALL_PRINTS || i % 10 === 0) {
       console.log('Printing', i, await card.locator('h3').innerText());
       await checkPrint(page, sheets);
     }
   }
+
+  await page.setViewportSize({ width: 375, height: 820 });
+  await page.fill('#practice-text', 'a');
+  await page.selectOption('#repeat-count', '5');
+  const rows = page.locator('.practice-line');
+  assert.equal(await rows.count(), 5);
+  assert.ok(await rows.first().locator('.trace-target').count() >= 5);
+  await checkRows(page, 'mobile');
+  assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+  await checkPrint(page, 1);
+  await page.selectOption('#guide-rows', 'first');
+  await page.reload();
+  assert.equal(await rows.nth(1).locator('.trace-target').count(), 0);
+  await page.selectOption('#guide-rows', 'all');
+  await page.selectOption('#trace-style', 'empty');
+  assert.equal(await page.locator('.trace-target').count(), 0);
+  await page.selectOption('#trace-style', 'dark');
+  await page.fill('#practice-text', 'W'.repeat(140));
+  await page.locator('#letter-size').press('End');
+  await page.evaluate(() => document.fonts.ready);
+  await checkRows(page, 'wide letters');
+  const chunks = await page.locator('.activity-prompt').allTextContents();
+  assert.equal(chunks.join(''), 'W'.repeat(140));
+  await checkPrint(page, await page.locator('.workbook-page').count());
+  await page.setViewportSize({ width: 1280, height: 800 });
 
   await page.goto('journey/');
   await checkPrint(page, 1);

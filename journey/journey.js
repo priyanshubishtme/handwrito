@@ -590,6 +590,18 @@
       sample.style.fontFamily = '"' + font + '", cursive';
       sample.dataset.font = font;
     }
+    const renderRows = () => {
+      if (day !== selectedDay || $('#copy-example').dataset.font !== font) return;
+      const layout = window.InkbackTracing.layout(font, 26);
+      const prompts = layout.wrap(exercise[language]);
+      $$('.print-lines > span').forEach((row, index) => {
+        row.style.fontFamily = '"' + font + '", cursive';
+        row.lang = language;
+        layout.fill(row, prompts[index % prompts.length]);
+      });
+    };
+    renderRows();
+    document.fonts.load('26px "' + font + '"', exercise[language]).then(renderRows, renderRows);
     $('#copy-cue').textContent = exercise.cue;
     $('#print-cue').textContent = exercise.cue;
     $('#copy-status').textContent = '';

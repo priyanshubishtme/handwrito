@@ -218,7 +218,19 @@
   .print-focus { display: grid; gap: 7px; margin: 24px 0 14px; padding: 14px; border: 1px solid #777164; font: 12pt/1.45 'DM Sans', sans-serif; }
   .print-prompt { margin: 20px 0 7px; font: 11pt/1.4 'DM Sans', sans-serif; }
   .print-lines { display: grid; gap: 28px; padding-top: 9px; }
-  .print-lines span { height: 30px; border-bottom: 1px solid #c8bea2; }
+  .print-lines > span {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 180mm;
+    height: 38px;
+    padding-inline: 5px;
+    font-size: 26px;
+    color: #b2afa5;
+    border-bottom: 1px solid #c8bea2;
+    print-color-adjust: exact;
+  }
+  .print-lines .trace-target { white-space: pre; }
   .print-reflection { margin-top: 23px; font: 11pt 'DM Sans', sans-serif; }
 }
 
@@ -460,7 +472,7 @@
 @media print {
   #print-example { font-size: 21pt; margin-block: 10px; }
   #print-cue { margin: 0; }
-  .print-lines { gap: 16px; }
+  .print-lines { gap: 8px; }
   .print-focus { margin: 12px 0; }
   .print-brand { margin-bottom: 16px; }
 }
