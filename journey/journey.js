@@ -630,6 +630,7 @@
     renderContinue();
     $('#practice-feedback').textContent = '';
     const lesson = lessons.find(item => item.id === selectedDay) || lessons[0];
+    document.body.classList.toggle('hide-practice-photo', lesson.id === 1);
     $('#lesson-title').textContent = lesson.title;
     $('#lesson-overview').textContent = lesson.overview;
     $('#lesson-step').textContent = `DAY ${String(lesson.id).padStart(2, '0')} / 30 · SKILL ${lesson.themeId} / 7`;

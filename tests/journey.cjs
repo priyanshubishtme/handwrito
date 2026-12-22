@@ -66,6 +66,10 @@ withSite(async page => {
   assert.equal(await page.getAttribute('#setup-tab', 'aria-disabled'), 'true');
   await page.locator('#setup-tab').evaluate(tab => tab.click());
   assert.ok(await page.isHidden('#setup-form'));
+  await page.click('#views a[href="#photos"]');
+  assert.ok(await page.isVisible('#day1-upload'));
+  assert.ok(await page.isHidden('.photos-practice-section'));
+  await page.click('#views a[href="#lesson"]');
   await page.reload();
   assert.equal(await page.getAttribute('#copy-example', 'data-font'), 'Caveat');
   const stop = day => page.locator('.journey-stop[data-day-id="' + day + '"]');

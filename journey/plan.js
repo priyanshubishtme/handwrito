@@ -23,7 +23,10 @@ window.InkbackPlan = (() => {
     if (!Object.hasOwn(views, id)) id = 'lesson';
     if (id === 'welcome-setup' && setupLocked) id = 'lesson';
     for (const [key, selectors] of Object.entries(views)) {
-      for (const selector of selectors) document.querySelector(selector).hidden = key !== id;
+      for (const selector of selectors) {
+        const dayOneUsesSnapshot = selector === '.photos-practice-section' && document.body.classList.contains('hide-practice-photo');
+        document.querySelector(selector).hidden = key !== id || dayOneUsesSnapshot;
+      }
     }
     for (const link of document.querySelectorAll('#views a')) {
       if (link.hash === '#' + id) link.setAttribute('aria-current', 'page');

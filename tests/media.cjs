@@ -80,14 +80,18 @@ withSite(async page => {
   assert.equal(pdf.toString('latin1').match(/\/Type \/Page\b/g).length, 1);
   await page.goto('journey/#lesson');
   await page.fill('#practice-note', words);
-  await page.setInputFiles('[data-upload-kind=lesson]', photo);
+  await page.click('#views a[href="#the-journey"]');
+  await page.click('.journey-stop[data-day-id="2"]');
   await page.click('#views a[href="#photos"]');
+  await page.setInputFiles('[data-upload-kind=lesson]', photo);
   await page.waitForSelector('[data-remove-lesson-photo]');
   await page.goto('backup/');
   const backup = await download(page, '#export');
   assert.equal(JSON.parse(backup).media.length, 1);
   await page.goto('journey/#lesson');
   await page.fill('#practice-note', 'Changed');
+  await page.click('#views a[href="#the-journey"]');
+  await page.click('.journey-stop[data-day-id="2"]');
   await page.click('#views a[href="#photos"]');
   await page.click('[data-remove-lesson-photo]');
   await page.waitForFunction(() => document.querySelector('#lesson-photo-status').textContent.includes('removed'));
@@ -102,6 +106,8 @@ withSite(async page => {
   await page.waitForFunction(() => document.querySelector('#transfer-status').textContent.includes('1 photo restored'));
   await page.goto('journey/#lesson');
   assert.equal(await page.inputValue('#practice-note'), words);
+  await page.click('#views a[href="#the-journey"]');
+  await page.click('.journey-stop[data-day-id="2"]');
   await page.click('#views a[href="#photos"]');
   await page.waitForSelector('[data-remove-lesson-photo]');
   await page.setInputFiles('#day1-upload', photo);
