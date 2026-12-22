@@ -1,0 +1,71 @@
+const assert = require('node:assert/strict');
+const { withSite } = require('./site.cjs');
+
+async function chooseGoal(page, goal) {
+  if (await page.isHidden('#setup-form')) await page.click('#edit-goal');
+  await page.locator('label').filter({ has: page.locator('input[value="' + goal + '"]') }).click();
+  await page.locator('label').filter({ has: page.locator('input[value="10"]') }).click();
+  await page.click('#setup-form button[type=submit]');
+  assert.ok(await page.isHidden('#setup-form'));
+}
+
+async function checkLesson(page, day, lang) {
+  const example = page.locator('#copy-example');
+  const text = await example.innerText();
+  assert.ok(text.length > 0);
+  assert.equal(await example.getAttribute('lang'), lang);
+  assert.equal(await example.textContent(), await page.textContent('#print-example'));
+  assert.equal(await page.textContent('#copy-cue'), await page.textContent('#print-cue'));
+  assert.ok(await page.textContent('#copy-cue'));
+  const label = 'DAY ' + String(day).padStart(2, '0');
+  assert.ok((await page.textContent('#lesson-step')).startsWith(label));
+  assert.ok((await page.textContent('#print-stop')).startsWith(label));
+  if (process.env.ALL_PRINTS || day === 30) {
+    await page.evaluate(() => document.fonts.ready);
+    const pdf = await page.pdf({ preferCSSPageSize: true });
+    assert.equal(pdf.toString('latin1').match(/\/Type \/Page\b/g).length, 1, label + ' ' + lang);
+  }
+  return text;
+}
+
+withSite(async page => {
+  await page.goto('workbooks/');
+  await page.fill('#practice-text', 'Keep my workbook');
+  await page.goto('journey/');
+  await chooseGoal(page, 'hindi');
+  const stop = day => page.locator('.journey-stop[data-day-id="' + day + '"]');
+  const examples = new Set();
+  for (let day = 1; day <= 30; day++) {
+    await stop(day).evaluate(button => button.click());
+    examples.add(await checkLesson(page, day, 'hi'));
+  }
+  assert.equal(examples.size, 30);
+  const model = await page.textContent('#copy-example');
+  await page.click('#copy-workbook');
+  await page.waitForURL('**/workbooks/#workbook-maker');
+  assert.equal(await page.inputValue('#practice-text'), model);
+  assert.equal(await page.inputValue('#handwriting-font'), 'Kalam');
+  assert.equal(await page.inputValue('#repeat-count'), '4');
+  assert.equal(await page.locator('.practice-line').count(), 4);
+  assert.equal(await page.locator('.trace-target').textContent(), model);
+  await page.reload();
+  assert.equal(await page.inputValue('#practice-text'), 'Keep my workbook');
+
+  await page.goto('journey/');
+  await chooseGoal(page, 'cursive');
+  assert.equal(await page.getAttribute('#copy-example', 'data-font'), 'Dancing Script');
+  examples.clear();
+  for (let day = 1; day <= 30; day++) {
+    examples.add(await checkLesson(page, day, 'en'));
+    assert.ok(await page.isHidden('#continue-lesson'));
+    await page.locator('#practice-done').evaluate(button => button.click());
+    assert.ok(await page.isVisible('#continue-lesson'));
+    if (day < 30) await page.locator('#continue-lesson').evaluate(button => button.click());
+  }
+  assert.equal(examples.size, 30);
+  assert.match(await page.textContent('#continue-lesson'), /Review/);
+  await page.reload();
+  assert.equal(await page.locator('.journey-stop.is-complete').count(), 30);
+  assert.match(await page.textContent('.nav-cta'), /Review/);
+  console.log('All 30 days, Hindi examples, tracing handoff and completion passed.');
+});

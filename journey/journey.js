@@ -580,7 +580,55 @@
     });
   }
 
+  function renderCopyTask(day) {
+    const exercise = window.InkbackLines[day - 1];
+    const language = state.goal === 'hindi' ? 'hi' : 'en';
+    const font = language === 'hi' ? 'Kalam' : state.goal === 'cursive' ? 'Dancing Script' : 'Patrick Hand';
+    for (const sample of [$('#copy-example'), $('#print-example')]) {
+      sample.lang = language;
+      sample.textContent = exercise[language];
+      sample.style.fontFamily = '"' + font + '", cursive';
+      sample.dataset.font = font;
+    }
+    $('#copy-cue').textContent = exercise.cue;
+    $('#print-cue').textContent = exercise.cue;
+    $('#copy-status').textContent = '';
+  }
+
+  function openTracingSheet() {
+    const example = $('#copy-example');
+    try {
+      window.InkbackDrafts.send('workbook', {
+        source: 'journey',
+        message: example.textContent,
+        font: example.dataset.font,
+        day: selectedDay
+      });
+    } catch {
+      $('#copy-status').textContent = 'Storage is unavailable. Copy this example into Workbooks to practise it.';
+    }
+  }
+
+  function renderContinue() {
+    const button = $('#continue-lesson');
+    button.hidden = !completedDay(selectedDay);
+    button.textContent = state.completedDays.length === totalDays
+      ? 'Review all lessons ↑'
+      : 'Continue to Day ' + nextPracticeDay().id + ' →';
+  }
+
+  function selectLesson(day) {
+    selectedDay = day;
+    renderLesson();
+    renderJourneyMap();
+    $('#lesson-title').focus({ preventScroll: true });
+    $('#lesson').scrollIntoView({ block: 'start' });
+  }
+
   function renderLesson() {
+    renderCopyTask(selectedDay);
+    renderContinue();
+    $('#practice-feedback').textContent = '';
     const lesson = lessons.find(item => item.id === selectedDay) || lessons[0];
     $('#lesson-title').textContent = lesson.title;
     $('#lesson-overview').textContent = lesson.overview;
@@ -649,7 +697,7 @@
       state.minutes = minutes;
       saveState();
       renderProfile();
-      renderLesson();
+      selectLesson(nextPracticeDay().id);
       renderDailyPrompt();
     });
     $('#edit-goal').addEventListener('click', () => {
@@ -662,10 +710,7 @@
   function handleDaySelection(event) {
     const button = event.target.closest('.journey-stop');
     if (!button) return;
-    selectedDay = Number(button.dataset.dayId);
-    renderLesson();
-    renderJourneyMap();
-    $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    selectLesson(Number(button.dataset.dayId));
   }
 
   function handleSelfCheck(event) {
@@ -691,7 +736,10 @@
     state.streak = currentStreak();
     saveState();
     renderProgress();
-    if (alreadyCompleted) {
+    renderContinue();
+    if (!localStorageWorks) {
+      $('#practice-feedback').textContent = 'Practice recorded for this visit only. Browser storage is unavailable.';
+    } else if (alreadyCompleted) {
       $('#practice-feedback').textContent = alreadyPractised
         ? `Day ${selectedDay} was already on your record. Today’s practice is noted too.`
         : `You revisited Day ${selectedDay}. Your completed-day record stays unchanged.`;
@@ -839,7 +887,11 @@
         $('#remove-day1-photo').hidden = true;
         $('#day1-upload-status').textContent = 'Day 1 photo removed.';
       } else {
-        $('#lesson-photo-status').textContent = 'Photo removed.';
+        if (selectedDay === dayId) {
+          selectedImageLoad += 1;
+          $('[data-remove-lesson-photo]')?.remove();
+          $('#lesson-photo-status').textContent = 'Photo removed.';
+        }
       }
       await refreshComparison();
     } catch (error) {
@@ -850,6 +902,18 @@
 
   function bindInteractions() {
     setupSelectionForm();
+    $('.nav-cta').addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (state.completedDays.length === totalDays) {
+        $('#the-journey').scrollIntoView();
+      } else if (!state.setupComplete && !state.completedDays.length) {
+        $('#welcome-setup').scrollIntoView();
+        $('#setup-title').focus({ preventScroll: true });
+      } else {
+        selectLesson(nextPracticeDay().id);
+      }
+    });
     $('.map-board').addEventListener('click', handleDaySelection);
     document.addEventListener('change', event => {
       if (event.target.matches('[data-check]')) handleSelfCheck(event);
@@ -861,16 +925,20 @@
       if (note.trim()) state.notes[day] = note;
       else delete state.notes[day];
       saveState();
-      $('#practice-note-status').textContent = note.trim()
+      $('#practice-note-status').textContent = !localStorageWorks
+        ? 'This note is available for this visit only.'
+        : note.trim()
         ? `Saved for Day ${selectedDay} in this browser.`
         : 'Your note will stay with this practice day.';
     });
     $('#practice-done').addEventListener('click', markPractice);
     $('#next-practice-button').addEventListener('click', () => {
-      selectedDay = nextPracticeDay().id;
-      renderLesson();
-      renderJourneyMap();
-      $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      selectLesson(nextPracticeDay().id);
+    });
+    $('#copy-workbook').addEventListener('click', openTracingSheet);
+    $('#continue-lesson').addEventListener('click', () => {
+      if (state.completedDays.length < totalDays) selectLesson(nextPracticeDay().id);
+      else $('#the-journey').scrollIntoView();
     });
     $('#replay-stroke').addEventListener('click', animateStroke);
     $('#print-sheet-button').addEventListener('click', () => window.print());

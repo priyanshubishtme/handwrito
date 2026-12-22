@@ -49,6 +49,23 @@ withSite(async page => {
       await page.fill('#extracted-text', '');
     }
   }
+  // Never silently shorten a scan when a destination has a smaller limit.
+  const longScan = 'a'.repeat(701);
+  await page.fill('#extracted-text', longScan);
+  await page.click('#scan-to-workbook');
+  assert.match(await page.textContent('#scan-status'), /700/);
+  assert.equal(await page.inputValue('#extracted-text'), longScan);
+  await page.fill('#extracted-text', 'सुबह');
+  await page.click('#scan-to-workbook');
+  await page.waitForURL('**/workbooks/#workbook-maker');
+  assert.equal(await page.inputValue('#practice-text'), 'सुबह');
+  assert.equal(await page.inputValue('#handwriting-font'), 'Kalam');
+  await page.goto('scan/');
+  await page.fill('#extracted-text', 'शुभ दिन');
+  await page.click('#scan-to-write');
+  await page.waitForURL('**/write/');
+  assert.equal(await page.getAttribute('[data-style=hindi]', 'aria-pressed'), 'true');
+  await page.goto('scan/');
   const words = 'Practice every day';
   await page.fill('#extracted-text', words);
   const text = await download(page, '#download-text');

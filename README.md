@@ -32,7 +32,13 @@ Run the server from the repository root so feature folders and shared files reso
 | **Workbooks** | Browse printable practice for letters, cursive, numbers, Hindi, words, and sentences, or make a multi-page workbook from your own text. |
 | **Scan** | Clean up a photographed page, optionally run English or Hindi OCR, edit the extracted text, or keep the cleaned page as an image. |
 
-The shared navigation links to all five pages. The layout adapts to mobile screens, and tool pages avoid the Home-page scroll animation. The former Templates editor has been removed; its old URLs redirect to Workbooks.
+The shared navigation links to all five pages. The layout adapts to mobile screens, and the Home animation respects reduced motion. The former Templates editor has been removed; its old URLs redirect to Workbooks.
+
+## Practise a line
+
+Pick a goal in Journey. Copy the model on paper, read the day’s cue and rewrite it. **Make a tracing sheet** opens the same example in Workbooks. The Hindi goal uses Devanagari examples. Mark a lesson complete to unlock a shortcut to the next unfinished day. You can revisit any day from the map.
+
+Workbooks previews incoming text from Journey, Home and Scan without replacing your saved sheet. Editing the preview saves it in place of the previous workbook. Reload before editing to return to the saved sheet.
 
 ## How the project fits together
 
@@ -111,6 +117,7 @@ npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 node tests/navigation.cjs
 node tests/practice.cjs
+node tests/journey.cjs
 node tests/media.cjs
 ```
 

@@ -429,3 +429,38 @@
   .day-status { font-size: 14px; }
   .lesson-step { max-width: 100%; font-size: 16px; text-align: left; }
 }
+
+.copy-task {
+  padding: clamp(16px, 2vw, 26px);
+  margin: 24px 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+.copy-task h3 { margin: 0; font-size: 24px; }
+.copy-task ol {
+  margin: 16px 0 20px;
+  padding-left: 22px;
+  color: var(--ink-soft);
+}
+.copy-task li + li { margin-top: 9px; }
+.copy-task li::marker { color: var(--accent-dark); font-weight: 700; }
+.copy-example {
+  font-size: clamp(26px, 2.5vw, 36px);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--accent-dark);
+  margin: 14px 0;
+  background: repeating-linear-gradient(transparent 0 calc(1.7em - 1px), #bec9df calc(1.7em - 1px) 1.7em);
+}
+#continue-lesson { width: 100%; margin-top: 10px; }
+#copy-status:empty { display: none; }
+#copy-status { margin: 12px 0 0; }
+@media print {
+  #print-example { font-size: 21pt; margin-block: 10px; }
+  #print-cue { margin: 0; }
+  .print-lines { gap: 16px; }
+  .print-focus { margin: 12px 0; }
+  .print-brand { margin-bottom: 16px; }
+}

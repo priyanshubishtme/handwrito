@@ -46,7 +46,7 @@ After the Pages workflow succeeds, check the actual URL shown in GitHub settings
 - In Scan, image cleanup works; OCR can load its external library and language data.
 - The retired `/templates/` address opens Workbooks.
 
-Google Fonts and the optional Home animation and Scan OCR resources are loaded from third-party CDNs, so those features need an internet connection. The rest of the site is served as static files.
+Only optional Scan OCR uses third-party CDNs. Font files and Home artwork are served with the site. The rest of the site is served as static files.
 
 ## Publish future changes
 
@@ -84,7 +84,7 @@ Backup files are not encrypted and may contain personal notes and photos. Store 
 | The site shows a 404 | In **Settings** → **Pages**, confirm the source is `master` and `/(root)`. Confirm root `index.html` is committed, and inspect the latest Pages run in **Actions**. |
 | A page or asset is missing | Check that its feature folder is committed and use the link from the site's navigation. Wait for the latest deployment to complete. |
 | The old version still appears | Check the Pages workflow status, then hard-refresh the page or try a private window. |
-| Fonts, animation, or OCR do not load | Check the internet connection and browser console; these resources use external CDNs. |
+| OCR does not load | Check the internet connection and browser console for blocked OCR resources. |
 | Progress is missing on the published site | Import a backup from the browser/origin where the progress was saved. `localhost`, GitHub Pages, and other domains have separate browser storage. |
 | Print layout looks different | Use the browser print preview, choose A4 where relevant, and review scale and margins before printing. |
 

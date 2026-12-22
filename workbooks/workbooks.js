@@ -537,19 +537,23 @@ document.addEventListener('backup:restored', () => {
 setToday();
 applyPersonalWorkbook(readPersonalWorkbook());
 updateLearnerFields();
-try {
-  const incoming = JSON.parse(sessionStorage.getItem('inkback-workbook-draft') || 'null');
-  if (incoming && typeof incoming.message === 'string') {
-    textControl.value = incoming.message.slice(0, 700);
-    sessionStorage.removeItem('inkback-workbook-draft');
-    workbookTitle = incoming.source === 'home' ? 'My own practice' : 'A page from Scan';
-    if (handwritingFonts.includes(incoming.font)) fontControl.value = incoming.font;
-    else if (/[अ-ह]/.test(incoming.message)) fontControl.value = 'Kalam';
-    // Keep the last saved workbook intact until the user edits this preview.
+const incoming = window.InkbackDrafts.take('workbook');
+if (incoming) {
+  textControl.value = incoming.message;
+  workbookTitle = incoming.source === 'home' ? 'My own practice' : 'A page from Scan';
+  if (incoming.source === 'journey' && Number.isInteger(incoming.day)) {
+    workbookTitle = 'Day ' + incoming.day + ' practice';
+    traceControl.value = 'light';
+    repeatControl.value = '4';
+    lineControl.value = 'ruled';
+    sizeControl.value = '32';
   }
-} catch (error) {
-  // The custom workbook remains empty and ready if session storage is unavailable.
+  if (handwritingFonts.includes(incoming.font)) fontControl.value = incoming.font;
+  else if (/[अ-ह]/.test(incoming.message)) fontControl.value = 'Kalam';
 }
 updateLibrary();
 updatePreview();
+if (incoming) {
+  makerStatus.textContent += ' Edit this sheet to replace your saved workbook, or reload to return to it.';
+}
 })();

@@ -208,13 +208,26 @@
         </div>
         <div class="lesson-layout">
           <div class="lesson-copy">
-            <h2 id="lesson-title">Grip, posture + basic strokes</h2>
+            <h2 id="lesson-title" tabindex="-1">Grip, posture + basic strokes</h2>
             <p class="lesson-overview" id="lesson-overview">Settle into a position that lets your hand move without strain. A relaxed grip and a few steady lines make a comfortable base for everything that follows.</p>
             <p class="goal-tip" id="goal-tip"></p>
             <div class="lesson-task">
               <p class="eyebrow">TODAY’S PRACTICE</p>
               <p id="lesson-focus">Write a few relaxed lines and notice what feels comfortable.</p>
             </div>
+            <section class="copy-task" aria-labelledby="copy-title">
+              <h3 id="copy-title">Copy, compare and rewrite</h3>
+              <p class="copy-example" id="copy-example"></p>
+              <ol>
+                <li>Copy the example once at your usual pace.</li>
+                <li id="copy-cue"></li>
+                <li>Write it again. Circle the clearest part of your second attempt.</li>
+              </ol>
+              <button class="button button-outline" id="copy-workbook" type="button">
+                Make a tracing sheet ↗
+              </button>
+              <p role="status" id="copy-status"></p>
+            </section>
             <div class="stroke-demo-card">
               <div class="stroke-demo-heading">
                 <h3>Try one slow stroke</h3>
@@ -259,6 +272,7 @@
               <p class="upload-status" id="lesson-photo-status" role="status" aria-live="polite">No photo saved for this day.</p>
             </div>
             <button class="button button-primary practice-done" id="practice-done" type="button"><span id="practice-done-label">Finish Day 1’s practice</span><span aria-hidden="true">✓</span></button>
+            <button class="button button-yellow" id="continue-lesson" type="button" hidden></button>
             <p class="practice-feedback" id="practice-feedback" role="status" aria-live="polite"></p>
           </aside>
         </div>
@@ -305,7 +319,9 @@
       <h1 id="print-title">Grip, posture + basic strokes</h1>
       <p id="print-overview">Settle into a position that lets your hand move without strain.</p>
       <div class="print-focus"><strong>Today's focus</strong><span id="print-focus-text">A relaxed grip and a few steady lines.</span></div>
-      <p class="print-prompt">Go slowly. Leave room to breathe between each line.</p>
+      <p class="copy-example" id="print-example"></p>
+      <p id="print-cue"></p>
+      <p class="print-prompt">Copy once, compare and rewrite. Circle the clearest part of your second attempt.</p>
       <div class="print-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <p class="print-reflection">One thing I noticed: __________________________________________________________</p>
     </section>
@@ -319,6 +335,7 @@
   <p class="visually-hidden" id="media-note">Images are processed in your browser. No image is sent over the network.</p>
   <script src="../script.js"></script>
   <script src="../backup.js"></script>
+  <script src="./lines.js"></script>
   <script src="./journey.js"></script>
 </body>
 </html>

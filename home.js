@@ -10,12 +10,11 @@
   const makeSheet = document.getElementById('make-sheet');
   makeSheet.addEventListener('click', () => {
     try {
-      sessionStorage.setItem('inkback-workbook-draft', JSON.stringify({
+      window.InkbackDrafts.send('workbook', {
         message: input.value.trim(),
         font: style.value,
         source: 'home'
-      }));
-      location.assign('workbooks/#workbook-maker');
+      });
     } catch {
       status.textContent = 'Browser storage is unavailable. Copy your words into Workbooks to continue.';
     }

@@ -285,14 +285,17 @@
     setStatus('Your editable text file is ready to keep.', 'success');
   }
 
-  function sendWords(storageKey, destination, label) {
+  function sendWords(tool) {
     const words = textArea.value.trim();
     if (!words) return;
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify({ message: words }));
-      setStatus(`Opening ${label} with your edited text…`, 'success');
-      window.location.href = destination;
+      window.InkbackDrafts.send(tool, { message: words, source: 'scan' });
     } catch (error) {
+      if (error instanceof RangeError) {
+        setStatus(error.message + ' Keep a copy with Download text before shortening it.', 'error');
+        textArea.focus();
+        return;
+      }
       textArea.focus();
       textArea.select();
       setStatus('This browser blocked the handoff. Your text is selected; copy it before opening the next tool.', 'error');
@@ -320,8 +323,8 @@
   copyButton.addEventListener('click', copyText);
   textDownloadButton.addEventListener('click', downloadText);
   imageDownloadButton.addEventListener('click', downloadImage);
-  $('#scan-to-write').addEventListener('click', () => sendWords('inkback-write-text-draft', '../write/', 'Write'));
-  $('#scan-to-workbook').addEventListener('click', () => sendWords('inkback-workbook-draft', '../workbooks/#workbook-maker', 'Workbooks'));
+  $('#scan-to-write').addEventListener('click', () => sendWords('letter'));
+  $('#scan-to-workbook').addEventListener('click', () => sendWords('workbook'));
 
   resetButton.addEventListener('click', () => {
     resetAdjustments();

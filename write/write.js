@@ -701,14 +701,10 @@ window.addEventListener('pagehide', () => {
   if (state.photoUrl) URL.revokeObjectURL(state.photoUrl);
 });
 if (document.fonts?.ready) document.fonts.ready.then(scheduleRender);
-try {
-  const incoming = JSON.parse(sessionStorage.getItem('inkback-write-text-draft') || 'null');
-  if (incoming && typeof incoming.message === 'string') {
-    messageInput.value = incoming.message.slice(0, Number(messageInput.maxLength) || 8000);
-    sessionStorage.removeItem('inkback-write-text-draft');
-  }
-} catch (error) {
-  // The blank writing page remains available if this browser blocks session storage.
+const incoming = window.InkbackDrafts.take('letter');
+if (incoming) {
+  messageInput.value = incoming.message;
+  if (/[अ-ह]/.test(incoming.message)) $('[data-style="hindi"]').click();
 }
 updateOutputs();
 renderPages();

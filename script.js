@@ -33,6 +33,46 @@
   document.addEventListener('focusin', closeOutside);
   matchMedia('(max-width: 820px)').addEventListener('change', () => setMenu(false));
 
+  // Drafts cross a single navigation in this tab. Keep personal text out of URLs.
+  const root = new URL('.', document.currentScript.src);
+  const destinations = {
+    workbook: {
+      key: 'inkback-workbook-draft',
+      path: 'workbooks/#workbook-maker',
+      limit: 700
+    },
+    letter: {
+      key: 'inkback-write-text-draft',
+      path: 'write/',
+      limit: 8000
+    }
+  };
+
+  window.InkbackDrafts = {
+    send(tool, draft) {
+      const { key, path, limit } = destinations[tool];
+      if (draft.message.length > limit) {
+        throw new RangeError('Choose up to ' + limit + ' characters to send.');
+      }
+      sessionStorage.setItem(key, JSON.stringify(draft));
+      location.assign(new URL(path, root));
+    },
+
+    take(tool) {
+      const { key, limit } = destinations[tool];
+      try {
+        const value = sessionStorage.getItem(key);
+        if (!value) return null;
+        sessionStorage.removeItem(key);
+        const draft = JSON.parse(value);
+        if (typeof draft?.message !== 'string' || draft.message.length > limit) return null;
+        return draft;
+      } catch {
+        return null;
+      }
+    }
+  };
+
   // Resolve against the shared script, including on /write/index.html and project hosts.
   const journey = new URL('journey/', document.currentScript.src);
   function updateJourneyLinks() {
