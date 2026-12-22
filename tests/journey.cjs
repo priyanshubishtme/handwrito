@@ -80,7 +80,7 @@ withSite(async page => {
     await stop(day).evaluate(button => button.click());
     examples.add(await checkLesson(page, day, 'en'));
   }
-  assert.equal(examples.size, 30);
+  assert.equal(examples.size, 29, 'Day 30 repeats the Day 1 benchmark');
   const model = await page.textContent('#copy-example');
   await page.click('#copy-workbook');
   await page.waitForURL('**/workbooks/#workbook-maker');
@@ -104,7 +104,7 @@ withSite(async page => {
     assert.ok(await page.isVisible('#continue-lesson'));
     if (day < 30) await page.locator('#continue-lesson').evaluate(button => button.click());
   }
-  assert.equal(examples.size, 30);
+  assert.equal(examples.size, 29, 'Day 30 repeats the Day 1 benchmark');
   assert.match(await page.textContent('#continue-lesson'), /Review/);
   await page.reload();
   assert.equal(await page.locator('.journey-stop.is-complete').count(), 30);

@@ -21,7 +21,10 @@ window.InkbackPlan = (() => {
 
   function show(id, update = true) {
     if (!Object.hasOwn(views, id)) id = 'lesson';
-    if (id === 'welcome-setup' && setupLocked) id = 'lesson';
+    if (id === 'welcome-setup' && setupLocked) {
+      id = 'lesson';
+      if (!update) history.replaceState(null, '', '#lesson');
+    }
     for (const [key, selectors] of Object.entries(views)) {
       for (const selector of selectors) {
         const dayOneUsesSnapshot = selector === '.photos-practice-section' && document.body.classList.contains('hide-practice-photo');
@@ -105,12 +108,10 @@ window.InkbackPlan = (() => {
 
   function lockSetup(locked) {
     setupLocked = Boolean(locked);
-    const tab = document.querySelector('#setup-tab');
     const form = document.querySelector('#setup-form');
-    if (tab) {
-      tab.setAttribute('aria-disabled', String(setupLocked));
-      tab.querySelector('.setup-lock').textContent = setupLocked ? '· locked' : '· first visit';
-    }
+    const tab = document.querySelector('#setup-tab');
+    tab.hidden = setupLocked;
+    tab.setAttribute('aria-disabled', String(setupLocked));
     if (form) {
       form.querySelectorAll('input, select, button').forEach(control => { control.disabled = setupLocked; });
       form.setAttribute('aria-disabled', String(setupLocked));

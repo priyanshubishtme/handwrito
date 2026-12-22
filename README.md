@@ -28,7 +28,7 @@ Run the server from the repository root so feature folders and shared files reso
 | --- | --- |
 | **Home** | Begin with the 30-day Journey, browse printable workbooks, or make a personal workbook. The animated pen effect is limited to Home. |
 | **Write** | Arrange text on handwriting-style paper, adjust the page, add a doodle or photo, and print or download the result. |
-| **Journey** | Follow 30 short practice sessions across seven handwriting skills. Keep dated progress, notes, self-checks, and optional practice photos. |
+| **Journey** | Choose 30 days of neat handwriting or faster handwriting. Each course has six chapters, timed practice and links to video demonstrations. Keep dated progress, notes, self-checks, and optional practice photos. |
 | **Workbooks** | Browse printable practice for letters, cursive, numbers, words, and sentences, or make a multi-page workbook from your own text. |
 | **Scan** | Clean up a photographed page, optionally run English OCR, edit the extracted text, or keep the cleaned page as an image. |
 | **Backup** | Transfer selected records or photos between browsers. |
@@ -37,7 +37,9 @@ The shared navigation links to all six pages. The layout adapts to mobile screen
 
 ## Practise a line
 
-Pick a goal in Journey. Copy the model on paper, read the day’s cue and rewrite it. **Make a tracing sheet** opens the same example in Workbooks. Choose cursive, semi-cursive or BCR print independently of speed or neatness. An optional photo of multiple lines suggests workbook spacing based on the visible ink bands. Mark a lesson complete to unlock a shortcut to the next unfinished day. You can revisit any day from the map.
+Pick a goal in Journey. Copy the model on paper, read the day’s cue and rewrite it. **Make a tracing sheet** opens the same example in Workbooks. Choose cursive, semi-cursive or BCR print independently of speed or neatness. An optional photo of multiple lines suggests workbook spacing based on the visible ink bands. Mark a lesson complete to unlock a shortcut to the next unfinished day. You can revisit any day from Lessons.
+
+The neatness course works on size, shape, spacing and line placement. See [Oxford Health’s handwriting guide](https://oxfordhealth.nhs.uk/wp-content/uploads/sites/22/2021/08/Handwriting-the-7-Ss.pdf). The speed course uses short transcription rounds and self-review, drawing on [research on handwriting fluency in school-age learners](https://pmc.ncbi.nlm.nih.gov/articles/PMC9204270/). Record the number of complete, readable words you wrote in one minute. Days 1 and 30 use the same text for comparison. Counts are self-reported and travel in the Journey backup. Video links open YouTube only when selected.
 
 Workbooks previews incoming text from Journey, Home and Scan without replacing your saved sheet. Editing the preview saves it in place of the previous workbook. Reload before editing to return to the saved sheet.
 

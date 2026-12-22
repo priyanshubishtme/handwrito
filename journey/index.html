@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../fonts/fonts.css">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="./journey.css">
+  <link rel="stylesheet" href="./journey.css?v=courses">
   <link rel="stylesheet" href="../tools-layout.css" media="screen">
 </head>
 <body class="journey-page">
@@ -38,7 +38,7 @@
         <a href="#the-journey">Lessons</a>
         <a href="#progress">Progress</a>
         <a href="#photos">Photos</a>
-        <a href="#welcome-setup" id="setup-tab">Setup <span class="setup-lock" aria-hidden="true">· first visit</span></a>
+        <a href="#welcome-setup" id="setup-tab">Setup</a>
       </nav>
     </div>
     <p class="wrap" id="storage-note" role="status"></p>
@@ -46,8 +46,8 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Guided practice</p>
         <h2 id="journey-title">Your next step</h2>
-        <p class="hero-description">Start with basic strokes and work up to sentences. Choose a daily goal, print a lesson and compare your pages over time.</p>
-        <a class="button button-primary" href="#the-journey">View all lessons <span aria-hidden="true">↓</span></a>
+        <p class="hero-description">Choose a lesson to revisit or pick up where you left off.</p>
+        <a class="button button-primary" href="#the-journey">View all lessons <span aria-hidden="true">→</span></a>
       </div>
       <aside class="daily-card" aria-labelledby="daily-title">
         <div class="daily-card-top">
@@ -65,13 +65,29 @@
       <div class="setup-card">
         <div class="setup-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A STARTING POINT, NOT A TEST</p>
-            <h2 id="setup-title" tabindex="-1">Choose your practice plan</h2>
-            <p>Choose the handwriting style and practice goal you want to carry through all 30 lessons. To change them later, start a new path from Progress.</p>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> 30 days · 6 chapters</p>
+            <h2 id="setup-title" tabindex="-1">What’s your <em>goal?</em></h2>
           </div>
-          <span class="setup-doodle" aria-hidden="true">✎</span>
+          <p>Pick one course and a writing style for all 30 lessons. Start a new path from Progress to switch.</p>
         </div>
         <form id="setup-form">
+          <fieldset class="choice-group course-pick">
+            <legend class="visually-hidden">Choose your course</legend>
+            <div class="goal-options">
+              <label class="choice-card">
+                <input type="radio" name="goal" value="neater" checked required>
+                <span class="course-art" aria-hidden="true">Aa</span>
+                <span class="choice-title">Neat handwriting</span>
+                <span class="choice-detail">Shape letters, even out gaps and keep lines straight. Compare two pages side by side.</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="goal" value="faster">
+                <span class="course-art quick" aria-hidden="true">Aa</span>
+                <span class="choice-title">Faster handwriting</span>
+                <span class="choice-detail">Practise phrases and timed notes. Track how many clear words you write in a minute.</span>
+              </label>
+            </div>
+          </fieldset>
           <fieldset class="choice-group">
             <legend>Handwriting style</legend>
             <div class="goal-options hands">
@@ -92,25 +108,8 @@
               </label>
             </div>
           </fieldset>
-          <fieldset class="choice-group">
-            <legend>My handwriting goal</legend>
-            <div class="goal-options">
-              <label class="choice-card">
-                <input type="radio" name="goal" value="neater" required checked>
-                <span class="choice-mark" aria-hidden="true"></span>
-                <span class="choice-title">Neater</span>
-                <span class="choice-detail">Clear, easy-to-read writing</span>
-              </label>
-              <label class="choice-card">
-                <input type="radio" name="goal" value="faster">
-                <span class="choice-mark" aria-hidden="true"></span>
-                <span class="choice-title">Faster</span>
-                <span class="choice-detail">A comfortable everyday pace</span>
-              </label>
-            </div>
-          </fieldset>
           <fieldset class="choice-group minutes-group">
-            <legend>My daily practice goal</legend>
+            <legend>Daily practice time</legend>
             <div class="minutes-options">
               <label><input type="radio" name="minutes" value="5" required><span>5 minutes</span></label>
               <label><input type="radio" name="minutes" value="10" checked><span>10 minutes</span></label>
@@ -129,7 +128,7 @@
               <option value="compact">Compact · more repetitions</option>
             </select>
           </details>
-          <button class="button button-yellow" type="submit">Save my starting point <span aria-hidden="true">↗</span></button>
+          <button class="button button-yellow" type="submit">Start my course <span aria-hidden="true">↗</span></button>
         </form>
       </div>
     </section>
@@ -162,6 +161,7 @@
           <p id="streak-note">Begin whenever you’re ready.</p>
         </div>
       </div>
+      <p class="pace-summary" id="pace-summary" hidden></p>
       <div class="practice-record" aria-labelledby="record-title">
         <div class="record-heading">
           <div>
@@ -180,7 +180,7 @@
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR DAY 1 SNAPSHOT</p>
           <h2 id="day-one-title">Start with a line <em>of your own.</em></h2>
         </div>
-        <p class="section-intro">A first page isn’t a before picture to judge. It’s a kind little record of where you began.</p>
+        <p class="section-intro">Save your first attempt here. You can compare it with your latest page on Home.</p>
       </div>
       <div class="day-one-grid">
         <div class="sample-paper paper">
@@ -189,7 +189,7 @@
             <span aria-hidden="true">✳</span>
           </div>
           <p class="sample-sentence" id="sample-sentence">A small step still moves me forward.</p>
-          <p class="sample-caption">Write it once in your natural hand. Your own favourite sentence works just as well.</p>
+          <p class="sample-caption">Keep this line for your final lesson. Use the same words on Day 30.</p>
           <span class="sample-sign" aria-hidden="true">begin anywhere</span>
         </div>
         <div class="day-one-upload upload-card">
@@ -226,10 +226,10 @@
     <section class="map-section wrap" id="the-journey" aria-labelledby="map-title">
       <div class="section-heading map-heading">
         <div>
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> THE PATH IS YOURS</p>
-          <h2 id="map-title">Thirty days. <em>Seven skills.</em></h2>
+          <p class="eyebrow" id="chapter-label"></p>
+          <h2 id="map-title">Your <em>lessons.</em></h2>
         </div>
-        <p class="section-intro">Move from comfortable strokes to clear letters, steady spacing, and writing you can use every day. Each group shows its lessons and progress, so you can see what you have practised and what comes next.</p>
+        <button class="button button-yellow" id="resume" type="button"></button>
       </div>
       <div class="map-board" role="group" aria-label="Thirty handwriting practice sessions grouped by skill">
         <div class="journey-phases" id="journey-days"></div>
@@ -240,78 +240,76 @@
     <section class="lesson-section wrap" id="lesson" aria-labelledby="lesson-title">
       <div class="lesson-shell">
         <div class="lesson-topline">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR PRACTICE DESK</p>
-          <span class="lesson-step" id="lesson-step">DAY 01 / 30</span>
+          <a class="eyebrow" href="#the-journey" id="lesson-course"></a>
+          <span class="lesson-step" id="lesson-step"></span>
         </div>
         <div class="lesson-layout">
           <div class="lesson-copy">
-            <h2 id="lesson-title" tabindex="-1">Grip, posture + basic strokes</h2>
-            <p class="lesson-overview" id="lesson-overview">Settle into a position that lets your hand move without strain. A relaxed grip and a few steady lines make a comfortable base for everything that follows.</p>
-            <p class="goal-tip" id="goal-tip"></p>
-            <div class="lesson-task">
-              <p class="eyebrow">TODAY’S PRACTICE</p>
-              <p id="lesson-focus">Write a few relaxed lines and notice what feels comfortable.</p>
-            </div>
+            <h2 id="lesson-title" tabindex="-1"></h2>
+            <p class="lesson-overview" id="lesson-focus"></p>
             <section class="copy-task" aria-labelledby="copy-title">
-              <h3 id="copy-title">Copy, compare and rewrite</h3>
+              <h3 class="eyebrow" id="copy-title">Your practice line</h3>
               <p class="copy-example" id="copy-example"></p>
-              <ol>
-                <li>Copy the example once at your usual pace.</li>
-                <li id="copy-cue"></li>
-                <li>Write it again. Circle the clearest part of your second attempt.</li>
-              </ol>
-              <button class="button button-outline" id="copy-workbook" type="button">
-                Make a tracing sheet ↗
-              </button>
+              <div class="sheet-actions">
+                <button class="button button-primary" id="copy-workbook" type="button">Make a tracing sheet ↗</button>
+                <button class="button button-outline" id="print-sheet-button" type="button">Print lesson</button>
+              </div>
               <p role="status" id="copy-status"></p>
             </section>
+            <div class="method">
+              <h3>Why this works</h3>
+              <p id="lesson-overview"></p>
+              <a class="watch" id="video-link" target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">▶</span>
+                <span><strong id="video-name"></strong><small id="video-credit"></small></span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
             <details class="stroke-demo-card practice-extra">
-              <summary>See a guided stroke</summary>
-              <button class="text-button" id="replay-stroke" type="button">Play again</button>
-              <p class="stroke-instruction" id="stroke-instruction">Move from your shoulder or forearm for a long, easy line.</p>
-              <svg class="stroke-demo" id="stroke-demo" viewBox="0 0 240 120" role="img" aria-label="An animated handwriting practice stroke">
-                <path id="stroke-demo-path" d="M24 83 C62 82 88 80 126 79 S184 78 216 76"></path>
+              <summary>Warm up your pen</summary>
+              <button class="text-button" id="replay-stroke" type="button">Replay</button>
+              <p class="stroke-instruction">Follow the curve with a light touch. Repeat twice on paper.</p>
+              <svg class="stroke-demo" id="stroke-demo" viewBox="0 0 240 120" role="img" aria-label="A row of connected arches">
+                <path id="stroke-demo-path" d="M18 82 Q42 12 58 62 T98 62 T138 62 T178 62 Q192 104 222 62"></path>
               </svg>
             </details>
           </div>
           <aside class="practice-side" aria-label="Practice and self-check">
+            <section class="round" aria-labelledby="round-label">
+              <p class="eyebrow" id="round-label"></p>
+              <div class="time-controls">
+                <span id="clock" role="timer">01:00</span>
+                <button class="button button-yellow" type="button" id="timer-toggle">Start</button>
+                <button class="text-button" id="timer-reset" type="button">Reset</button>
+              </div>
+              <p role="status" id="timer-status"></p>
+              <div id="speed-record" hidden>
+                <label for="word-count">Readable words in one minute</label>
+                <input id="word-count" type="number" min="0" max="300" step="1" placeholder="Count">
+                <p id="pace-tip" role="status"></p>
+              </div>
+            </section>
             <div class="self-check-card">
-              <p class="eyebrow">COMPARE WITH KINDNESS</p>
-              <h3>What to notice</h3>
-              <p>After your first copy, compare one small detail. Rewrite the example and notice what changed.</p>
-              <ul class="notice-list" id="mistakes-list">
-                <li>Squeezing the pen until your fingers tire.</li>
-                <li>Leaning close or twisting your wrist to reach the line.</li>
-                <li>Rushing the first few strokes.</li>
-              </ul>
-              <p class="eyebrow self-check-label">YOUR SELF-CHECK</p>
+              <h3>Compare &amp; rewrite</h3>
+              <p id="copy-cue"></p>
               <label class="check-row"><input type="checkbox" data-check="evenSize"><span class="fake-check" aria-hidden="true"></span><span>My letters feel an even size</span></label>
               <label class="check-row"><input type="checkbox" data-check="slant"><span class="fake-check" aria-hidden="true"></span><span>My slant feels consistent</span></label>
               <label class="check-row"><input type="checkbox" data-check="onLine"><span class="fake-check" aria-hidden="true"></span><span>My writing sits on the line</span></label>
               <label class="check-row"><input type="checkbox" data-check="spacing"><span class="fake-check" aria-hidden="true"></span><span>My spacing feels comfortable</span></label>
-              <p class="self-check-note">No scores, camera analysis, or right answers — just your own observations.</p>
             </div>
-            <div class="practice-note-card">
-              <label class="eyebrow" for="practice-note">A NOTE TO YOURSELF</label>
-              <textarea id="practice-note" rows="4" maxlength="500" placeholder="What felt comfortable today? What would you like to remember?" aria-describedby="practice-note-help practice-note-status"></textarea>
-              <p class="note-help" id="practice-note-help">Optional reflection · up to 500 characters · saved locally and included in your backup.</p>
-              <p class="note-status" id="practice-note-status" role="status" aria-live="polite">Your note will stay with this practice day.</p>
-            </div>
+            <details class="practice-note-card" open>
+              <summary>My notes</summary>
+              <label class="visually-hidden" for="practice-note">Lesson note</label>
+              <textarea id="practice-note" maxlength="500" placeholder="What changed on the second try?"></textarea>
+              <p class="note-status" id="practice-note-status" role="status"></p>
+            </details>
             <button class="button button-primary practice-done" id="practice-done" type="button"><span id="practice-done-label">Finish Day 1’s practice</span><span aria-hidden="true">✓</span></button>
             <button class="button button-yellow" id="continue-lesson" type="button" hidden></button>
             <p class="practice-feedback" id="practice-feedback" role="status" aria-live="polite"></p>
           </aside>
         </div>
-        <div class="print-row">
-          <div>
-            <h3>Your practice sheet</h3>
-            <p>Print this lesson’s focus and a few quiet lines to practise on.</p>
-          </div>
-          <button class="button button-yellow" id="print-sheet-button" type="button">Print this sheet <span aria-hidden="true">↗</span></button>
-        </div>
       </div>
     </section>
-
 
     <section class="print-only" id="print-sheet" aria-label="Printable handwriting practice sheet">
       <p class="print-brand">INKBACK · YOUR JOURNEY</p>
@@ -321,7 +319,7 @@
       <div class="print-focus"><strong>Today's focus</strong><span id="print-focus-text">A relaxed grip and a few steady lines.</span></div>
       <p class="copy-example" id="print-example"></p>
       <p id="print-cue"></p>
-      <p class="print-prompt">Copy once, compare and rewrite. Circle the clearest part of your second attempt.</p>
+      <p class="print-prompt">Review your first attempt, then try again.</p>
       <div class="print-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <p class="print-reflection">One thing I noticed: __________________________________________________________</p>
     </section>
@@ -332,9 +330,9 @@
   <p class="visually-hidden" id="media-note">Images are processed in your browser. No image is sent over the network.</p>
   <script src="../script.js"></script>
   <script src="../backup.js"></script>
-  <script src="./plan.js"></script>
-  <script src="./lines.js"></script>
+  <script src="./plan.js?v=courses"></script>
+  <script src="./courses.js"></script>
   <script src="../tracing.js"></script>
-  <script src="./journey.js"></script>
+  <script src="./journey.js?v=courses"></script>
 </body>
 </html>

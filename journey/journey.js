@@ -8,147 +8,9 @@
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   };
 
-  // Thirty short sessions revisit seven core skills, building from comfortable movement to everyday writing.
-  const themes = [
-    {
-      id: 1,
-      name: 'Grip, posture + basic strokes',
-      overview: 'Start with comfort: a relaxed grip, a steady writing position, and gentle movements. There is no need to press hard or make a perfect line.',
-      path: 'M24 83 C62 82 88 80 126 79 S184 78 216 76',
-      mistakes: ['Squeezing the pen until your fingers tire.', 'Leaning close or twisting your wrist to reach the line.', 'Rushing the first few strokes.'],
-      sessions: [
-        { title: 'Settle into your writing space', instruction: 'Let your shoulders drop and make one easy line from left to right.', focus: 'Set up comfortably, then write three slow lines. Notice how your hand feels rather than judging the result.' },
-        { title: 'Find a lighter grip', instruction: 'Hold the pen softly enough that your fingers can still move.', focus: 'Write a short row of loops or lines. Pause once to loosen your fingers and continue with less pressure.' },
-        { title: 'Follow a steady baseline', instruction: 'Let your forearm guide a line that travels at an easy pace.', focus: 'Write one short sentence on lined paper. Notice whether your words stay near the line without forcing them.' },
-        { title: 'Make a calm stroke pattern', instruction: 'Repeat one simple stroke at the same relaxed speed.', focus: 'Make a row of gentle curves, then a row of straight strokes. Keep the movement comfortable and unhurried.' }
-      ]
-    },
-    {
-      id: 2,
-      name: 'Lowercase grouped shapes',
-      overview: 'Build lowercase letters from familiar families: round shapes, arches, tall stems, and letters that drop below the line. Work on one movement at a time.',
-      path: 'M111 83 C74 83 56 69 58 48 C60 27 91 23 109 38 C126 52 119 73 109 82 C98 93 79 83 83 67 C87 52 107 47 125 54 C145 62 158 71 174 74 C190 78 204 77 217 75',
-      mistakes: ['Making round letters too narrow or too large beside their neighbours.', 'Lifting the pen when a relaxed continuous movement feels comfortable.', 'Pressing harder at the top of each curve.'],
-      sessions: [
-        { title: 'Round letters, one easy oval', instruction: 'Trace a loose oval, then let it close without a sharp corner.', focus: 'Practise a small row of o, a, and e. Aim for a similar, comfortable height rather than identical shapes.' },
-        { title: 'Arches with a soft rhythm', instruction: 'Move up and over each arch without tightening your fingers.', focus: 'Write a few rows of n, m, and h. Keep the arches relaxed and leave each letter enough room.' },
-        { title: 'Tall stems that feel even', instruction: 'Start near the top and bring each stem down with light pressure.', focus: 'Practise l, t, and k beside short letters. Notice the height difference without making the tall letters tower.' },
-        { title: 'Letters that dip below the line', instruction: 'Let the descender travel down and return without a sharp tug.', focus: 'Write g, y, and j on a line. Give each tail space so it does not run into the next line.' },
-        { title: 'Mix the lowercase families', instruction: 'Move from one familiar shape to the next at a steady pace.', focus: 'Write a short row using round, arched, tall, and descending letters. Choose one shape to make a little clearer.' }
-      ]
-    },
-    {
-      id: 3,
-      name: 'Capitals + numbers',
-      overview: 'Practise clear capitals and numerals that sit comfortably beside lowercase writing. Keep them distinct and readable without making them dominate the line.',
-      path: 'M37 90 L83 28 L121 88 M57 63 L105 63 C128 63 141 51 137 39 C132 24 105 26 99 42 C90 67 119 82 149 77 C173 72 188 61 207 42',
-      mistakes: ['Making every capital much taller than it needs to be.', 'Crowding numbers or punctuation into the next word.', 'Changing the slant halfway through a line.'],
-      sessions: [
-        { title: 'Capitals with a clear size', instruction: 'Begin each capital deliberately, then return to your usual lowercase height.', focus: 'Write your name three times. Keep the first capital clear and let the rest of the word feel natural.' },
-        { title: 'Start names with confidence', instruction: 'Give the first letter a clear beginning without adding extra decoration.', focus: 'Write a few familiar names or places. Compare the capital with the lowercase letters beside it.' },
-        { title: 'Numbers with breathing room', instruction: 'Give each numeral its own space and keep the movement unhurried.', focus: 'Write a short date or a few numbers twice. Check that 1, 4, and 7 (or your own tricky numerals) stay easy to tell apart.' },
-        { title: 'Capitals and numbers in a line', instruction: 'Pause briefly before a capital or number, then return to your normal rhythm.', focus: 'Write a simple sentence that includes a name and a number. Keep both clear and comfortably sized.' }
-      ]
-    },
-    {
-      id: 4,
-      name: 'Joins',
-      overview: 'Explore smooth links between letters without forcing every pair together. A natural pen lift is useful whenever a join feels awkward or unclear.',
-      path: 'M22 77 C34 77 35 44 49 44 C63 44 52 80 66 80 C80 80 79 40 94 40 C109 40 99 76 113 76 C127 76 129 48 143 48 C157 48 150 78 164 78 C179 78 181 55 198 55 C207 55 211 62 218 66',
-      mistakes: ['Forcing every pair of letters into a join.', 'Pulling the next letter so close that it loses its shape.', 'Speeding up before the movement feels familiar.'],
-      sessions: [
-        { title: 'Connect two familiar letters', instruction: 'Let one letter flow into the next only when the movement feels easy.', focus: 'Choose two familiar pairs such as in, an, or th. Repeat each slowly and keep both letter shapes readable.' },
-        { title: 'Join a curve to a stem', instruction: 'Carry the exit of a round shape gently toward the next stem.', focus: 'Practise pairs such as ar, on, or um. Notice where your pen naturally wants to lift.' },
-        { title: 'Choose when to lift the pen', instruction: 'Pause and lift whenever a continuous join would feel cramped.', focus: 'Write a few short words twice: once with your natural lifts and once with a comfortable join. Keep the clearer version.' },
-        { title: 'Find a connected rhythm', instruction: 'Let the rhythm stay even; do not let joining turn into rushing.', focus: 'Write one short line using only the joins that feel familiar. Keep the letter shapes open and distinct.' }
-      ]
-    },
-    {
-      id: 5,
-      name: 'Words + spacing',
-      overview: 'Comfortable spaces make writing easier to read. Notice the smaller gaps between letters and the slightly larger pause between separate words.',
-      path: 'M22 68 C43 68 48 52 61 52 C75 52 67 77 82 77 C96 77 102 54 116 54 C125 54 128 62 134 67 C148 67 153 49 167 49 C181 49 173 77 190 77 C202 77 207 69 218 67',
-      mistakes: ['Leaving no breathing room between separate words.', 'Making spaces so wide that a word looks split.', 'Changing letter size to fill the end of a line.'],
-      sessions: [
-        { title: 'Notice the gaps inside words', instruction: 'Give each letter room to be recognised without breaking the word apart.', focus: 'Write three short words and look at the gaps between their letters. Choose one word to rewrite with more even spacing.' },
-        { title: 'Give each word room', instruction: 'Pause gently between words, using a similar gap each time.', focus: 'Copy a short phrase twice. Look for a clear word-space that is wider than the gaps between letters.' },
-        { title: 'Keep spacing steady in a phrase', instruction: 'Let your hand keep a comfortable pace from one word to the next.', focus: 'Write a phrase with both short and long words. Notice whether the spaces stay comfortable across the whole line.' },
-        { title: 'Finish a line without crowding', instruction: 'Keep your usual letter size even when the line is nearly full.', focus: 'Write one sentence across a line. Leave a calm margin at the end instead of squeezing in the last word.' }
-      ]
-    },
-    {
-      id: 6,
-      name: 'Sentences + paragraphs',
-      overview: 'Bring your letters together in longer writing. A steady baseline, useful pauses, and room between lines can make a whole thought feel calm.',
-      path: 'M20 74 C35 73 39 45 52 45 C65 45 57 74 70 74 C83 74 89 51 103 51 C117 51 111 75 126 75 C140 75 145 54 159 54 C173 54 169 75 183 75 C198 75 204 62 218 60',
-      mistakes: ['Letting the last words get smaller as the line fills up.', 'Drifting above or below the writing line.', 'Forgetting that a short pause can make a long sentence easier.'],
-      sessions: [
-        { title: 'Copy one steady sentence', instruction: 'Carry a relaxed rhythm from the first word to the final punctuation.', focus: 'Copy one short sentence. Keep your letter size and baseline comfortable from beginning to end.' },
-        { title: 'Pause at punctuation', instruction: 'Let a small pause at punctuation help you reset, not rush ahead.', focus: 'Write two short sentences. Make the full stop or comma clear and notice how a pause changes your rhythm.' },
-        { title: 'Keep a second line aligned', instruction: 'Return to the next line with the same relaxed size and pace.', focus: 'Copy a sentence that takes two lines. Keep the second line easy to follow rather than squeezing it in.' },
-        { title: 'Give a paragraph a beginning', instruction: 'Leave a little space before the first word of a new paragraph.', focus: 'Write two related sentences on separate lines. Add a small indent before the second thought.' },
-        { title: 'Reread and rewrite one line', instruction: 'Read your line once, then choose one small change to try.', focus: 'Copy a short paragraph, reread it for comfort and clarity, then rewrite one line with your chosen adjustment.' }
-      ]
-    },
-    {
-      id: 7,
-      name: 'A real letter',
-      overview: 'Bring the skills together in writing that belongs to you. A note, message, list, or letter can be useful and personal without looking like a handwriting sample.',
-      path: 'M23 79 C38 79 44 52 58 52 C74 52 63 82 80 82 C96 82 101 37 119 37 C139 37 120 85 143 85 C163 85 157 56 175 56 C192 56 188 78 218 72',
-      mistakes: ['Trying to make the whole note look like a handwriting sample.', 'Overworking a flourish until it feels uncomfortable.', 'Judging today’s page against someone else’s style.'],
-      sessions: [
-        { title: 'Write a note to someone', instruction: 'Let one word have a little character, then return to your everyday hand.', focus: 'Write a few genuine lines to someone you care about. Aim for comfortable, readable writing—not a perfect page.' },
-        { title: 'Make a small thank-you', instruction: 'Keep the pace easy enough that each sentence sounds like you.', focus: 'Write a short thank-you note. Notice one skill from the journey that helped your hand feel more settled.' },
-        { title: 'Use your hand in daily life', instruction: 'Write naturally, lifting the pen or joining letters as you prefer.', focus: 'Make a real list, reminder, or message you can use today. Let usefulness matter more than appearance.' },
-        { title: 'Keep a page for your future self', instruction: 'Finish with a relaxed line and a kind thought about your progress.', focus: 'Write the same sentence you saved on Day 1, or a short note to your future self. Notice what feels different, with no score or judgment.' }
-      ]
-    }
-  ];
-
-  let nextDayId = 1;
-  const lessons = themes.flatMap(theme => theme.sessions.map(session => ({
-    id: nextDayId++,
-    themeId: theme.id,
-    themeName: theme.name,
-    title: session.title,
-    overview: theme.overview,
-    instruction: session.instruction,
-    focus: session.focus,
-    path: theme.path,
-    mistakes: theme.mistakes
-  })));
-  const totalDays = lessons.length;
-
-  const goalTips = {
-    neater: [
-      'Neater-writing focus: aim for a relaxed, repeatable movement rather than a perfect line.',
-      'Neater-writing focus: compare the height of a few familiar letters, not every tiny detail.',
-      'Neater-writing focus: give capitals and numerals enough room to stay clear.',
-      'Neater-writing focus: keep useful joins smooth, and lift the pen when that helps.',
-      'Neater-writing focus: look for a comfortable, repeatable gap between words.',
-      'Neater-writing focus: leave a little space at the edge of each line.',
-      'Neater-writing focus: a real note is a lovely place to use your clearer shapes.'
-    ],
-    cursive: [
-      'Cursive focus: let your fingers stay soft and begin with a few low-pressure curves.',
-      'Cursive focus: round shapes and arches are useful building blocks for connected writing.',
-      'Cursive focus: keep capitals distinct; not every capital needs a connecting flourish.',
-      'Cursive focus: a comfortable link matters more than joining every single letter.',
-      'Cursive focus: keep joins flowing while leaving a clear pause between words.',
-      'Cursive focus: find a steady rhythm that carries across a whole sentence.',
-      'Cursive focus: add only the flourishes that still feel natural in your note.'
-    ],
-    faster: [
-      'Everyday-pace focus: loosen your grip first; comfort is a better start than rushing.',
-      'Everyday-pace focus: familiar shapes can become quicker with small, easy repetitions.',
-      'Everyday-pace focus: make numbers and capitals simple enough to write without hesitation.',
-      'Everyday-pace focus: practise just a few joins at a time, then let the rhythm settle.',
-      'Everyday-pace focus: even word spaces help you keep a line moving without rereading.',
-      'Everyday-pace focus: take a breath at punctuation and keep the next phrase relaxed.',
-      'Everyday-pace focus: your useful everyday hand is the one you can keep comfortable.'
-    ],
-
-  };
+  const courses = window.InkbackCourses;
+  const totalDays = courses.neater.lessons.length;
+  let course, themes, lessons;
 
   const defaultState = {
     setupComplete: false,
@@ -207,9 +69,8 @@
       } else if (Array.isArray(parsed.completedStops)) {
         // Carry the old seven-stop progress forward as one completed intro session per skill.
         parsed.completedStops.forEach(stopId => {
-          const theme = themes.find(item => item.id === Number(stopId));
-          const firstSession = theme && lessons.find(lesson => lesson.themeId === theme.id);
-          if (firstSession) completedByDay.set(firstSession.id, { day: firstSession.id, date: '' });
+          const day = [1, 5, 10, 14, 18, 22, 27][Number(stopId) - 1];
+          if (day) completedByDay.set(day, { day, date: '' });
         });
       }
 
@@ -228,7 +89,7 @@
         ...defaultState,
         ...parsed,
         completedDays: [...completedByDay.values()].sort((a, b) => a.day - b.day),
-        completedStops: Array.isArray(parsed.completedStops) ? parsed.completedStops.filter(id => themes.some(theme => theme.id === Number(id))).map(Number) : [],
+        completedStops: Array.isArray(parsed.completedStops) ? parsed.completedStops.filter(id => Number(id) >= 1 && Number(id) <= 7).map(Number) : [],
         checks: parsed.checks && typeof parsed.checks === 'object' && !Array.isArray(parsed.checks) ? parsed.checks : {},
         notes,
         practiceDates: [...new Set(practiceDates)].sort()
@@ -266,7 +127,22 @@
   if (!Object.hasOwn(plan.scales, state.scale)) state.scale = 'normal';
   if (!['neater', 'faster'].includes(state.goal)) state.goal = 'neater';
 
-  // The shared backup file is optional while the rest of the page is being built.
+  const validCount = n => Number.isInteger(n) && n >= 0 && n <= 300;
+  state.counts = Object.fromEntries(Object.entries(state.counts || {}).filter(([key, n]) =>
+    /^[1-9][0-9]?$/.test(key) && Number(key) <= totalDays && validCount(n)));
+
+  function useCourse() {
+    course = courses[state.goal];
+    ({ themes, lessons } = course);
+    $('#journey-days').replaceChildren();
+    $('#sample-sentence').textContent = lessons[0].en;
+    $('#journey-title').textContent = course.name;
+    $('.journey-hero .hero-description').textContent = state.goal === 'neater'
+      ? 'Compare your first and final lines for changes in letter height, spacing and alignment.'
+      : 'Count readable words in one minute. Compare the same passage on Day 1 and Day 30.';
+  }
+  useCourse();
+
   const mediaReady = (async () => {
     const store = window.InkbackMedia;
     if (!store || typeof store.list !== 'function' || typeof store.save !== 'function' || typeof store.load !== 'function' || typeof store.remove !== 'function') {
@@ -403,7 +279,7 @@
     $('#setup-form').elements.hand.value = state.hand;
     $('#practice-scale').value = state.scale;
     $('#goal-summary').textContent = state.setupComplete
-      ? `${plan.hands[state.hand][0]} · ${state.minutes} minutes a day · ${state.goal} handwriting`
+      ? `${plan.hands[state.hand][0]} · ${state.minutes} minutes a day · ${course.name.toLowerCase()}`
       : 'Choose a focus whenever you’re ready.';
     $('#sample-sentence').style.fontFamily = plan.hands[state.hand][1];
     if (state.goal) {
@@ -417,73 +293,45 @@
 
   function renderJourneyMap() {
     const container = $('#journey-days');
+    const next = nextPracticeDay();
+    const complete = state.completedDays.length === totalDays;
+    $('#chapter-label').textContent = course.name + ' · ' + state.completedDays.length + ' / 30 complete';
+    $('#resume').textContent = complete ? 'Revisit Day 30 →' : 'Start Day ' + next.id + ' →';
     if (!container.children.length) {
-      const groups = themes.map(theme => {
-        const group = document.createElement('section');
-        group.className = 'theme-group';
-        group.dataset.themeId = String(theme.id);
-        const heading = document.createElement('div');
-        heading.className = 'theme-heading';
-        const headingCopy = document.createElement('div');
-        const title = document.createElement('h3');
-        title.textContent = theme.name;
-        const description = document.createElement('p');
-        description.className = 'theme-overview';
-        description.textContent = theme.overview;
-        headingCopy.append(title, description);
-        const count = document.createElement('span');
-        count.className = 'theme-count';
-        count.dataset.themeCount = String(theme.id);
-        heading.append(headingCopy, count);
-        const days = document.createElement('div');
-        days.className = 'theme-days';
-        lessons.filter(lesson => lesson.themeId === theme.id).forEach(lesson => {
+      for (const theme of themes) {
+        const group = document.createElement('details');
+        group.className = 'chapter';
+        group.innerHTML = '<summary><span class="unit"></span><strong></strong><span class="unit-count"></span></summary>';
+        $('.unit', group).textContent = String(theme.id).padStart(2, '0');
+        $('strong', group).textContent = theme.name;
+        for (const lesson of lessons.filter(item => item.themeId === theme.id)) {
           const button = document.createElement('button');
-          button.className = 'journey-stop';
           button.type = 'button';
-          button.dataset.dayId = String(lesson.id);
-          button.setAttribute('aria-pressed', 'false');
-          const number = document.createElement('span');
-          number.className = 'day-number';
-          number.textContent = `DAY ${String(lesson.id).padStart(2, '0')}`;
-          const name = document.createElement('span');
-          name.className = 'day-name';
-          name.textContent = lesson.title;
-          const focus = document.createElement('span');
-          focus.className = 'day-focus';
-          focus.textContent = lesson.focus;
-          const status = document.createElement('span');
-          status.className = 'day-status';
-          button.append(number, status, name, focus);
-          days.append(button);
-        });
-        group.append(heading, days);
-        return group;
-      });
-      container.append(...groups);
+          button.className = 'journey-stop';
+          button.dataset.dayId = lesson.id;
+          button.innerHTML = '<span class="number"></span><span class="topic"></span><span class="status"></span>';
+          $('.number', button).textContent = 'Day ' + lesson.id;
+          $('.topic', button).textContent = lesson.title;
+          group.append(button);
+        }
+        container.append(group);
+      }
     }
-
-    themes.forEach(theme => {
-      const themeLessons = lessons.filter(lesson => lesson.themeId === theme.id);
-      const completedCount = themeLessons.filter(lesson => completedDay(lesson.id)).length;
-      const count = $(`[data-theme-count="${theme.id}"]`);
-      if (count) count.textContent = `${completedCount}/${themeLessons.length} days`;
-    });
-
-    $$('.journey-stop').forEach(button => {
-      const day = Number(button.dataset.dayId);
-      const record = completedDay(day);
-      const next = nextPracticeDay().id === day;
-      const lesson = lessons[day - 1];
-      const status = $('.day-status', button);
-      button.classList.toggle('is-complete', Boolean(record));
-      button.classList.toggle('is-next', next && !record);
-      button.setAttribute('aria-pressed', String(day === selectedDay));
-      button.setAttribute('aria-label', `Day ${day}: ${lesson.title}${record ? `, completed${record.date ? ` on ${formatDate(record.date)}` : ''}` : next ? ', next practice' : ', not completed'}`);
-      if (next && !record) button.setAttribute('aria-current', 'step');
-      else button.removeAttribute('aria-current');
-      status.textContent = record ? 'Completed' : next ? 'Next practice' : 'Not yet done';
-    });
+    for (const [index, group] of $$('.chapter').entries()) {
+      const days = $$('.journey-stop', group);
+      let count = 0;
+      for (const button of days) {
+        const day = Number(button.dataset.dayId);
+        const done = Boolean(completedDay(day));
+        const current = !done && next.id === day;
+        if (done) count++;
+        button.classList.toggle('is-complete', done);
+        button.setAttribute('aria-current', current ? 'step' : 'false');
+        $('.status', button).textContent = done ? '✓ Done' : current ? 'Up next →' : '→';
+      }
+      $('.unit-count', group).textContent = count + ' / ' + days.length;
+      if (index + 1 === next.themeId) group.open = true;
+    }
   }
 
   function renderPracticeRecord() {
@@ -505,6 +353,9 @@
       const theme = document.createElement('small');
       theme.textContent = lesson.themeName;
       detail.append(title, theme);
+      if (validCount(state.counts[record.day])) {
+        theme.textContent += ' · ' + state.counts[record.day] + ' readable words/min';
+      }
       const note = (state.notes[String(record.day)] || '').trim();
       if (note) {
         const reflection = document.createElement('small');
@@ -541,6 +392,7 @@
     $('#next-practice-button').textContent = complete ? 'Revisit Day 30' : `Start Day ${next.id} practice`;
     renderJourneyMap();
     renderPracticeRecord();
+    renderPace();
     renderDailyPrompt();
   }
 
@@ -566,7 +418,7 @@
   }
 
   function renderCopyTask(day) {
-    const exercise = window.InkbackLines[day - 1];
+    const exercise = lessons[day - 1];
     const language = 'en';
     const font = plan.hands[state.hand][1];
     for (const sample of [$('#copy-example'), $('#print-example')]) {
@@ -576,7 +428,7 @@
       sample.dataset.font = font;
     }
     const renderRows = () => {
-      if (day !== selectedDay || $('#copy-example').dataset.font !== font) return;
+      if (exercise !== lessons[selectedDay - 1] || day !== selectedDay || $('#copy-example').dataset.font !== font) return;
       const layout = window.InkbackTracing.layout(font, 26);
       const prompts = layout.wrap(exercise[language]);
       $$('.print-lines > span').forEach((row, index) => {
@@ -608,6 +460,93 @@
     }
   }
 
+  const timeLabel = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  let countdown, deadline, remaining, audio;
+  // A short cue lets writers keep their eyes on the paper.
+  function chime() {
+    if (audio?.state !== 'running') return;
+    const tone = audio.createOscillator();
+    const gain = audio.createGain();
+    tone.frequency.value = 660;
+    gain.gain.value = .08;
+    gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .55);
+    tone.connect(gain).connect(audio.destination);
+    tone.start();
+    tone.stop(audio.currentTime + .56);
+  }
+
+  function resetTimer() {
+    clearInterval(countdown);
+    countdown = null;
+    const timed = state.goal === 'faster';
+    remaining = timed ? 60 : state.minutes * 60;
+    $('#round-label').textContent = timed ? 'One-minute round · ' + state.minutes + ' min session' : 'Practice timer';
+    $('#clock').textContent = timeLabel(remaining);
+    $('#timer-toggle').textContent = 'Start';
+    $('#timer-status').textContent = '';
+  }
+
+  function tick() {
+    remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    $('#clock').textContent = timeLabel(remaining);
+    if (remaining) return;
+    clearInterval(countdown);
+    countdown = null;
+    chime();
+    $('#timer-toggle').textContent = 'Again';
+    $('#timer-status').textContent = state.goal === 'faster'
+      ? 'Time’s up. Count only complete words you can read correctly.'
+      : 'Time’s up. Compare your first and last lines.';
+  }
+
+  $('#timer-toggle').addEventListener('click', () => {
+    if (countdown) {
+      tick();
+      if (!remaining) return;
+      clearInterval(countdown);
+      countdown = null;
+      $('#timer-toggle').textContent = 'Resume';
+    } else {
+      if (!remaining) resetTimer();
+      try {
+        audio ??= new AudioContext();
+        audio.resume().catch(() => {});
+      } catch { /* Keep the visual timer available. */ }
+      deadline = Date.now() + remaining * 1000;
+      countdown = setInterval(tick, 200);
+      $('#timer-toggle').textContent = 'Pause';
+    }
+  });
+  $('#timer-reset').addEventListener('click', resetTimer);
+
+  function renderPace() {
+    const summary = $('#pace-summary');
+    summary.hidden = state.goal !== 'faster';
+    if (summary.hidden) return;
+    const first = state.counts[1];
+    const last = state.counts[30];
+    const change = last - first;
+    summary.textContent = 'Readable words per minute · Day 1  ' + (first ?? '—') + '  /  Day 30  ' + (last ?? '—')
+      + (Number.isFinite(change) ? '  (' + (change > 0 ? '+' : '') + change + ')' : '');
+    $('#pace-tip').textContent = validCount(state.counts[selectedDay])
+      ? (localStorageWorks ? 'Recorded for Day ' + selectedDay + '.' : 'Recorded for this visit.')
+      : 'Count complete, correct words only. Skip this for untimed drills.';
+  }
+
+  $('#word-count').addEventListener('input', event => {
+    const input = event.target;
+    if (state.goal !== 'faster') return;
+    if (!input.validity.valid) {
+      $('#pace-tip').textContent = 'Enter a whole number from 0 to 300.';
+      return;
+    }
+    if (!input.value) delete state.counts[selectedDay];
+    else state.counts[selectedDay] = input.valueAsNumber;
+    saveState();
+    renderPace();
+    renderPracticeRecord();
+  });
+
   function renderContinue() {
     const button = $('#continue-lesson');
     button.hidden = !completedDay(selectedDay);
@@ -633,34 +572,36 @@
     document.body.classList.toggle('hide-practice-photo', lesson.id === 1);
     $('#lesson-title').textContent = lesson.title;
     $('#lesson-overview').textContent = lesson.overview;
-    $('#lesson-step').textContent = `DAY ${String(lesson.id).padStart(2, '0')} / 30 · SKILL ${lesson.themeId} / 7`;
+    $('#lesson-step').textContent = 'DAY ' + String(lesson.id).padStart(2, '0') + ' / 30';
+    $('#lesson-course').textContent = '← ' + course.name + ' · ' + lesson.themeName;
     $('#lesson-focus').textContent = lesson.focus;
-    $('#stroke-instruction').textContent = lesson.instruction;
-    $('#stroke-demo-path').setAttribute('d', lesson.path);
-    $('#stroke-demo').setAttribute('aria-label', `A single animated stroke for ${lesson.title}`);
-    $('#mistakes-list').replaceChildren(...lesson.mistakes.map(mistake => {
-      const item = document.createElement('li');
-      item.textContent = mistake;
-      return item;
-    }));
-    const tip = goalTips[state.goal][lesson.themeId - 1];
-    $('#goal-tip').textContent = state.hand === 'cursive'
-      ? tip + ' ' + goalTips.cursive[lesson.themeId - 1] : tip;
+    const [video, seconds, channel, topic] = lesson.video;
+    $('#video-link').href = 'https://www.youtube.com/watch?v=' + video + '&t=' + seconds + 's';
+    $('#video-name').textContent = topic;
+    $('#video-credit').textContent = channel + ' · YouTube' + (seconds ? ' · ' + timeLabel(seconds) : '');
+    $('#copy-title').textContent = state.goal === 'faster' && selectedDay >= 26 && selectedDay < 30
+      ? 'Writing prompt' : 'Your practice line';
+    $('.practice-extra').open = false;
+    resetTimer();
+    $('#speed-record').hidden = state.goal !== 'faster';
+    $('#word-count').value = state.counts[selectedDay] ?? '';
+    renderPace();
+    const labels = state.goal === 'faster'
+      ? ['I could read every word', 'My pace stayed steady', 'I kept letters distinct', 'I left gaps between words']
+      : ['Letter sizes match', 'My slant is steady', 'Words sit on the line', 'Word spaces are clear'];
+    $$('.check-row span:last-child').forEach((span, index) => { span.textContent = labels[index]; });
     $('#practice-done-label').textContent = completedDay(lesson.id)
       ? `Practise Day ${lesson.id} again`
       : `Finish Day ${lesson.id}’s practice`;
 
     const savedNote = state.notes[String(lesson.id)] || '';
+    $('.practice-note-card').open = true;
     $('#practice-note').value = savedNote;
     $('#practice-note-status').textContent = savedNote.trim()
       ? `Saved for Day ${lesson.id} in this browser.`
       : 'Your note will stay with this practice day.';
     const checks = state.checks[String(lesson.id)] || {};
     $$('[data-check]').forEach(input => { input.checked = Boolean(checks[input.dataset.check]); });
-    $$('.journey-stop').forEach(button => {
-      const selected = Number(button.dataset.dayId) === lesson.id;
-      button.setAttribute('aria-pressed', String(selected));
-    });
 
     const key = photoKey('lesson', lesson.id);
     const inputId = `lesson-photo-input-${lesson.id}`;
@@ -689,7 +630,6 @@
     $('#print-title').textContent = lesson.title;
     $('#print-overview').textContent = lesson.overview;
     $('#print-focus-text').textContent = lesson.focus;
-    animateStroke();
   }
 
   function setupSelectionForm() {
@@ -700,20 +640,24 @@
       const data = new FormData(form);
       const goal = data.get('goal');
       const minutes = Number(data.get('minutes'));
-      if (!['neater', 'cursive', 'faster'].includes(goal) || ![5, 10, 20].includes(minutes)) return;
+      if (!Object.hasOwn(courses, goal) || ![5, 10, 20].includes(minutes)) return;
       state.hand = data.get('hand');
       state.scale = data.get('scale');
       state.setupComplete = true;
       state.goal = goal;
       state.minutes = minutes;
+      useCourse();
+      renderProgress();
       saveState();
       renderProfile();
       selectLesson(nextPracticeDay().id);
       renderDailyPrompt();
     });
     $('#edit-goal').addEventListener('click', () => {
-      if (!window.confirm('Start a new path with a different handwriting style or goal? Your 30-day progress, notes and self-checks will reset. Saved photos will stay in Photos.')) return;
+      if (!window.confirm('Start a new path with a different handwriting style or goal? Your 30-day progress, word counts, notes and self-checks will reset. Saved photos will stay in Photos.')) return;
       state.completedDays = [];
+      state.completedStops = [];
+      state.counts = {};
       state.practiceDates = [];
       state.streak = 0;
       state.lastPracticeDate = null;
@@ -725,6 +669,8 @@
       state.scale = 'normal';
       state.setupComplete = false;
       selectedDay = 1;
+      useCourse();
+      renderLesson();
       saveState();
       renderProgress();
       renderProfile();
@@ -960,6 +906,10 @@
     $('#continue-lesson').addEventListener('click', () => {
       if (state.completedDays.length < totalDays) selectLesson(nextPracticeDay().id);
       else plan.show('the-journey');
+    });
+    $('#resume').addEventListener('click', () => selectLesson(nextPracticeDay().id));
+    $('.practice-extra').addEventListener('toggle', event => {
+      if (event.target.open) animateStroke();
     });
     $('#replay-stroke').addEventListener('click', animateStroke);
     $('#print-sheet-button').addEventListener('click', () => window.print());

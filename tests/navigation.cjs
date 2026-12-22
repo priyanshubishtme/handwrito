@@ -11,7 +11,8 @@ withSite(async (page, base) => {
     await page.goto(path === 'index.html' ? path : path + 'index.html');
     assert.equal(await links.count(), paths.length);
     assert.equal(await links.nth(index).getAttribute('aria-current'), 'page');
-    assert.equal(await cta.getAttribute('href'), base + 'journey/');
+    if (path === 'journey/') assert.equal(await cta.count(), 0);
+    else assert.equal(await cta.getAttribute('href'), base + 'journey/');
     assert.deepEqual(await links.evaluateAll(items => items.map(a => a.href)),
       paths.map(path => base + path));
 
