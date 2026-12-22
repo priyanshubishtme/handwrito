@@ -38,50 +38,6 @@
   updatePreview();
 })();
 
-// Follow the notebook pen from its nib to the footer wordmark.
-(() => {
-  const pen = document.querySelector('.travelling-pen');
-  const original = document.querySelector('.fountain');
-  const logo = document.querySelector('.site-end .brand');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame;
-  function position() {
-    frame = null;
-    const box = original.getBoundingClientRect();
-    const end = logo.getBoundingClientRect();
-    const start = Math.max(0, box.top + scrollY - innerHeight * .44);
-    const distance = document.documentElement.scrollHeight - innerHeight - start;
-    const t = Math.max(0, Math.min(1, (scrollY - start) / Math.max(1, distance)));
-    const moving = t > 0 && !reduced.matches;
-    original.style.visibility = moving ? 'hidden' : '';
-    pen.style.display = moving ? 'block' : 'none';
-    if (!moving) return;
-    const w = original.offsetWidth;
-    const h = original.offsetHeight;
-    const shrink = Math.min(1, t * 5);
-    const scale = 1 + (Math.min(1, Math.min(innerWidth * .22, 145) / h) - 1) * shrink;
-    const x0 = box.left + box.width / 2;
-    const y0 = box.top + scrollY - start + box.height / 2;
-    const finish = Math.max(0, (t - .75) * 4);
-    const edge = innerWidth - w * scale - 28 - 12 * Math.cos(t * 18);
-    const x = (x0 + (edge - x0) * shrink) * (1 - finish) + (end.left + 42) * finish;
-    const y = (y0 + (innerHeight * (.35 + .19 * Math.sin(t * 10)) - y0) * shrink)
-      * (1 - finish) + (end.top - h * scale * .38) * finish;
-    pen.style.width = w + 'px';
-    pen.style.height = h + 'px';
-    pen.style.opacity = String(1 - .23 * Math.sin(t * Math.PI));
-    pen.style.transform = `translate3d(${x-w/2}px,${y-h/2}px,0) rotate(${24+15*Math.sin(16*t)}deg) scale(${scale})`;
-  }
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(position);
-  }
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule);
-  reduced.addEventListener('change', schedule);
-  new ResizeObserver(schedule).observe(document.body);
-  schedule();
-})();
-
 async function showComparison() {
   const section = document.querySelector('#home-comparison');
   try {

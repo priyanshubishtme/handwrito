@@ -75,7 +75,8 @@ flowchart TD
 ├── styles.css                 # Shared design system and navigation
 ├── script.js                  # Shared navigation behavior
 ├── landing.css                # Home page styles
-├── home.js                    # Home-only interactions and motion
+├── home.js                    # Home preview and photo comparison
+├── ink.js, ink.css            # Home pen and scroll-driven ink trail
 ├── backup.js                  # Shared local-data backup and photo storage
 ├── write/                     # Handwriting composition tool
 ├── journey/                   # 30-session practice journey
@@ -130,6 +131,7 @@ node tests/journey.cjs
 node tests/media.cjs
 node tests/backup.cjs
 node tests/tools.cjs
+node tests/ink.cjs
 ```
 
 Set `ALL_PRINTS=1` to check every workbook PDF and `TEST_OCR=1` to include the network-dependent OCR test. Use `BROWSER_CHANNEL=msedge` to run against installed Edge. Tests start an ephemeral loopback server under the same URL prefix as GitHub Pages and use isolated browser storage.
@@ -138,3 +140,12 @@ Set `ALL_PRINTS=1` to check every workbook PDF and `TEST_OCR=1` to include the n
 
 GitHub Pages is the recommended host because this repository is already on GitHub and does not need a build. Follow [`DEPLOYMENT.md`](DEPLOYMENT.md) for setup, the expected project URL, publishing updates, troubleshooting, and guidance for moving local progress to the published site. GitHub Pages must be enabled in the repository settings before the site is live.
 The bundled typefaces come from Fontsource. See [OFL](fonts/OFL.txt) and [Apache 2.0](fonts/Apache-2.0.txt) for license terms.
+
+### Check the Home ink trail
+
+Scroll from the notebook to the footer. The blue stroke should follow the
+nib through the loops, finish just above the wordmark and retract on the
+return trip. With reduced motion enabled, the pen stays on the notebook.
+
+The ink test checks the painted pixels as well as the SVG geometry.
+Run it after changes to Home section heights, margins or the pen artwork.

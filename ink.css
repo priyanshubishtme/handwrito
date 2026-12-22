@@ -1,0 +1,47 @@
+.fountain {
+  position: absolute;
+  width: 8%;
+  height: 90%;
+  right: 9%;
+  bottom: -2%;
+  background: url('./pen.svg') center/contain no-repeat;
+  transform: rotate(24deg);
+  filter: drop-shadow(5px 6px 4px #38260450);
+}
+
+.ink-trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+.ink-trail path {
+  fill: none;
+  stroke: #21499c;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+@media (max-width: 700px) {
+  .ink-trail path { stroke-width: 2.1; }
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .ink-trail, .travelling-pen { display: none !important; }
+}
+.travelling-pen {
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 12;
+  background: url('./pen.svg') center/contain no-repeat;
+  filter: drop-shadow(4px 6px 5px #38260438);
+}
+
+@media print { .fountain { visibility: visible !important; } }

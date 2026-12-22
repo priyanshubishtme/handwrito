@@ -1,4 +1,6 @@
 .home-hero {
+  overflow: clip;
+  overflow-clip-margin: 12px;
   display: grid;
   grid-template-columns: 1fr .95fr;
   align-items: center;
@@ -55,17 +57,6 @@
 .sample p { font: 600 13cqw/1.14 var(--hand); margin: 0; }
 .sample svg { width: 45cqw; height: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 .spark { position: absolute; width: 12%; height: auto; left: 0; top: 5%; stroke: #191913; stroke-width: 2.5; fill: #ffc535; }
-.fountain {
-  position: absolute;
-  width: 8%;
-  height: 90%;
-  right: 9%;
-  bottom: -2%;
-  background: url('./pen.svg') center/contain no-repeat;
-  transform: rotate(24deg);
-  filter: drop-shadow(5px 6px 4px #38260450);
-}
-
 .toolbox { background: #f3efe2; border-block: 1px solid var(--line); padding: 48px 0 62px; }
 .toolbox h2 { margin: 0 0 25px; font-size: clamp(32px, 3vw, 44px); line-height: 1.1; }
 .tool-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
@@ -149,21 +140,9 @@
     stroke-dasharray: 800;
     animation: trace 1.6s ease-out both;
   }
-  .fountain { animation: settle .8s ease-out both; }
   @keyframes trace { from { stroke-dashoffset: 800; } to { stroke-dashoffset: 0; } }
-  @keyframes settle { from { transform: translate(12%, -5%) rotate(29deg); } }
 }
 
-.travelling-pen {
-  pointer-events: none;
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 12;
-  background: url('./pen.svg') center/contain no-repeat;
-  filter: drop-shadow(4px 6px 5px #38260438);
-}
 #home-comparison { padding-bottom: 36px; }
 #home-comparison h2 { font-size: clamp(32px, 4vw, 56px); margin-bottom: 18px; }
 .photo-pair {
