@@ -10,8 +10,6 @@
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="landing.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script defer src="script.js"></script>
   <script defer src="backup.js"></script>
   <script defer src="home.js"></script>
@@ -121,16 +119,17 @@
     </section>
     <section class="home-demo section-space" id="try-it" aria-labelledby="demo-title">
       <div class="wrap demo-layout">
-        <div class="demo-copy" data-reveal>
+        <div class="demo-copy">
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> TRY A HANDWRITING STYLE</p>
           <h2 id="demo-title">Preview your words</h2>
           <p>Try a sentence you’d like to practise.</p>
           <label class="field-label" for="home-demo-input">YOUR WORDS</label>
           <textarea id="home-demo-input" rows="3" maxlength="180" placeholder="A small hello, a thought to keep…">The quick brown fox jumps over the lazy dog.</textarea>
           <div class="demo-controls"><label for="home-demo-style" class="field-label">CHOOSE A STYLE</label><select id="home-demo-style"><option value="Caveat">Easygoing</option><option value="Dancing Script">Flowing</option><option value="Patrick Hand">Everyday</option><option value="Kalam">Hindi / Devanagari</option></select></div>
-          <p id="home-demo-status" class="demo-status" aria-live="polite">A small preview. The real writing happens on paper.</p>
+          <button class="button button-primary" id="make-sheet" type="button">Make a practice sheet →</button>
+          <p id="home-demo-status"  class="demo-status" aria-live="polite">A small preview. The real writing happens on paper.</p>
         </div>
-        <div class="demo-page-wrap" data-reveal>
+        <div class="demo-page-wrap">
           <article class="demo-page" aria-label="Live handwriting preview">
             <p class="demo-page-label"><span>INKBACK · YOUR WORDS</span><span>01</span></p>
             <p id="home-demo-output" class="demo-page-copy" aria-live="polite">The quick brown fox jumps over the lazy dog.</p>

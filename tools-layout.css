@@ -1,0 +1,52 @@
+/* Screen layout only. Each tool owns its printable sheet. */
+:root {
+  --tool-space: clamp(32px, 4vw, 58px);
+  --tool-radius: 16px;
+}
+.write-main { padding-top: 0; }
+.write-intro, .journey-hero, .scan-intro, .workbooks-hero {
+  padding-block: var(--tool-space);
+  margin-bottom: 0;
+}
+:is(.write-intro, .journey-hero, .scan-intro, .workbooks-hero) h1 {
+  font: 800 clamp(40px, 5vw, 68px)/1.04 var(--serif);
+  letter-spacing: -.048em;
+  margin: 14px 0;
+  text-wrap: balance;
+}
+h1 em { font-style: normal; }
+:is(.hero-description, .intro-copy, .workbooks-hero .intro-copy) {
+  max-width: 60ch;
+  color: var(--ink-soft);
+  font: 400 17px/1.6 var(--sans);
+  margin: 0;
+}
+.journey-hero .hero-description { margin-bottom: 24px; }
+:is(.write-intro, .journey-hero .hero-copy, .scan-intro, .workbooks-hero) .eyebrow {
+  color: var(--accent-dark);
+  font-size: 12px;
+  letter-spacing: .12em;
+}
+.eyebrow-dot { width: 9px; height: 9px; border-radius: 50%; }
+.daily-card { min-height: auto; }
+.daily-card, .setup-card, .lesson-shell, .write-controls, .maker-controls,
+.photo-panel, .tools-panel, .results-panel, .workbook-card, .hero-note {
+  border-radius: var(--tool-radius);
+}
+.hero-note {
+  background: var(--paper);
+  box-shadow: 2px 6px 16px #40300a0d;
+}
+.library-section, .maker-section { padding-block: var(--tool-space); }
+:is(input, select, textarea):not([type=file],[type=radio],[type=checkbox],[type=range]) {
+  border-radius: 8px;
+}
+main .button { border-radius: 10px; font-weight: 700; }
+main .button:focus-visible { outline-color: var(--accent-dark); }
+main .button-primary:focus-visible { outline-color: #b67900; }
+@media (max-width: 700px) {
+  .hero-description, .intro-copy { font-size: 16px; }
+  .workbooks-hero .hero-note { display: none; }
+  .journey-hero .daily-card { padding: 22px; }
+  .journey-hero .button { width: 100%; }
+}

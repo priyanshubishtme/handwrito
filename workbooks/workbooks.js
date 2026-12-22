@@ -343,7 +343,7 @@ function groupPrompts(prompts) {
   const repeats = Number(repeatControl.value);
   const charsPerLine = Math.max(15, 170 / (size * 0.2646 * 0.53));
   const lineHeightMm = Math.max(9, size * 0.2646 * 1.3);
-  const maxPageContent = 225;
+  const maxPageContent = 209;
   const groups = [];
   let group = [];
   let usedHeight = 0;
@@ -542,8 +542,10 @@ try {
   if (incoming && typeof incoming.message === 'string') {
     textControl.value = incoming.message.slice(0, 700);
     sessionStorage.removeItem('inkback-workbook-draft');
-    workbookTitle = 'A page from Scan';
-    savePersonalWorkbook();
+    workbookTitle = incoming.source === 'home' ? 'My own practice' : 'A page from Scan';
+    if (handwritingFonts.includes(incoming.font)) fontControl.value = incoming.font;
+    else if (/[अ-ह]/.test(incoming.message)) fontControl.value = 'Kalam';
+    // Keep the last saved workbook intact until the user edits this preview.
   }
 } catch (error) {
   // The custom workbook remains empty and ready if session storage is unavailable.

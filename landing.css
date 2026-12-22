@@ -113,7 +113,7 @@
   .promises { gap: 10px; font-size: 12px; }
 }
 @media (max-width: 900px) {
-  .home-hero, .demo-layout { grid-template-columns: 1fr; gap: 40px; }
+  .home-hero, .demo-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .hero-copy { text-align: center; }
   .hero-copy :is(.eyebrow, .hero-actions, .promises) { justify-content: center; }
   .hero-lede, .demo-copy { margin-inline: auto; }
@@ -136,3 +136,18 @@
 }
 .tool-grid a:focus-visible { outline-color: var(--accent-dark); }
 .toolbox { scroll-margin-top: 12px; }
+
+#make-sheet { margin-top: 20px; }
+.demo-copy { min-width: 0; }
+.demo-page-wrap { min-width: 0; }
+.demo-page { min-width: 0; }
+.home-demo { overflow: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  .sample path {
+    stroke-dasharray: 800;
+    animation: trace 1.6s ease-out both;
+  }
+  .fountain { animation: settle .8s ease-out both; }
+  @keyframes trace { from { stroke-dashoffset: 800; } to { stroke-dashoffset: 0; } }
+  @keyframes settle { from { transform: translate(12%, -5%) rotate(29deg); } }
+}
