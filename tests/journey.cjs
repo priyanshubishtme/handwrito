@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { withSite } = require('./site.cjs');
 
 async function chooseGoal(page, goal) {
-  if (await page.isHidden('#setup-form')) await page.click('#edit-goal');
+  if (await page.isHidden('#setup-form')) await page.click('#views a[href="#welcome-setup"]');
   await page.locator('label').filter({ has: page.locator('input[value="' + goal + '"]') }).click();
   await page.locator('label').filter({ has: page.locator('input[value="10"]') }).click();
   await page.click('#setup-form button[type=submit]');
@@ -33,19 +33,45 @@ withSite(async page => {
   await page.goto('workbooks/');
   await page.fill('#practice-text', 'Keep my workbook');
   await page.goto('journey/');
-  await chooseGoal(page, 'hindi');
+  assert.ok(await page.isVisible('#setup-form'));
+  assert.ok(await page.isHidden('#lesson'));
+  await page.click('.adapt summary');
+  const sample = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 640;
+    canvas.height = 280;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, 640, 280);
+    ctx.font = '80px Caveat';
+    ctx.fillStyle = 'black';
+    ctx.fillText('My first line', 20, 100);
+    ctx.fillText('My next line', 20, 225);
+    return canvas.toDataURL().split(',')[1];
+  });
+  await page.setInputFiles('#sample-file', {
+    name: 'practice.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(sample, 'base64')
+  });
+  await page.waitForFunction(() => document.querySelector('#sample-feedback').textContent.includes('Suggested'));
+  assert.equal(await page.inputValue('#practice-scale'), 'roomy');
+  await page.selectOption('#practice-scale', 'normal');
+  await chooseGoal(page, 'semi');
+  await page.reload();
+  assert.equal(await page.getAttribute('#copy-example', 'data-font'), 'Caveat');
   const stop = day => page.locator('.journey-stop[data-day-id="' + day + '"]');
   const examples = new Set();
   for (let day = 1; day <= 30; day++) {
     await stop(day).evaluate(button => button.click());
-    examples.add(await checkLesson(page, day, 'hi'));
+    examples.add(await checkLesson(page, day, 'en'));
   }
   assert.equal(examples.size, 30);
   const model = await page.textContent('#copy-example');
   await page.click('#copy-workbook');
   await page.waitForURL('**/workbooks/#workbook-maker');
   assert.equal(await page.inputValue('#practice-text'), model);
-  assert.equal(await page.inputValue('#handwriting-font'), 'Kalam');
+  assert.equal(await page.inputValue('#handwriting-font'), 'Caveat');
   assert.equal(await page.inputValue('#repeat-count'), '4');
   assert.equal(await page.locator('.practice-line').count(), 4);
   assert.equal(await page.locator('.trace-target').first().textContent(), model);
@@ -69,5 +95,5 @@ withSite(async page => {
   await page.reload();
   assert.equal(await page.locator('.journey-stop.is-complete').count(), 30);
   assert.match(await page.textContent('.nav-cta'), /Review/);
-  console.log('All 30 days, Hindi examples, tracing handoff and completion passed.');
+  console.log('All 30 days, semi-cursive examples, tracing handoff and completion passed.');
 });

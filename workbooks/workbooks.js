@@ -545,9 +545,9 @@ if (incoming) {
     workbookTitle = 'Day ' + incoming.day + ' practice';
     guideRows.value = 'all';
     traceControl.value = 'light';
-    repeatControl.value = '4';
-    lineControl.value = 'ruled';
-    sizeControl.value = '32';
+    repeatControl.value = [3, 4, 5].includes(incoming.repeats) ? String(incoming.repeats) : '4';
+    lineControl.value = incoming.goal === 'faster' ? 'ruled' : 'four-line';
+    sizeControl.value = [26, 32, 40].includes(incoming.size) ? String(incoming.size) : '32';
   }
   if (handwritingFonts.includes(incoming.font)) fontControl.value = incoming.font;
 }

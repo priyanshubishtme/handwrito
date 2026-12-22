@@ -76,14 +76,14 @@ withSite(async page => {
   assert.ok(letter.length > 10000);
   const pdf = await page.pdf({ preferCSSPageSize: true });
   assert.equal(pdf.toString('latin1').match(/\/Type \/Page\b/g).length, 1);
-  await page.goto('journey/');
+  await page.goto('journey/#lesson');
   await page.fill('#practice-note', words);
   await page.setInputFiles('[data-upload-kind=lesson]', photo);
   await page.waitForSelector('[data-remove-lesson-photo]');
   await page.goto('backup/');
   const backup = await download(page, '#export');
   assert.equal(JSON.parse(backup).media.length, 1);
-  await page.goto('journey/');
+  await page.goto('journey/#lesson');
   await page.fill('#practice-note', 'Changed');
   await page.click('[data-remove-lesson-photo]');
   await page.waitForFunction(() => document.querySelector('#lesson-photo-status').textContent.includes('removed'));
@@ -96,7 +96,7 @@ withSite(async page => {
   });
   await page.click('#restore');
   await page.waitForFunction(() => document.querySelector('#transfer-status').textContent.includes('1 photo restored'));
-  await page.goto('journey/');
+  await page.goto('journey/#lesson');
   assert.equal(await page.inputValue('#practice-note'), words);
   await page.waitForSelector('[data-remove-lesson-photo]');
   console.log('Scan, Write, photos and backup round trip passed.');

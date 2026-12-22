@@ -35,10 +35,21 @@
   </header>
 
   <main>
+    <div class="journey-bar wrap">
+      <h1>My <em>journey</em></h1>
+      <nav aria-label="Journey sections" id="views">
+        <a href="#lesson">Practice</a>
+        <a href="#the-journey">Lessons</a>
+        <a href="#progress">Progress</a>
+        <a href="#photos">Photos</a>
+        <a href="#welcome-setup">Setup</a>
+      </nav>
+    </div>
+    <p class="wrap" id="storage-note" role="status"></p>
     <section class="journey-hero wrap" aria-labelledby="journey-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Guided practice</p>
-        <h1 id="journey-title">Your 30-day <em>journey</em></h1>
+        <h2 id="journey-title">Your next step</h2>
         <p class="hero-description">Start with basic strokes and work up to sentences. Choose a daily goal, print a lesson and compare your pages over time.</p>
         <a class="button button-primary" href="#the-journey">View all lessons <span aria-hidden="true">↓</span></a>
       </div>
@@ -59,26 +70,40 @@
         <div class="setup-heading">
           <div>
             <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A STARTING POINT, NOT A TEST</p>
-            <h2 id="setup-title" tabindex="-1">What would you like to work on?</h2>
-            <p>Choose a focus and a small daily goal. You can change these whenever you like.</p>
+            <h2 id="setup-title" tabindex="-1">Choose your practice plan</h2>
+            <p>Keep one handwriting style for all 30 lessons. Change it here anytime.</p>
           </div>
           <span class="setup-doodle" aria-hidden="true">✎</span>
         </div>
         <form id="setup-form">
           <fieldset class="choice-group">
+            <legend>Handwriting style</legend>
+            <div class="goal-options hands">
+              <label class="choice-card">
+                <input type="radio" name="hand" value="cursive">
+                <span class="choice-title">Cursive</span>
+                <span style="font-family: 'Dancing Script'">Morning light</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="hand" value="semi">
+                <span class="choice-title">Semi-cursive</span>
+                <span style="font-family: Caveat">Morning light</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="hand" value="print" checked>
+                <span class="choice-title">BCR · Print</span>
+                <span style="font-family: 'Patrick Hand'">Morning light</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="choice-group">
             <legend>My handwriting goal</legend>
             <div class="goal-options">
               <label class="choice-card">
-                <input type="radio" name="goal" value="neater" required>
+                <input type="radio" name="goal" value="neater" required checked>
                 <span class="choice-mark" aria-hidden="true"></span>
                 <span class="choice-title">Neater</span>
                 <span class="choice-detail">Clear, easy-to-read writing</span>
-              </label>
-              <label class="choice-card">
-                <input type="radio" name="goal" value="cursive">
-                <span class="choice-mark" aria-hidden="true"></span>
-                <span class="choice-title">Cursive</span>
-                <span class="choice-detail">A smoother connected hand</span>
               </label>
               <label class="choice-card">
                 <input type="radio" name="goal" value="faster">
@@ -86,28 +111,34 @@
                 <span class="choice-title">Faster</span>
                 <span class="choice-detail">A comfortable everyday pace</span>
               </label>
-              <label class="choice-card">
-                <input type="radio" name="goal" value="hindi">
-                <span class="choice-mark" aria-hidden="true"></span>
-                <span class="choice-title">Hindi</span>
-                <span class="choice-detail">More confidence in Hindi script</span>
-              </label>
             </div>
           </fieldset>
           <fieldset class="choice-group minutes-group">
             <legend>My daily practice goal</legend>
             <div class="minutes-options">
               <label><input type="radio" name="minutes" value="5" required><span>5 minutes</span></label>
-              <label><input type="radio" name="minutes" value="10"><span>10 minutes</span></label>
+              <label><input type="radio" name="minutes" value="10" checked><span>10 minutes</span></label>
               <label><input type="radio" name="minutes" value="20"><span>20 minutes</span></label>
             </div>
           </fieldset>
+          <details class="adapt">
+            <summary>Adapt the workbook to my handwriting</summary>
+            <p>Upload a close crop of two or more handwritten lines on plain paper. We’ll estimate line size and spacing. The image is used only for this suggestion.</p>
+            <input type="file" id="sample-file" accept="image/png,image/jpeg,image/webp" aria-label="Handwriting sample">
+            <p role="status" id="sample-feedback"></p>
+            <label for="practice-scale">Workbook spacing</label>
+            <select id="practice-scale" name="scale">
+              <option value="normal">Standard</option>
+              <option value="roomy">Roomy · larger models</option>
+              <option value="compact">Compact · more repetitions</option>
+            </select>
+          </details>
           <button class="button button-yellow" type="submit">Save my starting point <span aria-hidden="true">↗</span></button>
         </form>
       </div>
     </section>
 
-    <section class="progress-section wrap" aria-label="Your journey progress">
+    <section class="progress-section wrap" id="progress" aria-label="Your journey progress">
       <div class="progress-card">
         <div class="progress-main">
           <div class="progress-label-row">
@@ -145,10 +176,9 @@
         </div>
         <ol class="practice-record-list" id="practice-record-list" aria-label="Completed practice days and dates"></ol>
       </div>
-      <p class="storage-note" id="storage-note" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="day-one-section wrap" aria-labelledby="day-one-title">
+    <section class="day-one-section wrap" id="photos" aria-labelledby="day-one-title">
       <div class="section-heading">
         <div>
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR DAY 1 SNAPSHOT</p>
@@ -331,6 +361,7 @@
   <p class="visually-hidden" id="media-note">Images are processed in your browser. No image is sent over the network.</p>
   <script src="../script.js"></script>
   <script src="../backup.js"></script>
+  <script src="./plan.js"></script>
   <script src="./lines.js"></script>
   <script src="../tracing.js"></script>
   <script src="./journey.js"></script>

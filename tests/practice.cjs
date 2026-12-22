@@ -101,6 +101,7 @@ withSite(async page => {
   await page.setViewportSize({ width: 1280, height: 800 });
 
   await page.goto('journey/');
+  await page.click('#setup-form button[type=submit]');
   await checkPrint(page, 1);
   assert.equal(await page.locator('.journey-stop').count(), 30);
   await page.fill('#practice-note', 'Slower loops');
@@ -108,11 +109,12 @@ withSite(async page => {
   await page.click('#practice-done');
   await page.reload();
   assert.match(await page.textContent('#lesson-step'), /DAY 02/);
+  await page.click('#views a[href="#the-journey"]');
   await page.locator('.journey-stop').first().click();
   assert.equal(await page.inputValue('#practice-note'), 'Slower loops');
   assert.ok(await page.locator('[data-check]').first().isChecked());
   await page.click('#practice-done');
-  await page.click('#next-practice-button');
+  await page.click('#continue-lesson');
   assert.match(await page.textContent('#lesson-step'), /DAY 02/);
   console.log('Journey, workbook library, custom practice and PDF counts passed.');
 });

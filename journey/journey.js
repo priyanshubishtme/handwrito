@@ -1,5 +1,6 @@
 // This page keeps its progress in this browser. It does not send practice data to a server.
 (() => {
+  const plan = window.InkbackPlan;
   const stateKey = 'inkback.journey.v1';
   const mediaPrefix = 'inkback:journey:v1';
   const todayKey = () => {
@@ -146,15 +147,7 @@
       'Everyday-pace focus: take a breath at punctuation and keep the next phrase relaxed.',
       'Everyday-pace focus: your useful everyday hand is the one you can keep comfortable.'
     ],
-    hindi: [
-      'Hindi focus: keep your wrist relaxed and pause before each headline (shirorekha).',
-      'Hindi focus: choose familiar Devanagari letters with similar curves or stems; Latin lowercase shapes are not a requirement.',
-      'Hindi focus: practise familiar Hindi characters or numerals and leave room for clear matras.',
-      'Hindi focus: aim for a comfortable rhythm between characters and a clear headline, rather than joining every letter.',
-      'Hindi focus: leave steady gaps between words so the matras remain easy to read.',
-      'Hindi focus: copy one short Hindi sentence slowly, noticing the headline and vowel marks.',
-      'Hindi focus: write a real note in Hindi or English—whichever feels most personal.'
-    ]
+
   };
 
   const defaultState = {
@@ -240,7 +233,7 @@
         notes,
         practiceDates: [...new Set(practiceDates)].sort()
       };
-      state.setupComplete = Boolean(state.setupComplete && ['neater', 'cursive', 'faster', 'hindi'].includes(state.goal));
+      state.setupComplete = Boolean(state.setupComplete && ['neater', 'cursive', 'faster'].includes(state.goal));
       state.minutes = [5, 10, 20].includes(Number(state.minutes)) ? Number(state.minutes) : 10;
       state.lastPracticeDate = isDateKey(state.lastPracticeDate) ? state.lastPracticeDate : '';
       state.streak = Number.isFinite(Number(state.streak)) ? Math.max(0, Number(state.streak)) : 0;
@@ -264,19 +257,14 @@
   function renderStorageNote() {
     const note = $('#storage-note');
     if (!note) return;
-    const localOnly = 'Local only—no login or backend. Your practice history is kept in this browser; clearing browser data removes it.';
-    if (!localStorageWorks) {
-      note.textContent = `${localOnly} Browser storage is unavailable, so progress lasts only until this page closes.`;
-    } else if (mediaMode === 'checking') {
-      note.textContent = `${localOnly} Checking whether private, on-device photo storage is available…`;
-    } else if (mediaMode === 'ready') {
-      note.textContent = `${localOnly} Compressed practice photos are stored on this device. Nothing is uploaded.`;
-    } else {
-      note.textContent = `${localOnly} Photo storage is unavailable, so selected images are kept only for this visit.`;
-    }
+    note.textContent = !localStorageWorks ? 'Progress is available only for this visit.'
+      : mediaMode === 'unavailable' ? 'Photo storage is unavailable for this visit.' : '';
   }
 
   readState();
+  if (!Object.hasOwn(plan.hands, state.hand)) state.hand = state.goal === 'cursive' ? 'cursive' : 'print';
+  if (!Object.hasOwn(plan.scales, state.scale)) state.scale = 'normal';
+  if (!['neater', 'faster'].includes(state.goal)) state.goal = 'neater';
 
   // The shared backup file is optional while the rest of the page is being built.
   const mediaReady = (async () => {
@@ -422,14 +410,12 @@
   }
 
   function renderProfile() {
-    const setup = $('#welcome-setup');
-    setup.hidden = state.setupComplete;
+    $('#setup-form').elements.hand.value = state.hand;
+    $('#practice-scale').value = state.scale;
     $('#goal-summary').textContent = state.setupComplete
-      ? `${state.minutes} minutes a day · ${state.goal} handwriting`
+      ? `${plan.hands[state.hand][0]} · ${state.minutes} minutes a day · ${state.goal} handwriting`
       : 'Choose a focus whenever you’re ready.';
-    $('#sample-sentence').textContent = state.goal === 'hindi'
-      ? 'आज मैं धीरे और साफ़ लिखूँगा।'
-      : 'A small step still moves me forward.';
+    $('#sample-sentence').style.fontFamily = plan.hands[state.hand][1];
     if (state.goal) {
       const selectedGoal = $(`input[name="goal"][value="${state.goal}"]`);
       if (selectedGoal) selectedGoal.checked = true;
@@ -582,8 +568,8 @@
 
   function renderCopyTask(day) {
     const exercise = window.InkbackLines[day - 1];
-    const language = state.goal === 'hindi' ? 'hi' : 'en';
-    const font = language === 'hi' ? 'Kalam' : state.goal === 'cursive' ? 'Dancing Script' : 'Patrick Hand';
+    const language = 'en';
+    const font = plan.hands[state.hand][1];
     for (const sample of [$('#copy-example'), $('#print-example')]) {
       sample.lang = language;
       sample.textContent = exercise[language];
@@ -614,6 +600,8 @@
         source: 'journey',
         message: example.textContent,
         font: example.dataset.font,
+        ...plan.scales[state.scale],
+        goal: state.goal,
         day: selectedDay
       });
     } catch {
@@ -630,11 +618,12 @@
   }
 
   function selectLesson(day) {
+    plan.show('lesson');
     selectedDay = day;
     renderLesson();
     renderJourneyMap();
     $('#lesson-title').focus({ preventScroll: true });
-    $('#lesson').scrollIntoView({ block: 'start' });
+
   }
 
   function renderLesson() {
@@ -654,7 +643,9 @@
       item.textContent = mistake;
       return item;
     }));
-    $('#goal-tip').textContent = state.goal && goalTips[state.goal] ? goalTips[state.goal][lesson.themeId - 1] : '';
+    const tip = goalTips[state.goal][lesson.themeId - 1];
+    $('#goal-tip').textContent = state.hand === 'cursive'
+      ? tip + ' ' + goalTips.cursive[lesson.themeId - 1] : tip;
     $('#practice-done-label').textContent = completedDay(lesson.id)
       ? `Practise Day ${lesson.id} again`
       : `Finish Day ${lesson.id}’s practice`;
@@ -703,7 +694,9 @@
       const data = new FormData(form);
       const goal = data.get('goal');
       const minutes = Number(data.get('minutes'));
-      if (!['neater', 'cursive', 'faster', 'hindi'].includes(goal) || ![5, 10, 20].includes(minutes)) return;
+      if (!['neater', 'cursive', 'faster'].includes(goal) || ![5, 10, 20].includes(minutes)) return;
+      state.hand = data.get('hand');
+      state.scale = data.get('scale');
       state.setupComplete = true;
       state.goal = goal;
       state.minutes = minutes;
@@ -713,7 +706,7 @@
       renderDailyPrompt();
     });
     $('#edit-goal').addEventListener('click', () => {
-      $('#welcome-setup').hidden = false;
+      plan.show('welcome-setup');
       $('#setup-title').focus({ preventScroll: true });
       $('#welcome-setup').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -918,9 +911,9 @@
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (state.completedDays.length === totalDays) {
-        $('#the-journey').scrollIntoView();
+        plan.show('the-journey');
       } else if (!state.setupComplete && !state.completedDays.length) {
-        $('#welcome-setup').scrollIntoView();
+        plan.show('welcome-setup');
         $('#setup-title').focus({ preventScroll: true });
       } else {
         selectLesson(nextPracticeDay().id);
@@ -950,7 +943,7 @@
     $('#copy-workbook').addEventListener('click', openTracingSheet);
     $('#continue-lesson').addEventListener('click', () => {
       if (state.completedDays.length < totalDays) selectLesson(nextPracticeDay().id);
-      else $('#the-journey').scrollIntoView();
+      else plan.show('the-journey');
     });
     $('#replay-stroke').addEventListener('click', animateStroke);
     $('#print-sheet-button').addEventListener('click', () => window.print());
@@ -984,6 +977,7 @@
     renderProfile();
     renderProgress();
     renderLesson();
+    plan.start(state.setupComplete || state.completedDays.length ? 'lesson' : 'welcome-setup');
     renderStorageNote();
     mediaReady.then(async () => {
       await refreshDayOnePhoto();

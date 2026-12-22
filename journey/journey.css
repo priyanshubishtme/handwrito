@@ -476,3 +476,65 @@
   .print-focus { margin: 12px 0; }
   .print-brand { margin-bottom: 16px; }
 }
+
+@media screen {
+  .journey-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 24px 0;
+  }
+  .journey-bar h1 { margin: 0; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; }
+  .journey-bar em { font-style: normal; }
+  #views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 5px;
+    background: var(--bg-deep);
+    border-radius: 14px;
+  }
+  #views a {
+    padding: 9px 15px;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  #views a:hover { background: var(--paper); }
+  #views [aria-current], #views [aria-current]:hover { color: white; background: var(--accent-dark); }
+  main > section.wrap { padding-top: 0; }
+  #storage-note:empty { display: none; }
+  .goal-options { grid-template-columns: 1fr 1fr; }
+  .hands { grid-template-columns: repeat(3, 1fr); }
+  .hands span:last-child { font-size: 30px; line-height: 1.2; color: var(--accent-dark); }
+  .choice-card { border-radius: 12px; min-height: 86px; }
+  .choice-card input[type=radio] { min-height: 20px; padding: 0; }
+  .setup-card { padding: clamp(18px, 3vw, 34px); }
+  .setup-heading h2 { font-size: clamp(26px, 3vw, 36px); }
+  .choice-group { margin-top: 18px; }
+  .adapt { margin: 18px 0; }
+  .adapt summary { cursor: pointer; font-weight: 700; color: var(--accent-dark); }
+  .adapt p { max-width: 65ch; margin: 10px 0; }
+  .adapt input { max-width: 100%; }
+  .adapt select { display: block; max-width: 360px; }
+  #journey-title { font-size: 40px; margin-bottom: 10px; }
+  #lesson-title { font-size: clamp(30px, 3.6vw, 46px); }
+  .lesson-shell { padding: clamp(16px, 2vw, 30px); }
+  .lesson-layout { gap: 26px; padding-top: 18px; }
+}
+@media screen and (max-width: 700px) {
+  #views { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  #views a { padding-inline: 4px; font-size: 14px; }
+  .hands { grid-template-columns: 1fr; }
+  .hands .choice-card { flex-direction: row; align-items: center; justify-content: space-between; min-height: 58px; }
+  .hands span:last-child { font-size: 22px; }
+  .choice-title { font-size: 15px; }
+  .choice-detail { font-size: 13px; }
+  .choice-card { min-width: 0; }
+}
+@media print { .journey-bar, #storage-note { display: none; } }
+
+.choice-card input[type=radio] { margin: 0; }
