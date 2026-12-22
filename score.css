@@ -1,0 +1,67 @@
+.score-jump { display: inline-block; margin-top: 20px; color: var(--accent-dark); font-weight: 700; }
+.score-jump:hover, .score-about summary:hover { text-decoration: underline; }
+#handwriting-score { border-bottom: 1px solid var(--line); }
+.score-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(34px, 7vw, 120px);
+  padding-block: clamp(44px, 6vw, 92px);
+}
+.score-copy h2 {
+  font-size: clamp(44px, 5.2vw, 76px);
+  line-height: .99;
+  margin: 15px 0 20px;
+  text-wrap: balance;
+}
+.score-copy em { font-style: normal; display: block; }
+.score-copy > p:not(.eyebrow) { max-width: 42ch; color: var(--ink-soft); font-size: 18px; }
+.score-copy .eyebrow { color: var(--accent-dark); }
+.score-copy .eyebrow-dot { border-radius: 50%; width: 10px; height: 10px; }
+.score-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px dashed #203f8680;
+  border-radius: 14px;
+  background: var(--paper);
+  padding: 16px;
+  cursor: pointer;
+  margin-top: 24px;
+}
+.score-drop:is(:hover, :focus-within, .dragging) { background: #e7edfc; outline: 2px solid var(--accent-dark); }
+.score-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.score-drop .button { flex: none; padding-inline: 17px; font-size: 15px; }
+#score-help, .score-copy #score-status, .score-about { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.score-copy #score-status { margin: 12px 0; }
+.score-copy #score-status[data-error] { color: #963112; font-weight: 700; }
+.score-about summary { color: var(--accent-dark); font-weight: 700; cursor: pointer; }
+.score-stage {
+  display: grid;
+  place-items: center;
+  padding: 8%;
+  background: radial-gradient(#1c37712b 1px,transparent 1.5px) 0 0/16px 16px, #e7eaf4;
+  border-radius: 24px;
+}
+#score-card {
+  width: 100%;
+  height: auto;
+  border-radius: 4%;
+  transform: rotate(2deg);
+  box-shadow: 0 12px 20px #17264d22, 1px 2px 2px #12264833;
+}
+#score-tip { padding-left: 14px; border-left: 3px solid var(--accent); }
+.score-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.score-actions .button { min-height: 46px; padding-inline: 15px; }
+.score-actions .text-button { margin: 0; font-size: 15px; min-height: 40px; }
+@media (max-width: 1050px) {
+  .score-drop { flex-direction: column; align-items: start; gap: 10px; }
+}
+@media (max-width: 760px) {
+  .score-layout { grid-template-columns: minmax(0,1fr); gap: 24px; max-width: 530px; }
+  .score-drop .button { width: 100%; }
+  .score-stage { padding: 4%; }
+  #score-card { transform: none; }
+  .score-copy h2 em { display: inline; }
+}

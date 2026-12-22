@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="landing.css?v=ink2">
   <link rel="stylesheet" href="ink.css">
+  <link rel="stylesheet" href="score.css">
+  <script defer src="score.js"></script>
   <script defer src="script.js"></script>
   <script defer src="backup.js"></script>
   <script defer src="home.js?v=ink2"></script>
@@ -47,7 +49,7 @@
             <path d="M6 18Q180 -8 474 13Q239 6 56 24" fill="none" stroke="#ffc535" stroke-width="7" stroke-linecap="round"/>
           </svg>
         </em></h1>
-        <p class="hero-lede">Build a steadier hand with a guided 30-day journey, printable workbooks and a few minutes of practice on paper each day.</p>
+        <p class="hero-lede">Write more neatly or pick up the pace with a 30-day course, printable workbooks and a little practice on paper.</p>
         <div class="hero-actions">
           <a class="button button-primary" data-journey href="journey/">
             <span data-label>Start your journey</span>
@@ -60,7 +62,7 @@
             Browse workbooks
           </a>
         </div>
-
+        <a href="#handwriting-score" class="score-jump">✳ Get your handwriting score ↓</a>
       </div>
       <div class="desk" aria-hidden="true">
         <div class="folder"></div>
@@ -90,7 +92,7 @@
               <path d="M4 13h24M10 3v6M22 3v6M11 20l4 4 7-8"/>
             </svg>
             <h3>30-day journey</h3>
-            <p>Follow short daily lessons from basic strokes to full sentences.</p>
+            <p>Choose neatness or speed and follow six chapters of guided practice.</p>
           </a>
           <a href="workbooks/">
             <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -113,6 +115,37 @@
             <h3>Scan a page</h3>
             <p>Clean up a photo and turn the words into editable text.</p>
           </a>
+        </div>
+      </div>
+    </section>
+    <section id="handwriting-score" aria-labelledby="score-title">
+      <div class="wrap score-layout">
+        <div class="score-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Handwriting scorecard</p>
+          <h2 id="score-title">What’s your <em>ink style?</em></h2>
+          <p>Get a consistency score, a character for your page and a little roast from the pen.</p>
+          <label class="score-drop" for="score-file">
+            <input id="score-file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="score-help">
+            <span class="button button-primary" id="score-label">Choose a photo ↑</span>
+            <span id="score-help">Use a straight-on photo of 3–8 lines in dark ink on light paper. JPG, PNG or WebP.</span>
+          </label>
+          <p id="score-status" role="status">Your photo stays on this device.</p>
+          <div id="score-result" hidden>
+            <p id="score-tip"></p>
+            <div class="score-actions">
+              <button type="button" class="button button-yellow" id="save-score">Save card ↓</button>
+              <button type="button" class="button button-outline" id="share-score" hidden>Share ↗</button>
+              <button type="button" class="text-button" id="shuffle-score">New reaction ↻</button>
+            </div>
+          </div>
+          <details class="score-about">
+            <summary>How does the score work?</summary>
+            <p>The score averages three estimates from the photo. It compares the heights of writing lines, the gaps between rows and how evenly the ink sits along each row. Angle, shadows and ruled paper can affect it.</p>
+            <p>It can’t read the words or judge spelling, speed or personality. The characters and jokes are for fun. The card leaves out your photo.</p>
+          </details>
+        </div>
+        <div class="score-stage">
+          <canvas id="score-card" width="1080" height="960" role="img" aria-label="Example handwriting scorecard"></canvas>
         </div>
       </div>
     </section>

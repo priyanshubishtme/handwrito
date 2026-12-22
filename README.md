@@ -26,7 +26,7 @@ Run the server from the repository root so feature folders and shared files reso
 
 | Page | What it is for |
 | --- | --- |
-| **Home** | Begin with the 30-day Journey, browse printable workbooks, or make a personal workbook. The animated pen effect is limited to Home. |
+| **Home** | Get a handwriting scorecard, begin a 30-day Journey, browse printable workbooks or make a personal workbook. |
 | **Write** | Arrange text on handwriting-style paper, adjust the page, add a doodle or photo, and print or download the result. |
 | **Journey** | Choose 30 days of neat handwriting or faster handwriting. Each course has six chapters, timed practice and links to video demonstrations. Keep dated progress, notes, self-checks, and optional practice photos. |
 | **Workbooks** | Browse printable practice for letters, cursive, numbers, words, and sentences, or make a multi-page workbook from your own text. |
@@ -34,6 +34,12 @@ Run the server from the repository root so feature folders and shared files reso
 | **Backup** | Transfer selected records or photos between browsers. |
 
 The shared navigation links to all six pages. The layout adapts to mobile screens, and the Home animation respects reduced motion. The former Templates editor has been removed; its old URLs redirect to Workbooks.
+
+## Handwriting scorecard
+
+On Home, choose a close photo of three to eight lines of dark writing on light paper. The browser estimates line height variation, spacing between rows and vertical movement along a row. Each measure contributes equally to the score. It is a playful consistency estimate and cannot recognise letters, assess readability or infer personality. Shadows, cropping and paper rules can change the estimate.
+
+The scorecard photo is processed in memory and excluded from Journey and backups. Shuffle the reaction without changing the score. Save the card as a PNG or use the share button on devices that support file sharing.
 
 ## Practise a line
 
