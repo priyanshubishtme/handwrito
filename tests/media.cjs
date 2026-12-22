@@ -40,11 +40,10 @@ withSite(async page => {
   const image = await download(page, '#download-image');
   assert.equal(image.toString('ascii', 1, 4), 'PNG');
   if (process.env.TEST_OCR) {
-    for (const language of ['eng', 'hin+eng']) {
-      await page.selectOption('#language-select', language);
+    {
       await page.click('#scan-button');
       await page.waitForSelector('#scan-button:enabled', { timeout: 90000 });
-      console.log(language, await page.textContent('#scan-status'));
+      console.log('English', await page.textContent('#scan-status'));
       assert.match(await page.inputValue('#extracted-text'), /Practice/i);
       await page.fill('#extracted-text', '');
     }
@@ -55,16 +54,10 @@ withSite(async page => {
   await page.click('#scan-to-workbook');
   assert.match(await page.textContent('#scan-status'), /700/);
   assert.equal(await page.inputValue('#extracted-text'), longScan);
-  await page.fill('#extracted-text', 'सुबह');
+  await page.fill('#extracted-text', 'Sunday');
   await page.click('#scan-to-workbook');
   await page.waitForURL('**/workbooks/#workbook-maker');
-  assert.equal(await page.inputValue('#practice-text'), 'सुबह');
-  assert.equal(await page.inputValue('#handwriting-font'), 'Kalam');
-  await page.goto('scan/');
-  await page.fill('#extracted-text', 'शुभ दिन');
-  await page.click('#scan-to-write');
-  await page.waitForURL('**/write/');
-  assert.equal(await page.getAttribute('[data-style=hindi]', 'aria-pressed'), 'true');
+  assert.equal(await page.inputValue('#practice-text'), 'Sunday');
   await page.goto('scan/');
   const words = 'Practice every day';
   await page.fill('#extracted-text', words);
@@ -87,20 +80,23 @@ withSite(async page => {
   await page.fill('#practice-note', words);
   await page.setInputFiles('[data-upload-kind=lesson]', photo);
   await page.waitForSelector('[data-remove-lesson-photo]');
-  await page.click('.inkback-backup summary');
-  const backup = await download(page, '.inkback-backup-export');
+  await page.goto('backup/');
+  const backup = await download(page, '#export');
   assert.equal(JSON.parse(backup).media.length, 1);
+  await page.goto('journey/');
   await page.fill('#practice-note', 'Changed');
   await page.click('[data-remove-lesson-photo]');
   await page.waitForFunction(() => document.querySelector('#lesson-photo-status').textContent.includes('removed'));
   page.once('dialog', dialog => dialog.accept());
-  const reloaded = page.waitForEvent('load');
-  await page.setInputFiles('#inkback-backup-file', {
+  await page.goto('backup/');
+  await page.setInputFiles('#backup-file', {
     name: 'backup.json',
     mimeType: 'application/json',
     buffer: backup
   });
-  await reloaded;
+  await page.click('#restore');
+  await page.waitForFunction(() => document.querySelector('#transfer-status').textContent.includes('1 photo restored'));
+  await page.goto('journey/');
   assert.equal(await page.inputValue('#practice-note'), words);
   await page.waitForSelector('[data-remove-lesson-photo]');
   console.log('Scan, Write, photos and backup round trip passed.');

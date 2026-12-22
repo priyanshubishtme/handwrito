@@ -27,7 +27,7 @@
     output.textContent = words || 'Your words will find their place here.';
     output.classList.toggle('is-empty', !words);
     output.style.fontFamily = `"${font}", cursive`;
-    output.lang = font === 'Kalam' ? 'hi' : 'en';
+    output.lang = 'en';
     status.textContent = words
       ? 'Print your words with tracing lines in Workbooks.'
       : 'The page is ready when you are. Type a word or sentence above.';

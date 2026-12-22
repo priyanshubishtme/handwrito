@@ -15,9 +15,6 @@ const workbooks = [
   { id: 'number-shapes', category: 'numbers', title: 'Number shapes', description: 'Trace each number, then write it in your own hand.', level: 'Beginner', font: 'Patrick Hand', size: 38, text: '0  0  0  0\n1  1  1  1\n2  2  2  2\n3  3  3  3\n4  5  6  7  8  9' },
   { id: 'count-and-write', category: 'numbers', title: 'Count and write', description: 'Practice number groups and keep the spacing even.', level: 'Beginner', font: 'Caveat', size: 36, text: '1   2   3   4   5\n6   7   8   9   10\n11   12   13   14\n15   16   17   18' },
   { id: 'number-words', category: 'numbers', title: 'Number words', description: 'Take number practice from figures to words.', level: 'Growing confidence', font: 'Patrick Hand', size: 34, text: 'one\ntwo\nthree\nfour\nfive\nten' },
-  { id: 'hindi-varnamala', category: 'hindi', title: 'Hindi varnamala', description: 'A gentle first pass through Hindi vowels and consonants.', level: 'Beginner', font: 'Kalam', size: 34, text: 'अ आ इ ई उ ऊ\nऋ ए ऐ ओ औ अं अः\nक ख ग घ ङ\nच छ ज झ ञ\nट ठ ड ढ ण\nत थ द ध न\nप फ ब भ म\nय र ल व श ष स ह' },
-  { id: 'hindi-matras', category: 'hindi', title: 'Matras & sounds', description: 'Practice familiar consonant and matra combinations.', level: 'Getting started', font: 'Kalam', size: 34, text: 'का कि की कु कू\nके कै को कौ\nमा मि मी मु मू\nमे मै मो मौ' },
-  { id: 'hindi-words', category: 'hindi', title: 'Hindi words', description: 'Write a few short, familiar Hindi words with care.', level: 'Growing confidence', font: 'Kalam', size: 35, text: 'कमल\nमाला\nनमस्ते\nभारत\nपानी' },
   { id: 'common-words', category: 'words', title: 'Common words', description: 'Build a steady hand with words you see every day.', level: 'Beginner', font: 'Caveat', size: 35, text: 'the\nand\nis\nit\nin\nat\nto\nwe\nyou\ncan' },
   { id: 'everyday-words', category: 'words', title: 'Everyday words', description: 'Practice useful words from home, school, and the world.', level: 'Getting started', font: 'Patrick Hand', size: 34, text: 'morning\nwindow\nfamily\nkindness\ngarden\nnotebook' },
   { id: 'word-patterns', category: 'words', title: 'Letter patterns', description: 'Notice familiar letter pairs as you write each word.', level: 'Growing confidence', font: 'Caveat', size: 34, text: 'little\npeople\nbright\nthought\nthrough\nquiet' },
@@ -43,11 +40,6 @@ const workbooks = [
   { id: 'number-bonds', category: 'numbers', title: 'Number bonds & sums', description: 'Copy simple number facts with tidy spacing.', level: 'Growing confidence', font: 'Patrick Hand', size: 34, text: '1 + 1 = 2\n2 + 3 = 5\n4 + 2 = 6\n5 + 5 = 10\n10 - 1 = 9\n8 - 3 = 5' },
   { id: 'number-words-to-twenty', category: 'numbers', title: 'Number words to twenty', description: 'Practice spelling number names from one to twenty.', level: 'Growing confidence', font: 'Caveat', size: 34, text: 'one   two   three\nfour   five   six\nseven   eight   nine\nten   eleven   twelve\nthirteen   fourteen   fifteen\nsixteen   seventeen   eighteen\nnineteen   twenty' },
 
-  { id: 'hindi-swar', category: 'hindi', title: 'Hindi swar · vowels', description: 'Focus on Hindi vowels and their familiar forms.', level: 'Beginner', font: 'Kalam', size: 36, text: 'अ आ इ ई\nउ ऊ ऋ ए\nऐ ओ औ अं अः\nअ आ इ ई उ ऊ\nए ऐ ओ औ' },
-  { id: 'hindi-vyanjan', category: 'hindi', title: 'Hindi vyanjan · consonants', description: 'Practice consonants in traditional varnamala groups.', level: 'Beginner', font: 'Kalam', size: 35, text: 'क ख ग घ ङ\nच छ ज झ ञ\nट ठ ड ढ ण\nत थ द ध न\nप फ ब भ म\nय र ल व\nश ष स ह' },
-  { id: 'hindi-matra-rows', category: 'hindi', title: 'Hindi matra practice', description: 'Write consonant-and-matra combinations across the page.', level: 'Getting started', font: 'Kalam', size: 34, text: 'का कि की कु कू\nके कै को कौ कं\nना नि नी नु नू\nने नै नो नौ\nपा पि पी पु पू\nपे पै पो पौ' },
-  { id: 'hindi-simple-words', category: 'hindi', title: 'Hindi everyday words', description: 'Copy short words for home, school, and daily life.', level: 'Growing confidence', font: 'Kalam', size: 35, text: 'घर\nफल\nजल\nकिताब\nविद्यालय\nदोस्त\nसुबह\nधन्यवाद' },
-  { id: 'hindi-sentences', category: 'hindi', title: 'Hindi short sentences', description: 'Practice spacing and simple sentence forms in Hindi.', level: 'Growing confidence', font: 'Kalam', size: 32, text: 'मेरा नाम लिखो।\nआज का दिन अच्छा है।\nमैं धीरे धीरे लिखता हूँ।\nहम रोज़ अभ्यास करते हैं।' },
 
   { id: 'sight-words', category: 'words', title: 'First common words', description: 'Practice small, high-frequency words used every day.', level: 'Beginner', font: 'Patrick Hand', size: 35, text: 'a   I   the\nis   in   it\non   to   we\nhe   she   they\nwas   are   you\nfor   and   with' },
   { id: 'short-vowel-words', category: 'words', title: 'Short vowel words', description: 'Write short words and notice their middle sounds.', level: 'Beginner', font: 'Caveat', size: 35, text: 'cat   map   bag\nhen   bed   red\npig   sit   win\nhop   fox   top\ncup   sun   bus' },
@@ -69,9 +61,9 @@ const workbooks = [
   { id: 'mixed-seven-day', category: 'mixed', title: '7-day practice sampler', description: 'One small, varied prompt for each day of the week.', level: 'All levels', font: 'Caveat', size: 31, text: 'Day 1 · Trace a few tall lines.\nDay 2 · Practice lowercase vowels.\nDay 3 · Write your favorite word.\nDay 4 · Join two cursive letters.\nDay 5 · Copy a short sentence.\nDay 6 · Write numbers from one to ten.\nDay 7 · Celebrate your practice.' }
 ];
 
-const categoryNames = { basics: 'Basics', cursive: 'Cursive', numbers: 'Numbers', hindi: 'Hindi', words: 'Words', sentences: 'Sentences', mixed: 'Mixed practice', own: 'My own text' };
+const categoryNames = { basics: 'Basics', cursive: 'Cursive', numbers: 'Numbers', words: 'Words', sentences: 'Sentences', mixed: 'Mixed practice', own: 'My own text' };
 const personalWorkbookKey = 'inkback-workbook-maker-v1';
-const handwritingFonts = ['Caveat', 'Patrick Hand', 'Dancing Script', 'Homemade Apple', 'Kalam'];
+const handwritingFonts = ['Caveat', 'Patrick Hand', 'Dancing Script', 'Homemade Apple'];
 const fontControl = $('#handwriting-font');
 const textControl = $('#practice-text');
 const sizeControl = $('#letter-size');
@@ -136,7 +128,6 @@ function savePersonalWorkbook() {
   };
   try {
     localStorage.setItem(personalWorkbookKey, JSON.stringify(saved));
-    personalSaveStatus.textContent = 'Your personal workbook is saved in this browser and included in Export backup.';
   } catch (error) {
     personalSaveStatus.textContent = 'This browser could not save the workbook. Export or print it before leaving this page.';
   }
@@ -292,8 +283,8 @@ function loadWorkbook(workbook) {
   textControl.value = workbook.text;
   fontControl.value = workbook.font;
   sizeControl.value = String(workbook.size);
-  lineControl.value = workbook.category === 'basics' || workbook.category === 'numbers' || workbook.category === 'hindi' ? 'four-line' : 'ruled';
-  traceControl.value = workbook.category === 'basics' || workbook.category === 'hindi' ? 'light' : 'dotted';
+  lineControl.value = workbook.category === 'basics' || workbook.category === 'numbers' ? 'four-line' : 'ruled';
+  traceControl.value = workbook.category === 'basics' ? 'light' : 'dotted';
   guideRows.value = 'all';
   repeatControl.value = workbook.category === 'basics' ? '4' : '3';
   showNameControl.checked = true;
@@ -559,11 +550,7 @@ if (incoming) {
     sizeControl.value = '32';
   }
   if (handwritingFonts.includes(incoming.font)) fontControl.value = incoming.font;
-  else if (/[अ-ह]/.test(incoming.message)) fontControl.value = 'Kalam';
 }
 updateLibrary();
 updatePreview();
-if (incoming) {
-  makerStatus.textContent += ' Edit this sheet to replace your saved workbook, or reload to return to it.';
-}
 })();

@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { withSite } = require('./site.cjs');
 
 withSite(async (page, base) => {
-  const paths = ['index.html', 'journey/', 'workbooks/', 'write/', 'scan/'];
+  const paths = ['index.html', 'journey/', 'workbooks/', 'write/', 'scan/', 'backup/'];
   const links = page.locator('#nav-links a');
   const cta = page.locator('.nav-cta');
   const menu = page.locator('#menu-toggle');
@@ -25,14 +25,13 @@ withSite(async (page, base) => {
         '32px "Dancing Script"',
         '30px "Patrick Hand"',
         '32px "Reenie Beanie"',
-        '30px Kalam'
       ];
       return Promise.all(styles.map(async style => {
-        const fonts = await document.fonts.load(style, 'Hello नमस्ते');
+        const fonts = await document.fonts.load(style, 'Hello');
         return fonts.length;
       }));
     });
-    assert.deepEqual(fonts, [1, 1, 1, 1, 1, 1, 1, 2]);
+    assert.deepEqual(fonts, [1, 1, 1, 1, 1, 1, 1]);
 
     for (const width of [320, 390, 768, 840, 1024, 1440]) {
       await page.setViewportSize({ width, height: 850 });
@@ -50,6 +49,7 @@ withSite(async (page, base) => {
       }
     }
     await page.emulateMedia({ media: 'print' });
+    assert.ok(await page.isHidden('.site-end'));
     assert.equal(await page.locator('.inkback-backup, [data-backup-controls]').first().isVisible(), false);
     await page.emulateMedia({ media: 'screen' });
   }

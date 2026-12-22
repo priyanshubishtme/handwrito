@@ -8,7 +8,7 @@ const statusMessage = $('#write-status');
 const downloadButton = $('#download-button');
 
 const supportedPhotoTypes = ['image/jpeg', 'image/png', 'image/webp'];
-const fontFamilies = { neat: 'Caveat', cursive: 'Homemade Apple', quick: 'Reenie Beanie', hindi: 'Kalam' };
+const fontFamilies = { neat: 'Caveat', cursive: 'Homemade Apple', quick: 'Reenie Beanie' };
 const doodleArt = {
   flower: { label: 'Flower', viewBox: '0 0 80 100', paths: ['M40 46c0 19-2 34-1 48m0-32c-13-13-26-8-28 2 10 5 20 4 28-2m0 16c12-12 23-12 29-5-6 9-17 12-29 5', 'M37 36c-15 1-18-12-7-15-5-12 8-18 12-6 8-11 19-3 13 7 13 5 7 19-5 15 0 14-14 15-17 2-11 7-22-3-9-10Z'] },
   tea: { label: 'Tea cup', viewBox: '0 0 80 75', paths: ['M12 30h44v22a13 13 0 0 1-13 13H25a13 13 0 0 1-13-13Zm44 5h6a9 9 0 0 1 0 18h-7M7 68h65', 'M25 25c-8-8 8-10 1-19m15 19c-8-8 8-10 1-19'] },
@@ -151,7 +151,7 @@ function makePaperSheet(pageIndex) {
   sheet.className = `paper-sheet paper-${state.paper}${pageIndex === state.activePage ? ' is-active' : ''}`;
   sheet.setAttribute('aria-label', `Page ${pageIndex + 1} preview`);
   sheet.setAttribute('role', 'group');
-  sheet.lang = state.style === 'hindi' ? 'hi' : 'en';
+  sheet.lang = 'en';
   sheet.style.setProperty('--page-margin', `${$('#margin-input').value}px`);
   sheet.style.setProperty('--write-size', `${$('#size-input').value}px`);
   sheet.style.setProperty('--line-spacing', $('#line-spacing-input').value);
@@ -192,7 +192,7 @@ function makePaperSheet(pageIndex) {
   const footerLeft = document.createElement('span');
   footerLeft.textContent = 'INKBACK · MADE SLOWLY';
   const footerRight = document.createElement('span');
-  footerRight.textContent = state.style === 'hindi' ? 'अपने शब्द' : 'WITH CARE';
+  footerRight.textContent = 'WITH CARE';
   footer.append(footerLeft, footerRight);
 
   const doodleLayer = document.createElement('div');
@@ -618,7 +618,7 @@ function makePageCanvas(pageIndex) {
   context.fillText('INKBACK · MADE SLOWLY', margin, footerY);
   context.textAlign = 'right';
   context.fillStyle = '#1C2F6B';
-  context.fillText(state.style === 'hindi' ? 'अपने शब्द' : 'WITH CARE', canvas.width - margin, footerY);
+  context.fillText('WITH CARE', canvas.width - margin, footerY);
   context.textAlign = 'left';
   drawCanvasDoodles(context, pageIndex, canvas.width, canvas.height, scale);
   return canvas;
@@ -704,7 +704,6 @@ if (document.fonts?.ready) document.fonts.ready.then(scheduleRender);
 const incoming = window.InkbackDrafts.take('letter');
 if (incoming) {
   messageInput.value = incoming.message;
-  if (/[अ-ह]/.test(incoming.message)) $('[data-style="hindi"]').click();
 }
 updateOutputs();
 renderPages();

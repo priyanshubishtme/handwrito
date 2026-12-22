@@ -35,6 +35,26 @@
 
   // Drafts cross a single navigation in this tab. Keep personal text out of URLs.
   const root = new URL('.', document.currentScript.src);
+  const footer = document.querySelector('.site-end');
+  const pageKey = navLinks.querySelector('[aria-current]')?.dataset.page;
+  const notes = {
+    scan: 'English OCR runs locally. The first scan downloads the reader and language files from jsDelivr.',
+    journey: 'Progress and compressed practice photos stay in this browser.',
+    write: 'Download your letter before leaving this page.',
+    backup: 'Only a previously exported backup can recover cleared site data.'
+  };
+  if (footer) {
+    document.body.id ||= 'page-top';
+    footer.innerHTML = `<div class="wrap">
+      <a class="brand" href="${root}">Inkback<span>.</span></a>
+      <div>
+        <a href="${root}backup/">Export or import your practice →</a>
+        <p>${notes[pageKey] || 'Export a copy before clearing site data or changing devices.'}</p>
+      </div>
+      <a href="#${document.body.id}">Back to top ↑</a>
+    </div>`;
+  }
+
   const destinations = {
     workbook: {
       key: 'inkback-workbook-draft',

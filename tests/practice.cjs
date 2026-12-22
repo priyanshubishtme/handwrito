@@ -41,13 +41,13 @@ withSite(async page => {
   await page.goto('index.html');
   await page.fill('#home-demo-input', '  ');
   assert.ok(await page.isDisabled('#make-sheet'));
-  await page.fill('#home-demo-input', 'नमस्ते');
-  await page.selectOption('#home-demo-style', 'Kalam');
-  assert.equal(await page.textContent('#home-demo-output'), 'नमस्ते');
+  await page.fill('#home-demo-input', 'Hello');
+  await page.selectOption('#home-demo-style', 'Patrick Hand');
+  assert.equal(await page.textContent('#home-demo-output'), 'Hello');
   await page.click('#make-sheet');
   await page.waitForURL('**/workbooks/#workbook-maker');
-  assert.equal(await page.inputValue('#practice-text'), 'नमस्ते');
-  assert.equal(await page.inputValue('#handwriting-font'), 'Kalam');
+  assert.equal(await page.inputValue('#practice-text'), 'Hello');
+  assert.equal(await page.inputValue('#handwriting-font'), 'Patrick Hand');
   await checkPrint(page, 1);
 
   await page.fill('#workbook-search', 'Cursive joins');
@@ -60,7 +60,7 @@ withSite(async page => {
   assert.equal(await page.inputValue('#practice-text'), 'My own words');
   await page.fill('#workbook-search', '');
   const count = Number(await page.textContent('#workbook-total'));
-  assert.ok(count >= 50);
+  assert.ok(count >= 46);
   for (let i = 0; i < count; i++) {
     const card = cards.nth(i);
     await card.locator('button').evaluate(button => button.click());

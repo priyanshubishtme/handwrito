@@ -161,7 +161,6 @@
       emptyState.hidden = true;
       imageState.hidden = false;
       textArea.value = '';
-      textArea.lang = $('#language-select').value === 'hin+eng' ? 'hi' : 'en';
       updateActionState();
       try {
         renderPreview();
@@ -213,7 +212,7 @@
     let worker;
     try {
       const tesseract = await loadTesseract();
-      const language = $('#language-select').value;
+      const language = 'eng';
       worker = await tesseract.createWorker(language, 1, {
         logger: message => {
           if (message.status === 'loading language traineddata') {
@@ -230,7 +229,6 @@
       const result = await worker.recognize(cleaned);
       const recognized = (result.data.text || '').trim();
       textArea.value = recognized;
-      textArea.lang = language === 'hin+eng' ? 'hi' : 'en';
       if (recognized) {
         setStatus('Scan ready. Read through the text and fix anything the page reader missed.', 'success');
         textArea.focus({ preventScroll: true });
@@ -352,9 +350,6 @@
     });
   });
 
-  $('#language-select').addEventListener('change', () => {
-    textArea.lang = $('#language-select').value === 'hin+eng' ? 'hi' : 'en';
-  });
   textArea.addEventListener('input', updateActionState);
 
   dropZone.addEventListener('dragover', event => {

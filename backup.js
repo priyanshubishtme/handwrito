@@ -89,24 +89,53 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  const scope = document.querySelector('#scope');
+  if (!scope) return;
+  const status = document.querySelector('#transfer-status');
+  const file = document.querySelector('#backup-file');
+  const paste = document.querySelector('#paste');
+
+  function includes(group) {
+    return scope.querySelector('[value="' + group + '"]').checked;
+  }
+
+  function selected(key) {
+    if (!key.startsWith('inkback')) return false;
+    if (key === 'inkback.journey.v1') return includes('journey');
+    if (key === 'inkback-workbook-maker-v1') return includes('workbooks');
+    return includes('other');
+  }
+
+  async function inventory() {
+    const output = document.querySelector('#inventory');
+    try {
+      const items = Object.keys(localStorage).filter(selected);
+      const photos = includes('photos') ? await window.InkbackMedia.list() : [];
+      output.textContent = items.length + ' saved records · ' + photos.length + ' photos';
+    } catch {
+      output.textContent = 'Some storage is unavailable. Try excluding photos.';
+    }
+  }
+
   async function exportBackup(status) {
     status.textContent = 'Gathering local progress and photos…';
     try {
       const storage = [];
       for (let index = 0; index < localStorage.length; index += 1) {
         const key = localStorage.key(index);
-        if (key !== null && key.startsWith('inkback')) storage.push([key, localStorage.getItem(key)]);
+        if (key !== null && selected(key)) storage.push([key, localStorage.getItem(key)]);
       }
       const media = [];
       try {
-        const keys = await window.InkbackMedia.list();
+        const keys = includes('photos') ? await window.InkbackMedia.list() : [];
         for (const key of keys) {
           const blob = await window.InkbackMedia.load(key);
           if (blob instanceof Blob) media.push({ key: String(key), type: blob.type, data: await bytesToBase64(blob) });
         }
       } catch (error) {
-        status.textContent = 'Photo backup is unavailable in this browser. Progress was still exported.';
+        throw new Error('Could not read photos. Uncheck photos to export the other records.');
       }
+      if (!storage.length && !media.length) throw new Error('No saved items match your selection.');
       downloadJson({ format: formatName, version: 1, createdAt: new Date().toISOString(), storage, media });
       status.textContent = `${storage.length} local items and ${media.length} photo${media.length === 1 ? '' : 's'} exported. Keep this file somewhere safe.`;
     } catch (error) {
@@ -125,8 +154,18 @@
       if (!backup || backup.format !== formatName || backup.version !== 1 || !Array.isArray(backup.storage) || !Array.isArray(backup.media)) {
         throw new Error('That file is not a supported Inkback backup. Nothing was changed.');
       }
-      const safeStorage = backup.storage.filter(item => Array.isArray(item) && typeof item[0] === 'string' && item[0].startsWith('inkback') && typeof item[1] === 'string');
-      const safeMedia = backup.media.filter(item => item && typeof item.key === 'string' && typeof item.data === 'string');
+      const safeStorage = backup.storage.filter(item => Array.isArray(item) && typeof item[0] === 'string' && selected(item[0]) && typeof item[1] === 'string');
+      const safeMedia = backup.media.filter(item => includes('photos') && item && /^inkback:journey:v1:photo:(day1|lesson:[0-9]+)$/.test(item.key) && typeof item.data === 'string' && /^image\/(jpeg|png|webp)$/.test(item.type));
+      if (safeMedia.length && !includes('journey')) {
+        status.textContent = 'Restoring photos without changing lesson history…';
+      }
+      if (!safeStorage.length && !safeMedia.length) throw new Error('No matching items in this backup.');
+      for (const [key, value] of safeStorage) {
+        if (['inkback.journey.v1', 'inkback-workbook-maker-v1'].includes(key)) {
+          const parsed = JSON.parse(value);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid record.');
+        }
+      }
       if (!window.confirm(`Restore ${safeStorage.length} local items and ${safeMedia.length} photo${safeMedia.length === 1 ? '' : 's'}? Existing Inkback items with the same names will be replaced.`)) return;
 
       let restoredItems = 0;
@@ -145,57 +184,26 @@
           break;
         }
       }
-      status.textContent = `${restoredItems} local items and ${restoredPhotos} photo${restoredPhotos === 1 ? '' : 's'} restored.${photoError} Refreshing this page…`;
+      status.textContent = `${restoredItems} local items and ${restoredPhotos} photo${restoredPhotos === 1 ? '' : 's'} restored.${photoError}`;
       document.dispatchEvent(new CustomEvent('backup:restored'));
-      window.setTimeout(() => window.location.reload(), 650);
+      document.dispatchEvent(new Event('journey:progress'));
+      inventory();
     } catch (error) {
       status.textContent = error instanceof SyntaxError ? 'This file is not valid JSON. Choose an Inkback backup and try again.' : (error.message || 'Could not restore this backup. Nothing was changed.');
     }
   }
 
-  function makeBackupPanel() {
-    const existing = document.querySelector('[data-backup-controls]');
-    let panel;
-    let status;
-    let exportButton;
-    let fileInput;
-    let restoreButton;
-
-    if (existing) {
-      panel = existing;
-      status = panel.querySelector('[data-backup-status]');
-      if (!status) {
-        status = document.createElement('p');
-        status.dataset.backupStatus = '';
-        status.setAttribute('role', 'status');
-        status.setAttribute('aria-live', 'polite');
-        panel.append(status);
-      }
-      exportButton = panel.querySelector('[data-backup-export]');
-      fileInput = panel.querySelector('[data-backup-import]');
-      restoreButton = panel.querySelector('[data-backup-restore]');
-    } else {
-      const footer = document.querySelector('footer');
-      if (!footer) return;
-      panel = document.createElement('details');
-      panel.className = 'inkback-backup';
-      panel.innerHTML = '<summary>Your data &amp; backup</summary><div class="inkback-backup-panel"><p>Inkback has no account or sign-in. Practice progress, dates, self-checks, and reflection notes are kept in this browser. Compressed Journey photos use this browser’s private photo store.</p><p>Export a JSON backup before clearing browser data or moving to another device. Importing asks first, restores the backup’s Inkback records, and replaces matching saved items. Backup files are not encrypted, so keep them somewhere private.</p><button type="button" class="inkback-backup-export">Export backup</button><label for="inkback-backup-file">Import a backup</label><input id="inkback-backup-file" type="file" accept="application/json,.json"><p class="inkback-backup-status" role="status" aria-live="polite">No account needed. Inkback records and saved Journey photos stay on this device unless you export a backup.</p></div>';
-      footer.insertAdjacentElement('beforebegin', panel);
-      status = panel.querySelector('.inkback-backup-status');
-      exportButton = panel.querySelector('.inkback-backup-export');
-      fileInput = panel.querySelector('input[type="file"]');
+  scope.addEventListener('change', inventory);
+  file.addEventListener('change', () => { paste.value = ''; });
+  paste.addEventListener('input', () => { file.value = ''; });
+  document.querySelector('#export').addEventListener('click', () => exportBackup(status));
+  document.querySelector('#restore').addEventListener('click', () => {
+    const source = paste.value.trim() ? new Blob([paste.value]) : file.files[0];
+    if (source) {
+      status.textContent = '';
+      importBackup(source, status);
     }
-
-    if (exportButton) exportButton.addEventListener('click', () => exportBackup(status));
-    if (restoreButton && fileInput) {
-      restoreButton.addEventListener('click', () => {
-        if (!fileInput.files[0]) status.textContent = 'Choose an Inkback backup file first.';
-        else importBackup(fileInput.files[0], status);
-      });
-    } else if (fileInput) {
-      fileInput.addEventListener('change', () => importBackup(fileInput.files[0], status));
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', makeBackupPanel);
+    else status.textContent = 'Choose a file or paste a backup first.';
+  });
+  inventory();
 })();

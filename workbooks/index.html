@@ -30,6 +30,7 @@
         <a href="../workbooks/" data-page="workbooks" aria-current="page">Workbooks</a>
         <a href="../write/" data-page="write">Write</a>
         <a href="../scan/" data-page="scan">Scan</a>
+        <a href="../backup/" data-page="backup">Backup</a>
       </div>
       <a class="nav-cta" href="../journey/">
         <span data-label>Start your journey</span>
@@ -62,7 +63,7 @@
         <div class="section-heading" data-reveal>
           <div>
             <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> THE WORKBOOK SHELF</p>
-            <h2><span id="workbook-total">54</span> workbooks</h2>
+            <h2><span id="workbook-total">46</span> workbooks</h2>
           </div>
           <p class="section-intro"><a class="library-custom-link" href="#workbook-maker">Want your own text? Make a custom page <span aria-hidden="true">↗</span></a></p>
         </div>
@@ -77,7 +78,6 @@
             <button class="filter-chip" type="button" data-filter="basics" aria-pressed="false">Basics <span class="filter-count" data-filter-count="basics" aria-hidden="true">0</span></button>
             <button class="filter-chip" type="button" data-filter="cursive" aria-pressed="false">Cursive <span class="filter-count" data-filter-count="cursive" aria-hidden="true">0</span></button>
             <button class="filter-chip" type="button" data-filter="numbers" aria-pressed="false">Numbers <span class="filter-count" data-filter-count="numbers" aria-hidden="true">0</span></button>
-            <button class="filter-chip" type="button" data-filter="hindi" aria-pressed="false">Hindi <span class="filter-count" data-filter-count="hindi" aria-hidden="true">0</span></button>
             <button class="filter-chip" type="button" data-filter="words" aria-pressed="false">Words <span class="filter-count" data-filter-count="words" aria-hidden="true">0</span></button>
             <button class="filter-chip" type="button" data-filter="sentences" aria-pressed="false">Sentences <span class="filter-count" data-filter-count="sentences" aria-hidden="true">0</span></button>
             <button class="filter-chip" type="button" data-filter="mixed" aria-pressed="false">Mixed practice <span class="filter-count" data-filter-count="mixed" aria-hidden="true">0</span></button>
@@ -122,7 +122,6 @@ make strong habits.</textarea>
                   <option value="Patrick Hand">Patrick Hand · everyday</option>
                   <option value="Dancing Script">Dancing Script · flowing</option>
                   <option value="Homemade Apple">Homemade Apple · cursive</option>
-                  <option value="Kalam">Kalam · Hindi</option>
                 </select>
               </div>
               <div class="maker-field size-field">
@@ -190,23 +189,14 @@ make strong habits.</textarea>
             </fieldset>
 
             <div class="maker-actions">
-              <button class="button button-primary" id="print-workbook" type="button">Print / Save as PDF <span aria-hidden="true">↗</span></button>
+              <button class="button button-primary" id="print-workbook" type="button">Download PDF / Print <span aria-hidden="true">↗</span></button>
               <button class="button button-outline" id="reset-workbook" type="button">Start fresh</button>
             </div>
             <p class="print-help">To save a PDF, choose <strong>Save as PDF</strong> (or “Print to PDF”) as the printer in your browser’s print dialog, then select <strong>Save</strong>. Paper size is A4.</p>
-            <p class="maker-status" id="maker-status" role="status" aria-live="polite">Your words stay on this device.</p>
-            <p class="maker-save-note" id="personal-save-status" role="status" aria-live="polite">Your personal workbook saves automatically in this browser when you edit it. Export a backup to move it to another device.</p>
+            <p class="maker-status" id="maker-status" role="status" aria-live="polite"></p>
+            <p class="maker-save-note" id="personal-save-status" role="status" aria-live="polite"></p>
 
-            <details class="backup-panel" id="backup-controls" data-backup-controls>
-              <summary>Personal workbook &amp; site backup</summary>
-              <div class="backup-panel-inner">
-                <p>Export or restore an Inkback backup. It includes your personal workbook settings, Journey progress and notes, design drafts, and saved Journey photos.</p>
-                <button class="button button-outline backup-action" id="backup-export" type="button" data-backup-export>Download a backup</button>
-                <label class="field-label backup-file-label" for="backup-import-file">RESTORE A BACKUP</label>
-                <input id="backup-import-file" type="file" accept="application/json,.json" data-backup-import>
-                <button class="button button-outline backup-action" id="backup-restore" type="button" data-backup-restore>Restore selected backup</button>
-              </div>
-            </details>
+
           </form>
 
           <div class="preview-column">
@@ -219,6 +209,6 @@ make strong habits.</textarea>
     </section>
   </main>
 
-  <footer class="footer wrap"><a class="brand" href="../index.html">Inkback<span>.</span></a><p>Your words and practice pages stay in this browser.</p><a href="#workbook-library">Back to the shelf ↑</a></footer>
+  <footer class="site-end"></footer>
 </body>
 </html>

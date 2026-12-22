@@ -26,6 +26,7 @@
         <a href="../workbooks/" data-page="workbooks">Workbooks</a>
         <a href="../write/" data-page="write">Write</a>
         <a href="../scan/" data-page="scan" aria-current="page">Scan</a>
+        <a href="../backup/" data-page="backup">Backup</a>
       </div>
       <a class="nav-cta" href="../journey/">
         <span data-label>Start your journey</span>
@@ -41,7 +42,7 @@
     <section class="scan-intro wrap" aria-labelledby="page-title">
       <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Image cleanup &amp; OCR</p>
       <h1 id="page-title">Scan a <em>page</em></h1>
-      <p class="intro-copy">Straighten a photo, adjust the contrast and extract English or Hindi text.</p>
+      <p class="intro-copy">Straighten a photo, adjust the contrast and extract English text.</p>
       <p class="handwriting-note"><span aria-hidden="true">✳</span> Check the extracted text carefully, especially for handwriting.</p>
     </section>
 
@@ -51,7 +52,6 @@
           <p class="eyebrow">Image editor</p>
           <h2>Prepare your page</h2>
         </div>
-        <span class="local-tag"><span aria-hidden="true">●</span> Stays on this device</span>
       </div>
 
       <div class="workspace-grid">
@@ -88,7 +88,6 @@
               <button class="text-button replace-button" id="replace-image" type="button">Choose a different photo</button>
             </div>
           </div>
-          <p class="panel-footnote"><span aria-hidden="true">⌁</span> Your photo is processed here in your browser. It isn't sent to Inkback.</p>
         </section>
 
         <section class="tools-panel" aria-labelledby="tools-heading">
@@ -98,12 +97,7 @@
           </div>
 
           <div class="scan-settings">
-            <label class="field-label" for="language-select">Text language</label>
-            <select id="language-select" aria-describedby="language-help">
-              <option value="eng">English</option>
-              <option value="hin+eng">Hindi + English</option>
-            </select>
-            <p class="tiny-note" id="language-help">Hindi mode also looks for English words on the same page.</p>
+
 
             <div class="range-control">
               <label for="brightness">Brightness <output id="brightness-value" for="brightness">100%</output></label>
@@ -142,7 +136,6 @@
           <button class="button button-yellow scan-button" id="scan-button" type="button" disabled><span>Read this page</span><span aria-hidden="true">↗</span></button>
           <div class="scan-status" id="scan-status" role="status" aria-live="polite">Add a photo to begin. Your page stays right here.</div>
           <progress id="ocr-progress" max="1" value="0" aria-label="Text recognition progress" hidden></progress>
-          <p class="tiny-note privacy-detail">On first use, the OCR engine and language data are loaded from jsDelivr. The image itself is recognized locally in your browser.</p>
         </section>
       </div>
 
@@ -175,6 +168,6 @@
     </section>
   </main>
 
-  <footer class="footer wrap"><a class="brand" href="../index.html">Inkback<span>.</span></a><p>Your words and photos stay on this device.</p><a href="#page-title">Back to top ↑</a></footer>
+  <footer class="site-end"></footer>
 </body>
 </html>
