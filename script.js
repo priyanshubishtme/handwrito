@@ -8,67 +8,56 @@
   const nav = $('.nav');
   const navLinks = $('#nav-links');
   const menuToggle = $('#menu-toggle');
-  const path = window.location.pathname.toLowerCase();
-  const featureFolder = /\/(write|journey|workbooks|scan)\/?$/.test(path);
-  const prefix = featureFolder ? '../' : '';
-
-  // Give all pages the same five links while keeping feature-folder paths intact.
-  const sections = [
-    ['Home', 'index.html', 'home'],
-    ['Write', 'write/', 'write'],
-    ['Journey', 'journey/', 'journey'],
-    ['Workbooks', 'workbooks/', 'workbooks'],
-
-    ['Scan', 'scan/', 'scan']
-  ];
-  if (navLinks) {
-    const currentAnchors = [...navLinks.querySelectorAll('a')];
-    const currentLabels = currentAnchors.map(link => link.textContent.trim().toLowerCase());
-    const needsPageKeys = currentAnchors.some(link => !link.dataset.page);
-    if (needsPageKeys || sections.some(([label]) => !currentLabels.includes(label.toLowerCase()))) {
-      navLinks.replaceChildren(...sections.map(([label, href, key]) => {
-        const link = document.createElement('a');
-        link.href = `${prefix}${href}`;
-        link.dataset.page = key;
-        link.textContent = label;
-        return link;
-      }));
-    }
+  function setMenu(open) {
+    nav.classList.toggle('nav-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   }
 
-  let pageKey = 'home';
-  if (/\/journey(?:\/|$)/.test(path)) pageKey = 'journey';
-  else if (/\/workbooks(?:\/|$)/.test(path)) pageKey = 'workbooks';
-  else if (/\/write(?:\/|$)/.test(path) || path.endsWith('/studio.html') || path.endsWith('/letter.html')) pageKey = 'write';
-
-  else if (/\/scan(?:\/|$)/.test(path) || path.endsWith('/ocr.html')) pageKey = 'scan';
-  else if (path.endsWith('/practice.html')) pageKey = 'journey';
-  $$('.nav-links a[data-page]').forEach(link => {
-    if (link.dataset.page === pageKey) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
+  menuToggle.addEventListener('click', () => {
+    const open = !nav.classList.contains('nav-open');
+    setMenu(open);
+    if (open) navLinks.querySelector('a').focus();
   });
 
-  const cta = $('.nav-cta');
-  if (cta) {
-    cta.href = `${prefix}journey/`;
-    const textNode = [...cta.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
-    if (textNode) textNode.textContent = 'Start your journey ';
-    else cta.prepend(document.createTextNode('Start your journey '));
+  navLinks.addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('nav-open')) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+  function closeOutside(event) {
+    if (!nav.contains(event.target)) setMenu(false);
   }
+  document.addEventListener('pointerdown', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  matchMedia('(max-width: 820px)').addEventListener('change', () => setMenu(false));
 
-  if (nav && menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('nav-open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    });
-    navLinks.addEventListener('click', event => {
-      if (!event.target.closest('a')) return;
-      nav.classList.remove('nav-open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Open navigation');
-    });
+  // Resolve against the shared script, including on /write/index.html and project hosts.
+  const journey = new URL('journey/', document.currentScript.src);
+  function updateJourneyLinks() {
+    let completed = new Set();
+    try {
+      const record = JSON.parse(localStorage.getItem('inkback.journey.v1'));
+      for (const entry of record?.completedDays || []) {
+        const day = Number(entry?.day ?? entry);
+        if (Number.isInteger(day) && day >= 1 && day <= 30) completed.add(day);
+      }
+    } catch {
+      // The journey is still usable with storage disabled.
+    }
+    const finished = completed.size === 30;
+    const label = finished ? 'Review journey' : completed.size ? 'Continue journey' : 'Start your journey';
+    for (const link of $$('.nav-cta, [data-journey]')) {
+      link.href = new URL(finished ? '#the-journey' : completed.size ? '#lesson' : '', journey);
+      link.querySelector('[data-label]').textContent = label;
+    }
   }
+  updateJourneyLinks();
+  window.addEventListener('pageshow', updateJourneyLinks);
+  window.addEventListener('storage', updateJourneyLinks);
+  document.addEventListener('journey:progress', updateJourneyLinks);
 
   const homePage = Boolean($('#home'));
   if (!homePage) return;

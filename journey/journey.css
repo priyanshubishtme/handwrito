@@ -8,12 +8,6 @@
 .journey-page h1,
 .journey-page h2,
 .journey-page h3 { font-family: var(--journey-display); }
-.journey-page .wrap { width: min(1240px, calc(100% - 96px)); }
-.journey-page .site-header { border-bottom-color: var(--line); }
-.journey-page .nav-links a,
-.journey-page .nav-cta { font-size: 16px; }
-.journey-page .nav-cta { min-height: 54px; }
-.journey-page .eyebrow { font-size: 16px; }
 .journey-page .text-button { font-size: 16px; }
 .journey-page .privacy-note { font-size: 16px; }
 .journey-page .footer p,
@@ -230,7 +224,6 @@
 }
 
 @media (max-width: 1000px) {
-  .journey-page .wrap { width: min(100% - 56px, 800px); }
   .journey-hero { grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr); gap: 36px; }
   .journey-stop { width: 135px; min-height: 79px; padding: 9px 10px; }
   .stop-name { font-size: 16px; }
@@ -238,12 +231,8 @@
   .journey-stop:nth-of-type(7) { --stop-x: 92%; }
 }
 @media (max-width: 820px) {
-  .journey-page .nav-cta { min-height: 44px; font-size: 12px; }
 }
 @media (max-width: 700px) {
-  .journey-page .wrap { width: calc(100% - 36px); }
-  .journey-page .nav-links a { font-size: 16px; }
-  .journey-page .nav-cta { min-height: 44px; padding-inline: 12px; font-size: 12px; }
   .journey-hero { grid-template-columns: 1fr; gap: 28px; padding-top: 58px; padding-bottom: 42px; }
   .journey-hero h1 { font-size: clamp(59px, 14vw, 82px); }
   .hero-description { font-size: 18px; }
@@ -299,13 +288,10 @@
   .comparison-frame { min-height: 220px; }
 }
 @media (max-width: 420px) {
-  .journey-page .wrap { width: calc(100% - 28px); }
   .journey-page .brand { font-size: 27px; }
-  .journey-page .nav-cta { min-height: 42px; padding-inline: 9px; font-size: 12px; }
   .journey-page .menu-toggle { width: 38px; height: 38px; padding: 9px; }
   .journey-hero { padding-top: 45px; }
   .journey-hero h1 { font-size: 57px; }
-  .journey-page .eyebrow { font-size: 16px; }
   .goal-options { gap: 8px; }
   .choice-card { min-height: 112px; padding: 13px 10px 12px 37px; }
   .choice-card input { left: 9px; }

@@ -253,6 +253,7 @@
   function saveState() {
     try {
       localStorage.setItem(stateKey, JSON.stringify(state));
+      document.dispatchEvent(new Event('journey:progress'));
       localStorageWorks = true;
     } catch (error) {
       localStorageWorks = false;

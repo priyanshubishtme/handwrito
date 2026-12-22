@@ -197,23 +197,5 @@
     }
   }
 
-  function addPanelStyles() {
-    if (document.getElementById('inkback-backup-styles')) return;
-    const style = document.createElement('style');
-    style.id = 'inkback-backup-styles';
-    style.textContent = `
-      .inkback-backup:not([data-backup-controls]){position:relative;z-index:5;width:min(1280px,calc(100% - 48px));margin:22px auto 12px;color:#141210;font:16px/1.55 'DM Sans',Arial,sans-serif}
-      .inkback-backup summary{width:max-content;max-width:100%;padding:10px 15px;border:1px solid rgba(20,18,16,.25);background:#F2B826;cursor:pointer;font-weight:700}
-      .inkback-backup-panel{max-width:450px;padding:17px;border:1px solid rgba(20,18,16,.2);border-top:0;background:#FBF8EF;box-shadow:0 10px 22px rgba(20,18,16,.08)}
-      .inkback-backup-panel p{margin:0 0 12px;font-size:15px}.inkback-backup-panel button{min-height:42px;margin:0 10px 12px 0;padding:8px 14px;border:0;background:#1C2F6B;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-      .inkback-backup-panel label{display:block;margin:4px 0 6px;font-weight:700}.inkback-backup-panel input{max-width:100%;font:inherit}.inkback-backup-status{margin-top:12px!important;color:#575247;font-size:14px!important}
-      @media(max-width:600px){.inkback-backup:not([data-backup-controls]){width:calc(100% - 32px)}}
-    `;
-    document.head.append(style);
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    addPanelStyles();
-    makeBackupPanel();
-  });
+  document.addEventListener('DOMContentLoaded', makeBackupPanel);
 })();

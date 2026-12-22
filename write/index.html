@@ -16,15 +16,24 @@
 </head>
 <body>
 <header class="site-header">
-<nav class="nav wrap" aria-label="Main navigation">
-<a class="brand" href="../index.html" aria-label="Inkback home">Inkback<span>.</span></a>
-<div class="nav-links" id="nav-links">
-<a href="../index.html">Home</a><a href="./" aria-current="page">Write</a><a href="../journey/">Journey</a><a href="../workbooks/">Workbooks</a><a href="../scan/">Scan</a>
-</div>
-<a class="nav-cta" href="../letter.html">Write a letter <span aria-hidden="true">↗</span></a>
-<button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
-</nav>
-</header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="../index.html" aria-label="Inkback home">Inkback<span>.</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html" data-page="home">Home</a>
+        <a href="../journey/" data-page="journey">Journey</a>
+        <a href="../workbooks/" data-page="workbooks">Workbooks</a>
+        <a href="../write/" data-page="write" aria-current="page">Write</a>
+        <a href="../scan/" data-page="scan">Scan</a>
+      </div>
+      <a class="nav-cta" href="../journey/">
+        <span data-label>Start your journey</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
 <main class="write-main">
 <section class="write-intro wrap" aria-labelledby="page-title">
 <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> THE INKBACK WRITE TOOL</p>

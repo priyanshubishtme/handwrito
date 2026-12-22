@@ -1,18 +1,4 @@
-:root {
-  --bg: #F5EEDC;
-  --bg-deep: #EEE5CF;
-  --paper: #FFFEF8;
-  --ink: #141210;
-  --ink-soft: #464239;
-  --muted: #716C61;
-  --line: rgb(20 18 16 / 18%);
-  --accent: #F2B826;
-  --accent-dark: #1C2F6B;
-  --serif: 'Bricolage Grotesque', 'DM Sans', sans-serif;
-  --sans: 'DM Sans', Arial, sans-serif;
-  --scan-blue: #1C2F6B;
-}
-
+:root { --scan-blue: var(--accent-dark); }
 .scan-page { overflow: clip; }
 .scan-intro { padding-top: clamp(62px, 8vw, 108px); padding-bottom: clamp(52px, 7vw, 90px); }
 .scan-intro .eyebrow { color: var(--scan-blue); }
