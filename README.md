@@ -20,7 +20,7 @@
 3. Open <http://localhost:8000> in a modern browser.
 4. Press `Ctrl+C` in the terminal to stop the server.
 
-Run the server from the repository root so feature folders and shared files resolve correctly. Inkback does not need `npm install`, a build command, environment variables, an API key, or a login. Google Fonts, Home-page animation libraries, and the optional Scan OCR library/language data are loaded from third-party CDNs and need an internet connection.
+Run the server from the repository root so feature folders and shared files resolve correctly. Inkback does not need `npm install`, a build command, environment variables, an API key, or a login. Home-page animation libraries, and the optional Scan OCR library/language data are loaded from third-party CDNs and need an internet connection.
 
 ## What you can do
 
@@ -56,6 +56,7 @@ flowchart TD
 ```text
 .
 ├── index.html                 # Home page
+├── fonts/                     # Local Fontsource subsets and licenses
 ├── styles.css                 # Shared design system and navigation
 ├── script.js                  # Shared navigation behavior
 ├── landing.css                # Home page styles
@@ -87,7 +88,7 @@ Export a backup before clearing browser data or moving to another site/device. B
 
 If you used the retired Templates editor, its old local draft record (`inkback-template-drafts-v1`) is left untouched by this update. It may be included in a general backup, but there is no longer an editor in Inkback that can open it. The site does not delete old browser data automatically.
 
-Inkback has no own server to receive your writing or practice photos. Your browser does make ordinary requests to the static host and to external resource providers for fonts, Home animation libraries, and the optional OCR library/language files. OCR runs in the browser; printed text is usually easier to recognize than handwriting, so check and correct the result.
+Inkback has no own server to receive your writing or practice photos. Your browser does make ordinary requests to the static host and to external resource providers for Home animation libraries, and the optional OCR library/language files. OCR runs in the browser; printed text is usually easier to recognize than handwriting, so check and correct the result.
 
 ## Check your changes
 
@@ -104,3 +105,4 @@ For a manual smoke test, run the local server and visit Home, Write, Journey, Wo
 ## Deploy
 
 GitHub Pages is the recommended host because this repository is already on GitHub and does not need a build. Follow [`DEPLOYMENT.md`](DEPLOYMENT.md) for setup, the expected project URL, publishing updates, troubleshooting, and guidance for moving local progress to the published site. GitHub Pages must be enabled in the repository settings before the site is live.
+The bundled typefaces come from Fontsource. See [OFL](fonts/OFL.txt) and [Apache 2.0](fonts/Apache-2.0.txt) for license terms.
